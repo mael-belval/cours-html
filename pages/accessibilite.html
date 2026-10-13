@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibilité numérique — R1.02</title>
+  <meta name="description" content="Module 7 : accessibilité numérique, cadre légal, RGAA, simulation de handicaps visuels, contrastes, navigation clavier et ARIA.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+  <script src="../js/playground.js" defer></script>
+  <script src="../js/exercises.js" defer></script>
+  <script src="../js/demos.js" defer></script>
+  <script src="../js/quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules" aria-current="page">Modules</a></li>
+          <li><a href="td.html">TD</a></li>
+          <li><a href="projet.html">Projet</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content mod-7">
+      <header class="module-head">
+        <span class="eyebrow">Module 7</span>
+        <h1>Accessibilité numérique</h1>
+        <p class="lead">Rendre un site utilisable par tous, y compris les personnes en situation de handicap. Une obligation légale… et surtout une marque de qualité : ce qui est accessible est plus simple à utiliser pour tout le monde.</p>
+        <p class="sources">D'après l'Amphi 4.</p>
+      </header>
+
+      <h2 id="definition">Définition</h2>
+      <p>Un site accessible respecte quatre principes (issus des WCAG) :</p>
+      <div class="two-col">
+        <div class="card"><h3>Perceptible</h3><p>L'information est perçue par au moins un sens : texte alternatif pour les images, sous-titres pour les vidéos, contrastes suffisants.</p></div>
+        <div class="card"><h3>Utilisable</h3><p>Tout fonctionne au clavier, on a le temps de lire, rien ne clignote dangereusement.</p></div>
+        <div class="card"><h3>Compréhensible</h3><p>Textes clairs, navigation prévisible, formulaires avec des étiquettes et des messages d'erreur explicites.</p></div>
+        <div class="card"><h3>Robuste</h3><p>Le code est valide et sémantique : il fonctionne avec les technologies d'assistance (lecteurs d'écran, plages braille…).</p></div>
+      </div>
+      <p>Les handicaps concernés sont variés : daltonisme, malvoyance, cécité, surdité, handicap moteur, troubles cognitifs… et aussi les situations temporaires (bras cassé, soleil sur l'écran, environnement bruyant).</p>
+
+      <h2 id="loi">Ce que dit la loi</h2>
+      <ol class="timeline">
+        <li><time datetime="2005-02-11">2005</time><button type="button" data-toggle aria-expanded="false">Loi pour l'égalité des droits et des chances<span class="tl-detail">Article 47 : les services de communication en ligne des services publics (puis des entreprises au-delà d'un certain chiffre d'affaires) doivent être accessibles.</span></button></li>
+        <li><time datetime="2012">2012</time><button type="button" data-toggle aria-expanded="false">Le RGAA devient la référence<span class="tl-detail">Les sites publics doivent suivre le Référentiel Général d'Amélioration de l'Accessibilité.</span></button></li>
+        <li><time datetime="2019">2019</time><button type="button" data-toggle aria-expanded="false">Déclaration d'accessibilité<span class="tl-detail">Les sites concernés doivent publier une déclaration d'accessibilité et afficher leur niveau de conformité dès la page d'accueil.</span></button></li>
+        <li><time datetime="2023-09">2023</time><button type="button" data-toggle aria-expanded="false">Contrôles renforcés<span class="tl-detail">Une ordonnance renforce les contrôles et durcit les sanctions.</span></button></li>
+        <li><time datetime="2024">2024</time><button type="button" data-toggle aria-expanded="false">Sanctions alourdies<span class="tl-detail">Jusqu'à 25 000 € par site sans déclaration de conformité, 50 000 € par site non accessible (montants renouvelables).</span></button></li>
+      </ol>
+      <ul>
+        <li>Le <strong>RGAA</strong> définit des critères techniques et des bonnes pratiques. Il est basé sur les <strong>WCAG</strong> (règles internationales du W3C) mais est propre à la France. Plus d'infos : <a href="https://accessibilite.numerique.gouv.fr/">accessibilite.numerique.gouv.fr</a>.</li>
+        <li>Au travail aussi : l'article L5213-6 du Code du travail impose à l'employeur que les logiciels utilisés par les personnes handicapées soient accessibles.</li>
+      </ul>
+
+      <h2 id="simulation">Se mettre à la place <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Environ 8 % des hommes et 0,5 % des femmes ont une forme de daltonisme. Choisis une simulation et regarde ce qui devient illisible :</p>
+      <div class="demo" data-demo="vision"></div>
+
+      <h2 id="contraste">Les contrastes <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Les WCAG mesurent le contraste entre texte et fond par un ratio de 1:1 (aucun contraste) à 21:1 (noir sur blanc). Le niveau <strong>AA</strong>, visé par le RGAA, exige au moins <strong>4,5:1</strong> pour le texte courant et <strong>3:1</strong> pour le grand texte. Le gris clair sur blanc, très à la mode, échoue souvent !</p>
+      <div class="demo" data-demo="contrast"></div>
+
+      <h2 id="clavier">La navigation au clavier</h2>
+      <p>Beaucoup de personnes n'utilisent pas de souris (handicap moteur, lecteur d'écran, utilisateurs avancés). Clique dans l'aperçu, puis navigue avec <kbd>Tab</kbd> et active avec <kbd>Entrée</kbd> ou <kbd>Espace</kbd> :</p>
+      <div class="playground" data-playground data-height="12rem">
+        <script type="text/plain" data-lang="html">
+          <p>
+            <button>Vrai bouton</button>
+            <a href="#">Vrai lien</a>
+          </p>
+          <p>
+            <span class="faux">Faux bouton (span)</span>
+            <span class="faux">Faux lien</span>
+          </p>
+          <p><input placeholder="Un champ"></p>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .faux {
+            background: #eee;
+            border: 1px solid #999;
+            cursor: pointer;
+            padding: 2px 8px;
+          }
+          /* Le focus doit toujours être visible.
+             Ne JAMAIS écrire : *:focus { outline: none; } */
+          :focus-visible {
+            outline: 3px solid #b91c1c;
+            outline-offset: 2px;
+          }
+        </script>
+      </div>
+      <p>Les faux boutons ne reçoivent jamais le focus : ils sont inutilisables au clavier et invisibles pour un lecteur d'écran. <strong>Utilise toujours la bonne balise</strong> : <code>&lt;button&gt;</code> pour une action, <code>&lt;a href&gt;</code> pour aller ailleurs.</p>
+      <div class="callout callout--tip">
+        <strong>Essaie sur ce site</strong>
+        <p>Recharge la page et appuie sur <kbd>Tab</kbd> : le premier élément est un lien « Aller au contenu », qui permet de sauter le menu. C'est un « lien d'évitement ».</p>
+      </div>
+
+      <h2 id="regles">Quelques règles simples</h2>
+      <ul class="checklist">
+        <li>✔ Un texte alternatif (<code>alt</code>) pour chaque image porteuse d'information ; <code>alt=""</code> pour une image purement décorative.</li>
+        <li>✔ Des sous-titres et une transcription pour les vidéos.</li>
+        <li>✔ Tout est utilisable au clavier, et le focus est visible.</li>
+        <li>✔ Un contraste suffisant entre le texte et l'arrière-plan.</li>
+        <li>✔ Jamais d'information transmise <em>uniquement</em> par la couleur.</li>
+        <li>✔ Des mots simples et clairs, des liens explicites (pas de « cliquez ici »).</li>
+        <li>✔ Une étiquette (<code>&lt;label&gt;</code>) et des instructions pour chaque champ de formulaire.</li>
+        <li>✔ Des balises HTML utilisées correctement : respecter la sémantique !</li>
+        <li>✔ La langue de la page déclarée (<code>&lt;html lang="fr"&gt;</code>).</li>
+      </ul>
+      <h3>Associer un label à un champ</h3>
+      <pre><code>&lt;label for="email"&gt;Adresse e-mail&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;</code></pre>
+      <p>Le <code>for</code> du label correspond à l'<code>id</code> du champ. Bonus : cliquer sur le texte place le curseur dans le champ (zone de clic plus grande sur mobile). Un <code>placeholder</code> ne remplace pas un label : il disparaît dès qu'on tape.</p>
+
+      <h2 id="aria">WAI-ARIA</h2>
+      <p>ARIA (<em>Accessible Rich Internet Applications</em>) est une spécification du W3C qui ajoute de la sémantique quand HTML ne suffit pas, notamment pour les composants dynamiques :</p>
+      <ul>
+        <li>des <strong>rôles</strong> : la fonction d'un élément (<code>role="dialog"</code>, <code>role="tablist"</code>…) ;</li>
+        <li>des <strong>états et propriétés</strong> : <code>aria-expanded="true"</code>, <code>aria-required="true"</code>, <code>aria-current="page"</code>… ;</li>
+        <li>des <strong>étiquettes</strong> : <code>aria-label="Fermer"</code> sur un bouton qui ne contient qu'une icône.</li>
+      </ul>
+      <div class="callout callout--warn">
+        <strong>Première règle d'ARIA</strong>
+        <p>Ne pas utiliser ARIA si une balise HTML native fait déjà le travail. Un <code>&lt;button&gt;</code> vaut mieux qu'un <code>&lt;div role="button" tabindex="0"&gt;</code>. Pour en savoir plus : <a href="https://developer.mozilla.org/fr/docs/Learn/Accessibility/WAI-ARIA_basics">les bases de WAI-ARIA sur MDN</a>.</p>
+      </div>
+
+      <h2 id="vrai-faux">Vrai ou faux : cette « slide » est-elle accessible ?</h2>
+      <p>Clique sur chaque zone qui te semble poser problème. Il y en a quatre.</p>
+      <div class="demo" data-demo="spot">
+        <div class="spot-slide">
+          <div>
+            <button type="button" data-spot="contraste" class="spot-contrast"><strong>Nos horaires d'ouverture</strong><br>Du lundi au vendredi, de 9 h à 18 h.</button>
+            <button type="button" data-spot="justifie" class="spot-justify">Notre équipe vous accueille dans un cadre agréable et chaleureux. Pour toute demande particulière concernant nos services, nos tarifs ou une prise de rendez-vous, n'hésitez pas à nous contacter par téléphone ou à passer directement en boutique.</button>
+            <p class="spot-more">Plus d'infos <button type="button" data-spot="lien" class="spot-link">ici</button>.</p>
+          </div>
+          <button type="button" data-spot="alt" aria-label="Image : plan d'accès"><svg viewBox="0 0 140 110" width="140" height="110" aria-hidden="true"><rect width="140" height="110" fill="#e5e7eb"/><path d="M0 70 L140 40 M60 0 L80 110" stroke="#fff" stroke-width="10"/><circle cx="72" cy="56" r="9" fill="#b91c1c"/><text x="70" y="100" font-size="11" text-anchor="middle" fill="#111" font-family="Arial">12 rue des Lilas</text></svg></button>
+        </div>
+        <p data-spot-status role="status">0 / 4 problèmes trouvés</p>
+        <p class="spot-explain" data-spot-explain="contraste" hidden><strong>Contraste insuffisant :</strong> gris très clair sur blanc, ratio d'environ 1,7:1 (il faut au moins 4,5:1).</p>
+        <p class="spot-explain" data-spot-explain="justifie" hidden><strong>Texte justifié :</strong> les espaces irréguliers entre les mots gênent la lecture, notamment pour les personnes dyslexiques. Préférer un alignement à gauche.</p>
+        <p class="spot-explain" data-spot-explain="lien" hidden><strong>Lien trop petit et non explicite :</strong> difficile à cliquer, et « ici » ne veut rien dire hors contexte (un lecteur d'écran peut lister tous les liens d'une page).</p>
+        <p class="spot-explain" data-spot-explain="alt" hidden><strong>Image sans texte alternatif :</strong> elle porte une information (l'adresse !) qui est perdue pour qui ne la voit pas.</p>
+        <p><button type="button" class="btn btn--sm" data-spot-reveal>Tout révéler</button></p>
+      </div>
+
+      <article class="exercise" data-exercise="a11y/reparer" id="exo-a11y">
+        <header><h3>Exercice — Répare ce formulaire <span class="section-kind section-kind--exo">À toi de jouer</span></h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Ce formulaire d'inscription cumule les problèmes d'accessibilité. Corrige le HTML et le CSS jusqu'à ce que tous les critères passent.</p>
+        <div class="playground" data-playground data-id="a11y-reparer" data-height="18rem">
+          <script type="text/plain" data-lang="html">
+            <h2>Inscription à la newsletter</h2>
+            <img class="info" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='70'%3E%3Crect width='300' height='70' fill='%230f766e'/%3E%3Ctext x='150' y='44' font-size='24' font-family='Arial' fill='white' text-anchor='middle'%3E-20 %25 pour les inscrits%3C/text%3E%3C/svg%3E">
+            <img class="deco" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='6'%3E%3Crect width='300' height='6' fill='%23ccc'/%3E%3C/svg%3E">
+            <p class="aide">Les champs marqués d'un astérisque sont obligatoires. Nous ne partagerons jamais votre adresse avec des tiers.</p>
+            <form>
+              Nom * <input type="text" id="nom">
+              E-mail * <input type="email" id="email">
+              <div class="bouton">S'inscrire</div>
+            </form>
+            <p>Pour lire notre politique de confidentialité, <a href="#">cliquez ici</a>.</p>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .aide {
+              color: #bbb;
+              text-align: justify;
+            }
+            .bouton {
+              background: #0f766e;
+              color: white;
+              cursor: pointer;
+              display: inline-block;
+              padding: 0.5em 1em;
+            }
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>&lt;img class="info" src="…" alt="-20 % pour les inscrits"&gt;
+&lt;img class="deco" src="…" alt=""&gt;
+&lt;p class="aide"&gt;…&lt;/p&gt;
+&lt;form&gt;
+  &lt;label for="nom"&gt;Nom *&lt;/label&gt; &lt;input type="text" id="nom"&gt;
+  &lt;label for="email"&gt;E-mail *&lt;/label&gt; &lt;input type="email" id="email"&gt;
+  &lt;button class="bouton"&gt;S'inscrire&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;Lire notre &lt;a href="#"&gt;politique de confidentialité&lt;/a&gt;.&lt;/p&gt;
+
+/* CSS */
+.aide { color: #555; text-align: left; }
+.bouton { border: none; … }</code></pre>
+        </details>
+      </article>
+
+      <h2 id="au-dela">Pas seulement les sites</h2>
+      <p>L'accessibilité concerne tous les documents numériques : PDF, présentations, e-mails… PowerPoint et Word intègrent un <strong>vérificateur d'accessibilité</strong> (onglet <em>Révision</em>) qui signale les images sans texte alternatif, les contrastes faibles, l'ordre de lecture…</p>
+      <p>Pour rire (jaune) : <a href="https://userinyerface.com">User Inyerface</a>, un site volontairement conçu avec toutes les pires pratiques d'ergonomie. Combien de temps pour remplir le formulaire ?</p>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <details class="disclosure">
+        <summary>Tester avec un lecteur d'écran</summary>
+        <p>Windows : <a href="https://www.nvaccess.org/">NVDA</a> (gratuit) ou le Narrateur (<kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>Entrée</kbd>). macOS / iOS : VoiceOver (<kbd>Cmd</kbd> + <kbd>F5</kbd>). Android : TalkBack. Ferme les yeux et essaie de t'inscrire sur ton propre site…</p>
+      </details>
+      <details class="disclosure">
+        <summary>Les outils d'audit automatique</summary>
+        <ul>
+          <li><strong>Lighthouse</strong> : intégré à Chrome (DevTools → onglet <em>Lighthouse</em>), donne un score d'accessibilité.</li>
+          <li><a href="https://wave.webaim.org/">WAVE</a> : annote visuellement les problèmes sur la page.</li>
+          <li>Les outils automatiques détectent au mieux 30 à 40 % des problèmes : rien ne remplace un test humain.</li>
+        </ul>
+      </details>
+      <details class="disclosure">
+        <summary>L'European Accessibility Act (2025)</summary>
+        <p>Depuis le 28 juin 2025, une directive européenne étend l'obligation d'accessibilité à de nombreux services privés : e-commerce, banques, transports, livres numériques… L'accessibilité devient une compétence attendue de tout développeur web.</p>
+      </details>
+
+      <h2 id="quiz">Quiz</h2>
+      <form class="quiz" data-quiz>
+        <fieldset data-answer="b">
+          <legend>1. Une image purement décorative doit avoir…</legend>
+          <label><input type="radio" name="q1" value="a"> aucun attribut alt</label>
+          <label><input type="radio" name="q1" value="b"> un attribut alt vide : <code>alt=""</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>alt="image décorative"</code></label>
+          <p class="explain" hidden>alt="" indique au lecteur d'écran d'ignorer l'image. Sans attribut alt, il lirait souvent le nom du fichier.</p>
+        </fieldset>
+        <fieldset data-answer="c">
+          <legend>2. Quel ratio de contraste minimum pour du texte courant (niveau AA) ?</legend>
+          <label><input type="radio" name="q2" value="a"> 2:1</label>
+          <label><input type="radio" name="q2" value="b"> 3:1</label>
+          <label><input type="radio" name="q2" value="c"> 4,5:1</label>
+          <p class="explain" hidden>4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,66 px en gras).</p>
+        </fieldset>
+        <fieldset data-answer="a">
+          <legend>3. Le RGAA est…</legend>
+          <label><input type="radio" name="q3" value="a"> le référentiel français d'accessibilité, basé sur les WCAG</label>
+          <label><input type="radio" name="q3" value="b"> un logiciel de lecture d'écran</label>
+          <label><input type="radio" name="q3" value="c"> une norme européenne de sécurité</label>
+          <p class="explain" hidden>Référentiel Général d'Amélioration de l'Accessibilité, obligatoire pour les services publics.</p>
+        </fieldset>
+        <fieldset data-answer="b">
+          <legend>4. Pour une action « Ajouter au panier », on utilise…</legend>
+          <label><input type="radio" name="q4" value="a"> <code>&lt;div class="btn" onclick="…"&gt;</code></label>
+          <label><input type="radio" name="q4" value="b"> <code>&lt;button&gt;</code></label>
+          <label><input type="radio" name="q4" value="c"> <code>&lt;a href="#"&gt;</code></label>
+          <p class="explain" hidden>Une action = un bouton. Il est focusable, activable au clavier et annoncé comme « bouton » par les lecteurs d'écran, sans rien ajouter.</p>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">Valider</button>
+        <button class="btn" type="reset">Recommencer</button>
+        <p class="quiz__score" role="status"></p>
+      </form>
+
+      <nav class="pager" aria-label="Modules">
+        <a href="responsive.html" rel="prev"><small>← Module précédent</small>Responsive</a>
+        <a href="seo.html" rel="next"><small>Module suivant →</small>SEO</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

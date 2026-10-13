@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressources, mémos et glossaire — R1.02</title>
+  <meta name="description" content="Outils, documentation, mémo Emmet et glossaire pour le cours R1.02 Internet et Web et le projet.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules">Modules</a></li>
+          <li><a href="td.html">TD</a></li>
+          <li><a href="projet.html">Projet</a></li>
+          <li><a href="ressources.html" aria-current="page">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content">
+      <header class="module-head">
+        <span class="eyebrow">Boîte à outils</span>
+        <h1>Ressources</h1>
+        <p class="lead">Documentation, outils de design, mémos et glossaire.</p>
+      </header>
+
+      <h2 id="documentation">Documentation</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML">MDN — HTML</a> et <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference">MDN — référence CSS</a> : la référence, en français.</li>
+        <li><a href="https://www.w3schools.com/cssref/">W3Schools</a> : des exemples simples à tester.</li>
+        <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Documentation Bootstrap 5.3</a>.</li>
+        <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">Guide complet de Flexbox</a> (CSS-Tricks).</li>
+        <li><a href="https://caniuse.com/">Can I use</a> : telle propriété est-elle supportée par les navigateurs ?</li>
+      </ul>
+
+      <h2 id="verifier">Vérifier son site</h2>
+      <ul>
+        <li><a href="https://validator.w3.org/">Validateur HTML du W3C</a> (onglet « Validate by File Upload » pour un fichier local) et <a href="https://jigsaw.w3.org/css-validator/">validateur CSS</a>.</li>
+        <li><a href="https://pagespeed.web.dev/">PageSpeed Insights</a> ou Lighthouse (DevTools de Chrome) : performances, accessibilité, SEO.</li>
+        <li><a href="https://wave.webaim.org/">WAVE</a> : audit d'accessibilité.</li>
+      </ul>
+
+      <h2 id="design">Design et charte graphique</h2>
+      <div class="two-col">
+        <div>
+          <h3>Couleurs</h3>
+          <ul>
+            <li><a href="https://colorhunt.co/">Color Hunt</a></li>
+            <li><a href="https://paletton.com/">Paletton</a></li>
+          </ul>
+          <h3>Polices</h3>
+          <ul>
+            <li><a href="https://fonts.google.com/">Google Fonts</a></li>
+            <li><a href="https://www.dafont.com/fr/">Dafont</a></li>
+          </ul>
+          <h3>Logo</h3>
+          <ul>
+            <li><a href="https://www.canva.com/">Canva</a></li>
+            <li><a href="https://www.logogenie.fr/">Logogénie</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Illustrations et vidéos</h3>
+          <ul>
+            <li><a href="https://www.pexels.com/fr-fr/">Pexels</a> : photos libres</li>
+            <li><a href="https://undraw.co/">unDraw</a> : illustrations</li>
+            <li><a href="https://fontawesome.com/">Font Awesome</a> : icônes</li>
+            <li><a href="https://www.videezy.com/">Videezy</a> : vidéos</li>
+          </ul>
+          <h3>Maquettage</h3>
+          <ul>
+            <li><a href="https://www.figma.com/">Figma</a>, <a href="https://moqups.com/">Moqups</a>, Canva, Pencil Project</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="emmet">Mémo Emmet (VS Code)</h2>
+      <p>Tape l'abréviation puis <kbd>Tab</kbd> (ou <kbd>Entrée</kbd>).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Abréviation</th><th scope="col">Résultat</th></tr></thead>
+          <tbody>
+            <tr><td><code>html:5</code> ou <code>!</code></td><td>squelette HTML5 complet</td></tr>
+            <tr><td><code>div*3</code></td><td>3 <code>&lt;div&gt;</code></td></tr>
+            <tr><td><code>ul&gt;li*3</code></td><td>une liste de 3 éléments (<code>&gt;</code> = enfant)</td></tr>
+            <tr><td><code>p+div</code></td><td>un paragraphe suivi d'un div (<code>+</code> = frère)</td></tr>
+            <tr><td><code>nav&gt;ul&gt;li*3&gt;a</code></td><td>un menu complet</td></tr>
+            <tr><td><code>.carte</code></td><td><code>&lt;div class="carte"&gt;&lt;/div&gt;</code></td></tr>
+            <tr><td><code>section#actus</code></td><td><code>&lt;section id="actus"&gt;&lt;/section&gt;</code></td></tr>
+            <tr><td><code>a[href=contact.html]</code></td><td>un lien avec son attribut</td></tr>
+            <tr><td><code>li.item$*3</code></td><td><code>item1</code>, <code>item2</code>, <code>item3</code> (<code>$</code> = numéro)</td></tr>
+            <tr><td><code>h2{Titre}</code></td><td><code>&lt;h2&gt;Titre&lt;/h2&gt;</code></td></tr>
+            <tr><td><code>lorem20</code></td><td>20 mots de faux texte</td></tr>
+            <tr><td><code>link:css</code></td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="raccourcis">Raccourcis utiles</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Action</th><th scope="col">Raccourci</th></tr></thead>
+          <tbody>
+            <tr><td>Ouvrir les outils de développement</td><td><kbd>F12</kbd> ou <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>I</kbd></td></tr>
+            <tr><td>Mode appareil mobile (DevTools)</td><td><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd></td></tr>
+            <tr><td>Recharger sans le cache</td><td><kbd>Ctrl</kbd> + <kbd>F5</kbd></td></tr>
+            <tr><td>VS Code : dupliquer une ligne</td><td><kbd>Alt</kbd> + <kbd>Maj</kbd> + <kbd>↓</kbd></td></tr>
+            <tr><td>VS Code : déplacer une ligne</td><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td></tr>
+            <tr><td>VS Code : commenter</td><td><kbd>Ctrl</kbd> + <kbd>/</kbd></td></tr>
+            <tr><td>VS Code : formater le fichier</td><td><kbd>Maj</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd></td></tr>
+            <tr><td>VS Code : multi-curseur</td><td><kbd>Alt</kbd> + clic, ou <kbd>Ctrl</kbd> + <kbd>D</kbd> (occurrence suivante)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="glossaire">Glossaire</h2>
+      <dl>
+        <dt><strong>Attribut</strong></dt><dd>Information ajoutée à une balise ouvrante : <code>href</code>, <code>src</code>, <code>alt</code>, <code>class</code>…</dd>
+        <dt><strong>Balise</strong></dt><dd>Élément de HTML entouré de chevrons, qui encadre et qualifie un contenu.</dd>
+        <dt><strong>Breakpoint</strong></dt><dd>Largeur d'écran à partir de laquelle la mise en page change.</dd>
+        <dt><strong>Cascade</strong></dt><dd>Mécanisme qui détermine quelle règle CSS s'applique quand plusieurs entrent en conflit.</dd>
+        <dt><strong>CDN</strong></dt><dd>Réseau de serveurs qui distribue des fichiers (comme Bootstrap) rapidement partout dans le monde.</dd>
+        <dt><strong>DOM</strong></dt><dd>Représentation de la page sous forme d'arbre d'objets, construite par le navigateur.</dd>
+        <dt><strong>Framework</strong></dt><dd>Ensemble d'outils prêts à l'emploi (ex. : Bootstrap pour le CSS).</dd>
+        <dt><strong>HTTP</strong></dt><dd>Protocole de communication entre le navigateur et le serveur web.</dd>
+        <dt><strong>Media query</strong></dt><dd>Règle CSS appliquée seulement si une condition sur l'écran est vraie.</dd>
+        <dt><strong>Mobile-first</strong></dt><dd>Concevoir d'abord pour mobile, puis enrichir pour les grands écrans.</dd>
+        <dt><strong>Protocole</strong></dt><dd>Ensemble de règles qui permettent à deux machines de communiquer.</dd>
+        <dt><strong>RGAA</strong></dt><dd>Référentiel Général d'Amélioration de l'Accessibilité, la norme française.</dd>
+        <dt><strong>Sélecteur</strong></dt><dd>Partie d'une règle CSS qui désigne les éléments à styliser.</dd>
+        <dt><strong>Sémantique</strong></dt><dd>Utiliser la balise qui correspond au sens du contenu.</dd>
+        <dt><strong>SEO</strong></dt><dd>Search Engine Optimization : le référencement naturel.</dd>
+        <dt><strong>Viewport</strong></dt><dd>La zone d'affichage de la page sur l'appareil.</dd>
+        <dt><strong>W3C</strong></dt><dd>World Wide Web Consortium, l'organisme qui définit les standards du Web.</dd>
+      </dl>
+
+      <nav class="pager" aria-label="Navigation">
+        <a href="projet.html" rel="prev"><small>← Précédent</small>Le projet</a>
+        <a href="../index.html" rel="next"><small>Retour →</small>Accueil</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

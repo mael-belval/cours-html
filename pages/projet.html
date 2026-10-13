@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet web — consignes et checklist — R1.02</title>
+  <meta name="description" content="Consignes du projet web de R1.02 : pages attendues, architecture des dossiers, critères d'évaluation et checklist de rendu interactive.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+  <script src="../js/demos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules">Modules</a></li>
+          <li><a href="td.html">TD</a></li>
+          <li><a href="projet.html" aria-current="page">Projet</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content">
+      <header class="module-head">
+        <span class="eyebrow">Projet</span>
+        <h1>Le projet web</h1>
+        <p class="lead">Seul·e ou en binôme, réalise un site web complet sur le sujet de ton choix, en appliquant tout ce qui a été vu en cours et en TD.</p>
+      </header>
+
+      <h2 id="pages">Les pages attendues</h2>
+      <p>Au moins <strong>5 pages</strong>, avec un parcours utilisateur simple :</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Page</th><th scope="col">Contenu attendu</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Accueil</strong></td><td>Doit permettre à l'utilisateur de comprendre l'objectif du site.</td></tr>
+            <tr><td><strong>À propos</strong></td><td>Présentation du groupe, justification du choix du sujet, difficultés rencontrées…</td></tr>
+            <tr><td><strong>Contact</strong></td><td>Un formulaire pour vous contacter.</td></tr>
+            <tr><td><strong>2 pages libres</strong></td><td>Page produit, panier, galerie photo, articles, page « légale » (CGU, CGV, mentions légales, politique de confidentialité)…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="consignes">Les consignes</h2>
+      <p>Le projet doit :</p>
+      <ul>
+        <li>respecter les bonnes pratiques vues en cours et en TD ;</li>
+        <li>respecter l'architecture de dossiers ci-dessous ;</li>
+        <li>avoir un code propre, lisible, indenté et commenté ;</li>
+        <li>séparer le HTML du CSS ;</li>
+        <li>utiliser <a href="bootstrap.html">Bootstrap</a> (au moins quelques composants) ;</li>
+        <li>avoir une charte graphique agréable et cohérente (logo, polices, couleurs, marges…) ;</li>
+        <li>être <a href="responsive.html">responsive</a> ;</li>
+        <li>avoir au moins un <strong>« call to action »</strong> fonctionnel (« télécharger », « envoyer », « voir plus », « lire la vidéo »…) ;</li>
+        <li>être validé par le <a href="https://validator.w3.org/">validateur W3C</a>.</li>
+      </ul>
+
+      <h2 id="architecture">L'architecture des dossiers</h2>
+      <p>Organise tes fichiers ainsi (dossiers en orange) :</p>
+      <pre class="tree"><span class="dir">mon-projet/</span>
+├── index.html              ← la page d'accueil, à la racine
+├── <span class="dir">pages/</span>
+│   ├── a-propos.html
+│   ├── contact.html
+│   ├── mentions-legales.html
+│   └── …
+├── <span class="dir">css/</span>
+│   └── styles.css
+├── <span class="dir">js/</span>                     ← si besoin (Bootstrap bundle, scripts)
+├── <span class="dir">img/</span>
+└── <span class="dir">fonts/</span>                  ← si polices téléchargées</pre>
+      <div class="callout callout--warn">
+        <strong>Les pièges des chemins</strong>
+        <p>Depuis <code>pages/contact.html</code>, la feuille de styles se trouve en <code>../css/styles.css</code> et l'accueil en <code>../index.html</code>. Noms de fichiers en minuscules, sans espaces ni accents. Plus de détails dans le <a href="html.html#plus-loin">module HTML</a>.</p>
+      </div>
+
+      <h2 id="checklist">Checklist avant le rendu</h2>
+      <p>Coche au fur et à mesure : ta progression est enregistrée dans ce navigateur.</p>
+      <div class="demo" data-demo="checklist" data-key="projet">
+        <p><strong>Progression</strong> : <span data-count></span></p>
+        <div class="meter" aria-hidden="true"><span></span></div>
+
+        <h3>Contenu</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="p-accueil"><span>Page d'accueil qui explique l'objectif du site</span></label></li>
+          <li><label><input type="checkbox" name="p-apropos"><span>Page « À propos » : groupe, choix du sujet, difficultés</span></label></li>
+          <li><label><input type="checkbox" name="p-contact"><span>Page contact avec un formulaire (chaque champ a son &lt;label&gt;)</span></label></li>
+          <li><label><input type="checkbox" name="p-libres"><span>Au moins 2 autres pages</span></label></li>
+          <li><label><input type="checkbox" name="cta"><span>Au moins un call to action fonctionnel</span></label></li>
+          <li><label><input type="checkbox" name="nav"><span>Le menu permet d'atteindre toutes les pages, depuis toutes les pages</span></label></li>
+        </ul>
+
+        <h3>Code HTML</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="html-head"><span>Chaque page : doctype, lang, charset, viewport, title unique, meta description</span></label></li>
+          <li><label><input type="checkbox" name="html-sem"><span>Balises sémantiques (header, nav, main, footer…) et un seul h1 par page</span></label></li>
+          <li><label><input type="checkbox" name="html-alt"><span>Toutes les images ont un attribut alt</span></label></li>
+          <li><label><input type="checkbox" name="html-style"><span>Aucun attribut style="…" ni balise de mise en forme dans le HTML</span></label></li>
+          <li><label><input type="checkbox" name="html-indent"><span>Code indenté et commenté</span></label></li>
+          <li><label><input type="checkbox" name="w3c"><span>Chaque page passe le validateur W3C sans erreur</span></label></li>
+        </ul>
+
+        <h3>CSS et design</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="css-file"><span>Une feuille de styles externe, liée dans toutes les pages</span></label></li>
+          <li><label><input type="checkbox" name="bootstrap"><span>Bootstrap est utilisé (grille et/ou composants)</span></label></li>
+          <li><label><input type="checkbox" name="charte"><span>Charte cohérente : logo, 2 ou 3 couleurs, 1 ou 2 polices, espacements réguliers</span></label></li>
+          <li><label><input type="checkbox" name="responsive"><span>Testé sur mobile (DevTools, 375 px) : rien ne déborde, le menu reste utilisable</span></label></li>
+          <li><label><input type="checkbox" name="contraste"><span>Contrastes suffisants (outil de contraste du module Accessibilité)</span></label></li>
+          <li><label><input type="checkbox" name="clavier"><span>Le site se parcourt au clavier, le focus est visible</span></label></li>
+        </ul>
+
+        <h3>Rendu</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="arbo"><span>Architecture de dossiers respectée</span></label></li>
+          <li><label><input type="checkbox" name="liens"><span>Aucun lien ni image cassé (tester en ouvrant le dossier sur un autre ordinateur)</span></label></li>
+          <li><label><input type="checkbox" name="zip"><span>ZIP complet : code, images, polices…</span></label></li>
+          <li><label><input type="checkbox" name="moodle"><span>Déposé sur Moodle avant la date limite</span></label></li>
+        </ul>
+      </div>
+
+      <h2 id="rendu">Le rendu</h2>
+      <div class="callout callout--warn">
+        <strong>Modalités</strong>
+        <p>Un dossier <strong>ZIP</strong> contenant l'intégralité du projet (polices, images, code source…), déposé sur <strong>Moodle</strong> avant le <strong>15/01/2026</strong> (date à confirmer).</p>
+      </div>
+      <p>Avant de zipper, fais tester ton site par quelqu'un qui ne le connaît pas : cette personne trouve-t-elle l'information principale en moins de trois clics ?</p>
+
+      <h2 id="outils">Outils utiles</h2>
+      <p>Tous les liens sont regroupés dans la page <a href="ressources.html">Ressources</a> : palettes de couleurs, polices, illustrations, logos, documentation.</p>
+
+      <nav class="pager" aria-label="Navigation">
+        <a href="td.html" rel="prev"><small>← Précédent</small>Les TD</a>
+        <a href="ressources.html" rel="next"><small>Suivant →</small>Ressources</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

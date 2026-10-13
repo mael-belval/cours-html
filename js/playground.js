@@ -1,0 +1,248 @@
+/* ==========================================================================
+   playground.js — éditeur HTML/CSS avec aperçu en direct
+   Utilisation :
+     <div class="playground" data-playground data-id="unique-id">
+       <script type="text/plain" data-lang="html"> ...code HTML... </script>
+       <script type="text/plain" data-lang="css">  ...code CSS...  </script>
+     </div>
+   Options (attributs data-*) :
+     data-id       → sauvegarde le brouillon dans le navigateur
+     data-head     → HTML injecté dans le <head> de l'aperçu (ex : lien Bootstrap)
+     data-stacked  → éditeur au-dessus de l'aperçu
+     data-height   → hauteur minimale (ex : "22rem")
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const BASE_CSS =
+    "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5;margin:1rem;color:#1d1d1f;background:#fff}";
+
+  let counter = 0;
+
+  // Retire l'indentation commune (le code est indenté dans le fichier HTML de la page)
+  function dedent(text) {
+    const lines = text.replace(/^\n+|\s+$/g, "").split("\n");
+    const indents = lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length);
+    const min = indents.length ? Math.min(...indents) : 0;
+    return lines.map((l) => l.slice(min)).join("\n");
+  }
+
+  function buildDoc(html, css, head) {
+    const style = `<style>${BASE_CSS}</style>${head || ""}<style>${css}</style>`;
+    if (/<html[\s>]/i.test(html)) {
+      // Document complet écrit par l'étudiant : on injecte les styles dans son <head>
+      if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, style + "</head>");
+      return html.replace(/<html([^>]*)>/i, `<html$1><head>${style}</head>`);
+    }
+    return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${style}</head><body>${html}</body></html>`;
+  }
+
+  function create(root) {
+    if (root._pg) return root._pg;
+
+    const id = root.dataset.id || null;
+    const sources = {};
+    root.querySelectorAll('script[type="text/plain"][data-lang]').forEach((s) => {
+      sources[s.dataset.lang] = dedent(s.textContent);
+      s.remove();
+    });
+    const langs = Object.keys(sources);
+    if (!langs.length) sources.html = "";
+    const initial = { ...sources };
+    const saved = id && window.R102 ? window.R102.store.get("pg:" + id, null) : null;
+    const values = { ...initial, ...(saved || {}) };
+
+    const uid = "pg" + ++counter;
+    root.classList.toggle("playground--stacked", root.hasAttribute("data-stacked"));
+
+    // --- Barre d'onglets ---
+    const bar = document.createElement("div");
+    bar.className = "playground__bar";
+    const tablist = document.createElement("div");
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Fichiers");
+    bar.append(tablist);
+
+    const editors = document.createElement("div");
+    editors.className = "playground__editors";
+
+    const textareas = {};
+    const tabs = {};
+    Object.keys(values).forEach((lang, i) => {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "playground__tab";
+      tab.id = `${uid}-tab-${lang}`;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", `${uid}-panel-${lang}`);
+      tab.setAttribute("aria-selected", String(i === 0));
+      tab.tabIndex = i === 0 ? 0 : -1;
+      tab.textContent = lang === "html" ? "index.html" : lang === "css" ? "styles.css" : lang;
+      tablist.append(tab);
+      tabs[lang] = tab;
+
+      const ta = document.createElement("textarea");
+      ta.className = "code";
+      ta.id = `${uid}-panel-${lang}`;
+      ta.setAttribute("role", "tabpanel");
+      ta.setAttribute("aria-labelledby", tab.id);
+      ta.spellcheck = false;
+      ta.autocapitalize = "off";
+      ta.setAttribute("autocomplete", "off");
+      ta.value = values[lang];
+      ta.hidden = i !== 0;
+      if (root.dataset.height) ta.style.minHeight = root.dataset.height;
+      editors.append(ta);
+      textareas[lang] = ta;
+
+      tab.addEventListener("click", () => select(lang));
+    });
+
+    function select(lang) {
+      Object.keys(tabs).forEach((l) => {
+        const on = l === lang;
+        tabs[l].setAttribute("aria-selected", String(on));
+        tabs[l].tabIndex = on ? 0 : -1;
+        textareas[l].hidden = !on;
+      });
+    }
+
+    // Flèches gauche/droite entre onglets (motif ARIA « tabs »)
+    tablist.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const list = Object.keys(tabs);
+      const cur = list.findIndex((l) => tabs[l].getAttribute("aria-selected") === "true");
+      const next = list[(cur + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+      select(next);
+      tabs[next].focus();
+    });
+
+    // --- Actions ---
+    const actions = document.createElement("div");
+    actions.className = "playground__actions";
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "btn btn--sm";
+    resetBtn.textContent = "Réinitialiser";
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "btn btn--sm";
+    openBtn.textContent = "Ouvrir ↗";
+    openBtn.title = "Ouvrir l'aperçu dans un nouvel onglet";
+    actions.append(resetBtn, openBtn);
+    bar.append(actions);
+
+    // --- Aperçu ---
+    const preview = document.createElement("div");
+    preview.className = "playground__preview";
+    const label = document.createElement("div");
+    label.className = "playground__label";
+    label.textContent = "Aperçu";
+    label.setAttribute("aria-hidden", "true");
+    const iframe = document.createElement("iframe");
+    iframe.title = "Aperçu du code";
+    // allow-same-origin : nécessaire pour que les exercices puissent inspecter l'aperçu.
+    // Pas de allow-scripts : le code de l'aperçu n'exécute pas de JavaScript.
+    iframe.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    if (root.dataset.height) iframe.style.minHeight = root.dataset.height;
+    preview.append(label, iframe);
+
+    const body = document.createElement("div");
+    body.className = "playground__body";
+    body.append(editors, preview);
+
+    root.textContent = "";
+    root.append(bar, body);
+
+    // --- Rendu ---
+    const listeners = [];
+    function code() {
+      const out = {};
+      Object.keys(textareas).forEach((l) => (out[l] = textareas[l].value));
+      return out;
+    }
+    function render() {
+      const c = code();
+      iframe.srcdoc = buildDoc(c.html || "", c.css || "", root.dataset.head);
+    }
+    iframe.addEventListener("load", () => {
+      // Les liens de l'aperçu ne doivent pas faire naviguer l'iframe hors de l'exercice
+      const doc = iframe.contentDocument;
+      if (doc) {
+        doc.addEventListener("click", (e) => {
+          const a = e.target.closest && e.target.closest("a[href]");
+          if (a && a.target !== "_blank") e.preventDefault();
+          if (e.target.closest && e.target.closest("form button, input[type=submit]")) e.preventDefault();
+        });
+        doc.addEventListener("submit", (e) => e.preventDefault());
+      }
+      listeners.forEach((fn) => fn(api));
+    });
+
+    let timer = null;
+    let userEdited = !!saved;
+    Object.values(textareas).forEach((ta) => {
+      ta.addEventListener("input", () => {
+        userEdited = true;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          render();
+          if (id && window.R102) window.R102.store.set("pg:" + id, code());
+        }, 300);
+      });
+
+      // Tab insère une indentation ; Échap puis Tab permet de sortir de l'éditeur
+      let escaped = false;
+      ta.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { escaped = true; return; }
+        if (e.key === "Tab" && !escaped && !e.shiftKey) {
+          e.preventDefault();
+          const { selectionStart: s, selectionEnd: end } = ta;
+          ta.setRangeText("  ", s, end, "end");
+          ta.dispatchEvent(new Event("input"));
+        }
+        if (e.key !== "Escape") escaped = false;
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      Object.keys(textareas).forEach((l) => (textareas[l].value = initial[l] || ""));
+      if (id && window.R102) window.R102.store.remove("pg:" + id);
+      userEdited = false;
+      render();
+    });
+
+    openBtn.addEventListener("click", () => {
+      const c = code();
+      const blob = new Blob([buildDoc(c.html || "", c.css || "", root.dataset.head)], { type: "text/html" });
+      window.open(URL.createObjectURL(blob), "_blank", "noopener");
+    });
+
+    const api = {
+      root,
+      iframe,
+      code,
+      initial,
+      get doc() { return iframe.contentDocument; },
+      get win() { return iframe.contentWindow; },
+      get edited() { return userEdited; },
+      onRender(fn) { listeners.push(fn); },
+      render,
+      setCode(lang, value) {
+        if (textareas[lang]) {
+          textareas[lang].value = value;
+          render();
+        }
+      }
+    };
+    root._pg = api;
+    render();
+    return api;
+  }
+
+  window.Playground = { create };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-playground]").forEach(create);
+  });
+})();

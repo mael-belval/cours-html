@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les TD pas à pas — R1.02</title>
+  <meta name="description" content="Déroulé des TD de R1.02 : découverte et maquettage (TD1), architecture et bases HTML (TD2), mise en page CSS (TD3).">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+  <script src="../js/demos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules">Modules</a></li>
+          <li><a href="td.html" aria-current="page">TD</a></li>
+          <li><a href="projet.html">Projet</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content">
+      <header class="module-head">
+        <span class="eyebrow">Travaux dirigés</span>
+        <h1>Les TD pas à pas</h1>
+        <p class="lead">Le déroulé de chaque séance, avec des liens directs vers les exercices auto-corrigés. Tout au long des TD, tu construis le site de ton projet.</p>
+      </header>
+
+      <h2 id="td1">TD1 — Découverte et maquettage</h2>
+      <p><strong>Objectifs :</strong> comprendre comment un site est organisé (30 min), puis choisir le sujet du projet et en réaliser la maquette (1 h).</p>
+
+      <h3>1. Observer des sites (30 min, en autonomie)</h3>
+      <p>Parcours ces sites et cherche leurs points communs :</p>
+      <ul>
+        <li><a href="https://anilia.fr/">anilia.fr</a></li>
+        <li><a href="https://tcam.fr/">tcam.fr</a></li>
+        <li><a href="https://www.amiens.fr/">amiens.fr</a></li>
+        <li><a href="https://www.zenith-amiens.fr/">zenith-amiens.fr</a></li>
+      </ul>
+      <div class="demo" data-demo="checklist" data-key="td1-observation">
+        <p><strong>Grille d'observation</strong> — coche au fur et à mesure (<span data-count></span>)</p>
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="pages"><span>Quelles pages retrouve-t-on sur tous les sites ? (accueil, contact, mentions légales…)</span></label></li>
+          <li><label><input type="checkbox" name="sections"><span>Quelles sections composent une page ? (header, menu, contenu, footer)</span></label></li>
+          <li><label><input type="checkbox" name="parcours"><span>Comment l'utilisateur atteint-il l'information principale ? Combien de clics ?</span></label></li>
+          <li><label><input type="checkbox" name="semantique"><span>Inspecter le code (<kbd>F12</kbd>) : les balises sont-elles sémantiques ?</span></label></li>
+          <li><label><input type="checkbox" name="charte"><span>Combien de couleurs ? Quelles polices ? Le logo est-il repris ailleurs ?</span></label></li>
+          <li><label><input type="checkbox" name="responsive"><span>Réduire la fenêtre : que devient le menu ? les colonnes ?</span></label></li>
+        </ul>
+      </div>
+      <details class="disclosure">
+        <summary>Débrief : les éléments importants d'un site</summary>
+        <div class="two-col">
+          <div>
+            <p><strong>Organisation d'une page</strong></p>
+            <ul><li>Header</li><li>Menu</li><li>Contenu</li><li>Footer</li></ul>
+            <p><strong>Transversal</strong></p>
+            <ul><li>Charte graphique</li><li>Responsive</li></ul>
+          </div>
+          <div>
+            <p><strong>Pages importantes</strong></p>
+            <ul><li>Accueil</li><li>Contact</li><li>CGU / CGV / Politique de confidentialité</li><li>Pages spécifiques à l'activité (vente, présentation…)</li></ul>
+          </div>
+        </div>
+      </details>
+
+      <h3>2. Choisir son sujet</h3>
+      <p>En binôme ou seul·e. Le site final comporte au moins 5 pages, une charte graphique cohérente (logo, couleurs…) et un parcours utilisateur simple. Voir les <a href="projet.html">consignes complètes du projet</a>.</p>
+
+      <h3>3. Réaliser la maquette (1 h)</h3>
+      <p>Une maquette est une représentation visuelle précise du site : zones de contenu, design global (couleurs, logo, visuels), fonctionnalités. Elle sert à se faire une idée précise, à gagner du temps (moins de changements pendant le développement) et à réfléchir au parcours utilisateur.</p>
+      <p>Elle se compose d'éléments simples : rectangles, ronds, lignes. Par exemple :</p>
+      <div class="wireframe" aria-label="Exemple de maquette fil de fer" role="img">
+        <div>LOGO</div>
+        <div class="wf-nav">NAVBAR</div>
+        <div class="wf-full wf-cover">COVER (div)</div>
+        <div class="wf-full">PRÉSENTATION (div)</div>
+        <div class="wf-full wf-prices"><span>Offre 1</span><span>Offre 2</span><span>Offre 3</span></div>
+        <div class="wf-full wf-grey">ACTUS (div)</div>
+        <div class="wf-full wf-nav">FOOTER</div>
+      </div>
+      <p>Charte graphique de l'exemple : <span class="swatch swatch--jaune"></span>jaune <code>#FFFFCC</code> · <span class="swatch swatch--bleu"></span>bleu <code>#000A6A</code> · <span class="swatch swatch--gris"></span>gris <code>#EEEEEE</code>.</p>
+      <div class="two-col">
+        <div class="callout callout--tip">
+          <strong>Comment faire ?</strong>
+          <ul>
+            <li>S'inspirer des sites voisins et de la concurrence.</li>
+            <li>Chaque élément doit avoir un objectif pour le visiteur.</li>
+            <li>Choisir des couleurs agréables et lisibles (<a href="https://colorhunt.co/">Color Hunt</a>).</li>
+            <li>Une navigation logique.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <strong>Quels outils ?</strong>
+          <p><a href="https://www.figma.com/">Figma</a>, <a href="https://www.canva.com/">Canva</a>, <a href="https://moqups.com/">Moqups</a>, Pencil Project… ou simplement papier et crayon.</p>
+        </div>
+      </div>
+      <div class="callout callout--warn">
+        <strong>À rendre en fin de TD1</strong>
+        <p>La maquette au format numérique (PDF, JPEG ou PNG) et la composition du groupe : nom du groupe, noms et prénoms des membres, sujet choisi.</p>
+      </div>
+
+      <h2 id="td2">TD2 — Architecture et bases HTML</h2>
+      <ol class="steps">
+        <li><strong>Installer un éditeur de code</strong> : Visual Studio Code (recommandé), Notepad++, WebStorm… Dans VS Code : (1) la barre d'outils à gauche (recherche, extensions, Git…), (2) l'explorateur de fichiers, (3) l'éditeur, (4) le terminal en bas.</li>
+        <li><strong>Créer l'architecture du projet</strong> : les dossiers et fichiers décrits dans les <a href="projet.html#architecture">consignes du projet</a>.</li>
+        <li><strong>Exercice 0</strong> : crée un dossier <code>exercices</code>, ouvre-le dans VS Code, crée <code>index.html</code>, tape <code>html:5</code> + <kbd>Tab</kbd> et observe. Essaie aussi <code>div*3</code>, <code>ul&gt;li*3</code>, <code>p+div</code>, <code>lorem20</code> (voir le <a href="ressources.html#emmet">mémo Emmet</a>).</li>
+        <li><strong>Revoir les bases</strong> : <a href="html.html#structure">structure d'une page</a>, <a href="html.html#semantique">sémantique</a>, <a href="html.html#bonnes-pratiques">bonnes pratiques</a>.</li>
+        <li><strong>Exercices 1 à 4</strong> (auto-corrigés) :
+          <ul>
+            <li><a href="html.html#exo-td2-1">Exercice 1 — L'en-tête</a> : titre, navbar, liens, bouton désactivé</li>
+            <li><a href="html.html#exo-td2-2">Exercice 2 — Les articles</a> : section, article, auteur</li>
+            <li><a href="html.html#exo-td2-3">Exercice 3 — Le pied de page</a> : image réduite, lien mailto</li>
+            <li><a href="html.html#exo-td2-4">Exercice 4 — Un tableau</a> : émissions de CO₂ par pays</li>
+          </ul>
+        </li>
+        <li><strong>Projet</strong> : commencer les 5 pages en HTML (sans CSS pour l'instant), en respectant les bonnes pratiques.</li>
+      </ol>
+      <div class="callout callout--tip">
+        <strong>Raccourcis VS Code utiles</strong>
+        <p><kbd>Alt</kbd> + <kbd>Maj</kbd> + <kbd>↓</kbd> dupliquer une ligne · <kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> déplacer une ligne · <kbd>Ctrl</kbd> + <kbd>/</kbd> commenter · <kbd>Maj</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd> indenter automatiquement le fichier.</p>
+      </div>
+
+      <h2 id="td3">TD3 — Mise en page (CSS)</h2>
+      <ol class="steps">
+        <li><strong>Lier une feuille de styles</strong> : crée <code>css/styles.css</code> et ajoute <code>&lt;link rel="stylesheet" href="./css/styles.css"&gt;</code> dans le <code>&lt;head&gt;</code>. Rappel : <a href="css-bases.html#ou-ecrire">les 3 façons d'écrire du CSS</a>.</li>
+        <li><strong>Revoir</strong> : <a href="css-bases.html#selecteurs">les sélecteurs</a> et <a href="css-bases.html#pseudo-classes">les pseudo-classes</a>.</li>
+        <li><strong>Exercices 1 à 4</strong> (auto-corrigés) :
+          <ul>
+            <li><a href="css-bases.html#exo-td3-1">Exercice 1 — Premiers styles</a> : id, classe</li>
+            <li><a href="css-bases.html#exo-td3-2">Exercice 2 — Le menu</a> : marges, alignement, liens</li>
+            <li><a href="css-bases.html#exo-td3-3">Exercice 3 — Le bouton</a> : arrondis, survol</li>
+            <li><a href="css-bases.html#exo-td3-4">Exercice 4 — Les articles</a> : bordures, police Roboto</li>
+          </ul>
+        </li>
+        <li><strong>La mise en forme</strong> : rudimentaire (position, float, width), à une dimension (<a href="mise-en-page.html#flexbox">Flexbox</a>) ou deux (<a href="mise-en-page.html#grid">Grid</a>).</li>
+        <li><strong><a href="mise-en-page.html#exo-td3-5">Exercice 5 — Flexbox</a></strong> : header et cartes.</li>
+        <li><strong>Projet</strong> : appliquer la charte graphique de la maquette à toutes les pages.</li>
+      </ol>
+
+      <nav class="pager" aria-label="Navigation">
+        <a href="../index.html" rel="prev"><small>← Retour</small>Accueil</a>
+        <a href="projet.html" rel="next"><small>Suite →</small>Le projet</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

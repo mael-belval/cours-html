@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO : référencement naturel — R1.02</title>
+  <meta name="description" content="Module 8 : le référencement naturel (SEO), balises title et meta description, sémantique, sitemap.xml, robots.txt et PageSpeed Insights.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+  <script src="../js/playground.js" defer></script>
+  <script src="../js/exercises.js" defer></script>
+  <script src="../js/demos.js" defer></script>
+  <script src="../js/quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules" aria-current="page">Modules</a></li>
+          <li><a href="td.html">TD</a></li>
+          <li><a href="projet.html">Projet</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content mod-8">
+      <header class="module-head">
+        <span class="eyebrow">Module 8</span>
+        <h1>SEO : le référencement naturel</h1>
+        <p class="lead">Le <em>Search Engine Optimization</em> regroupe les techniques qui améliorent la visibilité d'un site dans les résultats des moteurs de recherche, sans payer de publicité.</p>
+        <p class="sources">D'après l'Amphi 4.</p>
+      </header>
+
+      <h2 id="principe">Le principe</h2>
+      <p>Les moteurs de recherche envoient des robots (<em>crawlers</em>) qui parcourent le Web de lien en lien, lisent le code des pages et les classent. Ils ne « voient » pas la page comme toi : ils lisent son HTML. Un HTML clair, sémantique et rapide à charger est donc la base du référencement.</p>
+      <p>Le SEO est un travail de long terme : les effets se mesurent en semaines, voire en mois. Un bon point de départ : le <a href="https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/guide-du-debutant-en-referencement">guide du débutant de France Num</a>.</p>
+
+      <h2 id="bonnes-pratiques">Les bonnes pratiques</h2>
+      <ul class="checklist">
+        <li>✔ Un code source épuré, et un site navigable même sans JavaScript.</li>
+        <li>✔ Un temps de chargement faible (images optimisées, peu de scripts).</li>
+        <li>✔ Un <code>&lt;title&gt;</code> et une <code>meta description</code> uniques et pertinents sur chaque page.</li>
+        <li>✔ Le respect de la sémantique : un seul <code>h1</code>, des titres hiérarchisés, <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>.</li>
+        <li>✔ Des textes alternatifs sur les images.</li>
+        <li>✔ Le respect des règles d'accessibilité : ce qui est bon pour un lecteur d'écran est bon pour un robot.</li>
+        <li>✔ Un fichier <code>sitemap.xml</code> et un fichier <code>robots.txt</code>.</li>
+      </ul>
+
+      <h2 id="title-description">Titre et description <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Le <code>&lt;title&gt;</code> et la <code>&lt;meta name="description"&gt;</code> sont souvent repris tels quels dans la page de résultats. Ils doivent donner envie de cliquer. Au-delà d'environ 60 et 160 caractères, ils sont tronqués.</p>
+      <div class="demo" data-demo="serp"></div>
+
+      <h2 id="semantique">La sémantique</h2>
+      <div class="two-col">
+        <div>
+          <h3>✗ Illisible pour un robot</h3>
+          <pre><code>&lt;div class="top"&gt;
+  &lt;div class="big"&gt;Ma boulangerie&lt;/div&gt;
+  &lt;div class="links"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="content"&gt;
+  &lt;div class="big2"&gt;Nos pains&lt;/div&gt;
+  &lt;div&gt;Pains au levain…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div>
+          <h3>✓ Structuré et explicite</h3>
+          <pre><code>&lt;header&gt;
+  &lt;h1&gt;Ma boulangerie&lt;/h1&gt;
+  &lt;nav&gt;…&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;h2&gt;Nos pains&lt;/h2&gt;
+  &lt;p&gt;Pains au levain…&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+      </div>
+      <p>Les deux versions peuvent avoir exactement le même rendu. Mais seule la seconde dit au moteur ce qui est le titre principal, la navigation, le contenu.</p>
+
+      <h2 id="sitemap-robots">sitemap.xml et robots.txt <span class="section-kind section-kind--demo">Démo</span></h2>
+      <ul>
+        <li><strong><code>sitemap.xml</code></strong> liste les pages (et autres fichiers) du site et leurs relations : le robot sait ce qu'il doit explorer.</li>
+        <li><strong><code>robots.txt</code></strong>, placé à la racine du site, indique aux robots ce qu'ils peuvent ou ne peuvent pas explorer.</li>
+      </ul>
+      <p>Génère les deux fichiers pour ton projet :</p>
+      <div class="demo" data-demo="robots"></div>
+      <p>D'autres fichiers « à la racine » existent (<code>security.txt</code>, <code>humans.txt</code>, <code>ads.txt</code>…) : voir <a href="https://robots-txt.com/">robots-txt.com</a>.</p>
+
+      <h2 id="pagespeed">Mesurer : PageSpeed Insights</h2>
+      <p><a href="https://pagespeed.web.dev/">PageSpeed Insights</a> (Google) analyse une page en ligne et donne quatre scores sur 100, en version mobile et ordinateur : <strong>performances</strong>, <strong>accessibilité</strong>, <strong>bonnes pratiques</strong> et <strong>SEO</strong>, avec des explications et des conseils pour les améliorer.</p>
+      <p>Le même outil, appelé <strong>Lighthouse</strong>, est intégré à Chrome : <kbd>F12</kbd> → onglet <em>Lighthouse</em>. Il fonctionne aussi sur un fichier local : idéal pour tester ton projet avant le rendu.</p>
+
+      <article class="exercise" data-exercise="seo/page" id="exo-seo">
+        <header><h3>Exercice — Une page bien référencée <span class="section-kind section-kind--exo">À toi de jouer</span></h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Cette page « fonctionne », mais elle est mal structurée pour un moteur de recherche. Réécris-la pour valider tous les critères. Son contenu : la page d'accueil d'une boulangerie artisanale à Amiens.</p>
+        <div class="playground" data-playground data-id="seo-page" data-height="18rem">
+          <script type="text/plain" data-lang="html">
+            <!DOCTYPE html>
+            <html>
+              <head>
+                <meta charset="utf-8">
+                <title>Accueil</title>
+              </head>
+              <body>
+                <div class="top">
+                  <h1>La Mie Câline</h1>
+                  <div class="menu"><a href="#">Accueil</a> <a href="#">Nos produits</a> <a href="#">Contact</a></div>
+                </div>
+                <h1>Bienvenue !</h1>
+                <h4>Nos pains</h4>
+                <p>Pains au levain naturel, cuits chaque matin dans notre four à bois.</p>
+                <img src="https://picsum.photos/id/431/300/150">
+                <div class="bas">© La Mie Câline, 12 rue des Lilas, Amiens</div>
+              </body>
+            </html>
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;La Mie Câline — Boulangerie artisanale à Amiens&lt;/title&gt;
+    &lt;meta name="description" content="Pains au levain, viennoiseries pur beurre et pâtisseries maison, cuits chaque matin au four à bois à Amiens."&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;
+      &lt;p class="logo"&gt;La Mie Câline&lt;/p&gt;
+      &lt;nav&gt;&lt;a href="#"&gt;Accueil&lt;/a&gt; &lt;a href="#"&gt;Nos produits&lt;/a&gt; &lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Boulangerie artisanale à Amiens&lt;/h1&gt;
+      &lt;h2&gt;Nos pains&lt;/h2&gt;
+      &lt;p&gt;Pains au levain naturel, cuits chaque matin dans notre four à bois.&lt;/p&gt;
+      &lt;img src="…" alt="Pains au levain sortant du four"&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;© La Mie Câline, 12 rue des Lilas, Amiens&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </details>
+      </article>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <details class="disclosure">
+        <summary>Des URL lisibles</summary>
+        <p><code>/produits/pain-au-levain.html</code> est plus parlant (pour l'humain comme pour le robot) que <code>/page.php?id=482</code>. Dans le projet : des noms de fichiers en minuscules, sans espaces ni accents, avec des tirets.</p>
+      </details>
+      <details class="disclosure">
+        <summary>Le partage sur les réseaux sociaux (Open Graph)</summary>
+        <p>Ces balises contrôlent l'aperçu affiché quand on partage ton lien :</p>
+        <pre><code>&lt;meta property="og:title" content="La Mie Câline"&gt;
+&lt;meta property="og:description" content="Boulangerie artisanale à Amiens"&gt;
+&lt;meta property="og:image" content="https://www.exemple.fr/img/partage.jpg"&gt;</code></pre>
+      </details>
+      <details class="disclosure">
+        <summary>Les liens entrants</summary>
+        <p>Un site vers lequel pointent beaucoup de sites de qualité est jugé plus fiable par les moteurs. C'est l'idée fondatrice de l'algorithme PageRank de Google (1998).</p>
+      </details>
+
+      <h2 id="quiz">Quiz</h2>
+      <form class="quiz" data-quiz>
+        <fieldset data-answer="c">
+          <legend>1. À quoi sert le fichier robots.txt ?</legend>
+          <label><input type="radio" name="q1" value="a"> À lister toutes les pages du site</label>
+          <label><input type="radio" name="q1" value="b"> À bloquer les pirates</label>
+          <label><input type="radio" name="q1" value="c"> À indiquer aux robots ce qu'ils peuvent explorer</label>
+          <p class="explain" hidden>La liste des pages, c'est le sitemap. Et robots.txt n'est pas une protection : c'est une consigne que les robots honnêtes respectent.</p>
+        </fieldset>
+        <fieldset data-answer="a">
+          <legend>2. Quel élément est le plus souvent affiché comme titre cliquable dans Google ?</legend>
+          <label><input type="radio" name="q2" value="a"> Le contenu de &lt;title&gt;</label>
+          <label><input type="radio" name="q2" value="b"> Le premier &lt;h2&gt;</label>
+          <label><input type="radio" name="q2" value="c"> Le nom du fichier</label>
+          <p class="explain" hidden>D'où l'importance d'un title unique et descriptif sur chaque page.</p>
+        </fieldset>
+        <fieldset data-answer="b">
+          <legend>3. Accessibilité et SEO…</legend>
+          <label><input type="radio" name="q3" value="a"> sont sans rapport</label>
+          <label><input type="radio" name="q3" value="b"> se renforcent mutuellement</label>
+          <label><input type="radio" name="q3" value="c"> s'opposent : il faut choisir</label>
+          <p class="explain" hidden>Sémantique, textes alternatifs, titres hiérarchisés, liens explicites : les mêmes pratiques servent les deux.</p>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">Valider</button>
+        <button class="btn" type="reset">Recommencer</button>
+        <p class="quiz__score" role="status"></p>
+      </form>
+
+      <nav class="pager" aria-label="Modules">
+        <a href="accessibilite.html" rel="prev"><small>← Module précédent</small>Accessibilité</a>
+        <a href="projet.html" rel="next"><small>Et maintenant →</small>Le projet</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

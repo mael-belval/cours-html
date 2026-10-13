@@ -1,0 +1,67 @@
+# Plan du site de support — R1.02 « Internet et Web » (BUT1)
+
+## 1. Analyse des supports
+
+| Support | Contenu principal | Ce qui gagnerait à être interactif |
+|---|---|---|
+| **Amphi 1** | Histoire d'Internet et du Web (ARPANET → WWW → réseaux sociaux), navigateurs & moteurs de rendu, W3C, Internet ≠ Web (protocoles), HTTP client/serveur, front/back/fullstack, composants du web (HTML/CSS/JS/PHP/SQL), balises HTML, `<head>`/`<body>`, DOM | Frise chronologique, simulateur requête/réponse HTTP, visualiseur d'arbre DOM |
+| **Amphi 2** | CSS : séparation structure/apparence, historique, 3 façons d'intégrer le CSS, syntaxe, propriétés génériques vs déclinaisons, sélecteurs (balise, classe, id, descendants, enfants, adjacents, attributs, pseudo-classes), couleurs RVB/hexa, texte, fond, box, ombres | Testeur de sélecteurs, convertisseur de couleurs, générateur d'ombres |
+| **Amphi 3** | Box model, flux block/inline, `position` (relative/absolute/fixed), `float`, Flexbox (direction, justify, align, flex-grow), Grid, Bootstrap (breakpoints, containers, grille 12 col., navbar, formulaires, composants) | Box model à curseurs, démo position, **playgrounds Flexbox & Grid**, grille Bootstrap |
+| **Amphi 4** | Responsive (mobile-first, breakpoints, media queries, unités px/em/rem/%/vw/vh, viewport), frameworks, accessibilité (loi, RGAA, WCAG, règles, ARIA), SEO (sémantique, sitemap, robots.txt, PageSpeed) | Simulateur de largeur d'écran, calculateur d'unités, simulateur de daltonisme, vérificateur de contraste, aperçu Google, générateurs robots/sitemap |
+| **TD1** | Observation de sites, éléments d'un site, maquettage, choix du sujet projet | Grille d'observation, checklist maquette |
+| **TD2** | IDE, architecture, bonnes pratiques HTML, squelette, Emmet, exercices 1→4 (navbar, articles, footer, tableau) | **Exercices HTML auto-corrigés** dans un éditeur en ligne, mémo Emmet |
+| **TD3** | Où écrire le CSS, sélecteurs, pseudo-classes, exercices 1→5 (header, menu, bouton, articles, flexbox) | **Exercices CSS auto-corrigés** |
+| **Projet** | 5 pages min., Bootstrap, responsive, CTA, validation W3C, code propre, rendu ZIP Moodle | Checklist de rendu persistante (localStorage) |
+
+## 2. Principes
+
+- **Vanilla JS + vanilla CSS**, aucune dépendance, aucun build. Fonctionne en ouvrant `index.html` (y compris en `file://`) et sur n'importe quel hébergement statique (GitHub Pages, Moodle…).
+- Le site **montre l'exemple** : HTML sémantique, valide W3C, accessible (lien d'évitement, navigation clavier, contrastes AA, `prefers-reduced-motion`), responsive mobile-first, thème clair/sombre.
+- Chaque module suit la même structure :
+  1. **L'essentiel** — rappel concis du cours (pas une copie des slides)
+  2. **Démo** — composant interactif pour « voir » la notion
+  3. **À toi de jouer** — exercices dans un éditeur live avec vérification automatique
+  4. **Pour aller plus loin** — approfondissements hors programme (spécificité, `box-sizing`, `sticky`, `clamp()`, ARIA…)
+  5. **Quiz** — auto-évaluation rapide
+- Progression (exercices réussis, checklist projet) stockée en `localStorage`, sans compte.
+
+## 3. Arborescence du site
+
+```
+index.html                 Accueil : parcours, modules, progression
+pages/
+  internet-web.html        M1 — Internet & Web (Amphi 1)
+  html.html                M2 — HTML & DOM (Amphi 1 + TD2)
+  css-bases.html           M3 — CSS : sélecteurs & apparence (Amphi 2 + TD3)
+  mise-en-page.html        M4 — Box model, position, Flexbox, Grid (Amphi 3 + TD3)
+  bootstrap.html           M5 — Bootstrap (Amphi 3)
+  responsive.html          M6 — Responsive (Amphi 4)
+  accessibilite.html       M7 — Accessibilité (Amphi 4)
+  seo.html                 M8 — SEO (Amphi 4)
+  td.html                  Les TD pas à pas (TD1, TD2, TD3) + liens vers les exos
+  projet.html              Consignes, architecture, checklist de rendu
+  ressources.html          Outils, docs, mémo Emmet, glossaire
+css/
+  style.css                Design system (tokens, thème sombre), mise en page, composants
+js/
+  main.js                  En-tête/navigation partagés, thème, progression
+  playground.js            Éditeur HTML/CSS live (iframe srcdoc)
+  exercises.js             Moteur d'exercices auto-corrigés + catalogue des vérifications
+  quiz.js                  Quiz
+  demos.js                 Démos interactives (une fonction par démo, init via data-demo)
+supports/                  PDFs originaux (non versionnés)
+```
+
+## 4. Composants transverses
+
+- **Playground** `<div class="playground">` + `<template data-lang="html|css">` : onglets, édition, aperçu live, réinitialiser, ouvrir en plein écran.
+- **Exercice** `data-exercise="id"` : un playground + une liste de critères vérifiés sur le DOM de l'aperçu (`querySelector`, `getComputedStyle`). Bouton « Vérifier », solution dépliable.
+- **Quiz** `data-quiz` : questions en JSON inline, feedback immédiat et explication.
+- **Démo** `data-demo="nom"` : initialisée par `demos.js`.
+
+## 5. Lots de développement
+
+1. **Socle** : design system, layout, navigation, accueil, playground, moteur d'exercices, quiz. ✅
+2. **Modules M1 → M4** (cœur du semestre, TD2/TD3 auto-corrigés). ✅
+3. **Modules M5 → M8** + page projet + ressources. ✅
+4. Pistes ensuite : mode « enseignant » (afficher toutes les solutions), export de progression, plus d'exos par notion, intégration JS (DOM, événements) si le cours s'étend, traduction des démos en fiches imprimables.

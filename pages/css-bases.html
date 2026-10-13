@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS : sélecteurs &amp; apparence — R1.02</title>
+  <meta name="description" content="Module 3 : lier une feuille de styles, sélecteurs, pseudo-classes, couleurs, texte, fonds, ombres et exercices du TD3.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+  <script src="../js/playground.js" defer></script>
+  <script src="../js/exercises.js" defer></script>
+  <script src="../js/demos.js" defer></script>
+  <script src="../js/quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules" aria-current="page">Modules</a></li>
+          <li><a href="td.html">TD</a></li>
+          <li><a href="projet.html">Projet</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content mod-3">
+      <header class="module-head">
+        <span class="eyebrow">Module 3</span>
+        <h1>CSS : sélecteurs &amp; apparence</h1>
+        <p class="lead">CSS (<em>Cascading Style Sheets</em>) décrit l'apparence d'un document HTML : couleurs, typographie, espacements, disposition…</p>
+        <p class="sources">D'après l'Amphi 2 et le TD3.</p>
+      </header>
+
+      <h2 id="pourquoi">Séparer structure et apparence</h2>
+      <p>HTML est né en 1991, CSS en 1996. Entre les deux, on mettait en forme avec des balises et des attributs : <code>&lt;font color="red"&gt;</code>, <code>bgcolor</code>… Résultat : un code illisible, et il fallait modifier chaque page pour changer une couleur.</p>
+      <p>Avec CSS, le HTML ne contient plus que le contenu ; <strong>une seule feuille de styles</strong> habille toutes les pages du site, et peut s'adapter au support (écran, mobile, impression…).</p>
+      <details class="disclosure">
+        <summary>Les versions de CSS</summary>
+        <ul>
+          <li><strong>CSS 1</strong> (1996) : texte, polices, marges.</li>
+          <li><strong>CSS-P</strong> (1997) : positionnement des éléments.</li>
+          <li><strong>CSS 2</strong> (1998) : types de médias (écran, impression…), accessibilité.</li>
+          <li><strong>CSS 3</strong> (depuis 1999) : découpé en modules qui évoluent séparément — nouveaux sélecteurs, animations, transitions, ombres, Flexbox, Grid…</li>
+        </ul>
+      </details>
+
+      <h2 id="ou-ecrire">Où écrire le CSS ?</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>① Fichier séparé ✓</h3>
+          <p>La solution à privilégier : les mêmes styles pour toutes les pages.</p>
+          <pre><code>&lt;head&gt;
+  &lt;link rel="stylesheet"
+        href="./css/styles.css"&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+        <div class="card">
+          <h3>② Balise &lt;style&gt;</h3>
+          <p>Dans le <code>&lt;head&gt;</code>, pour un besoin ponctuel propre à une page.</p>
+          <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    p { color: navy; }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+        <div class="card">
+          <h3>③ Attribut style</h3>
+          <p>À éviter : on mélange à nouveau contenu et apparence.</p>
+          <pre><code>&lt;p style="color: navy;"&gt;
+  Texte
+&lt;/p&gt;</code></pre>
+        </div>
+      </div>
+
+      <h2 id="syntaxe">La syntaxe</h2>
+      <pre><code>p, div {                      ← sélecteur(s) : à QUI s'applique la règle
+  background: white;          ← propriété: valeur;
+  border: 1px solid darkgrey;
+  color: darkgrey;
+  margin: 1em;
+}                             ← la règle est entre accolades</code></pre>
+      <p>Chaque déclaration se termine par un point-virgule. Par convention, on peut ranger les propriétés par ordre alphabétique pour s'y retrouver.</p>
+      <h3>Propriétés raccourcies et déclinaisons</h3>
+      <p>Certaines propriétés regroupent plusieurs déclinaisons : <code>margin: 3em;</code> équivaut à <code>margin-top</code>, <code>margin-right</code>, <code>margin-bottom</code> et <code>margin-left</code> à <code>3em</code>. Une déclinaison écrite <strong>après</strong> remplace la valeur générique. Essaie d'inverser les deux lignes :</p>
+      <div class="playground" data-playground data-height="10rem">
+        <script type="text/plain" data-lang="css">
+          div {
+            background: #dbeafe;
+            border: 2px solid #1d4ed8;
+            margin: 3em;
+            margin-bottom: 5em;
+          }
+        </script>
+        <script type="text/plain" data-lang="html">
+          <div>Boîte 1</div>
+          <div>Boîte 2</div>
+        </script>
+      </div>
+      <div class="callout">
+        <strong>Raccourcis à 1, 2, 3 ou 4 valeurs</strong>
+        <p><code>margin: 10px;</code> (partout) · <code>margin: 10px 20px;</code> (haut/bas, gauche/droite) · <code>margin: 10px 20px 30px 40px;</code> (haut, droite, bas, gauche : le sens des aiguilles d'une montre).</p>
+      </div>
+
+      <h2 id="selecteurs">Les sélecteurs <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Le sélecteur désigne les éléments auxquels s'applique la règle. Tape un sélecteur : les éléments ciblés sont surlignés dans le code.</p>
+      <div class="demo" data-demo="selectors"></div>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Récapitulatif des sélecteurs</caption>
+          <thead><tr><th scope="col">Sélecteur</th><th scope="col">Cible</th></tr></thead>
+          <tbody>
+            <tr><td><code>h1</code></td><td>toutes les balises <code>h1</code></td></tr>
+            <tr><td><code>.titre</code></td><td>tous les éléments de classe <code>titre</code></td></tr>
+            <tr><td><code>h1.titre</code></td><td>les <code>h1</code> de classe <code>titre</code></td></tr>
+            <tr><td><code>#contenu</code></td><td>l'élément d'id <code>contenu</code> (un id est <strong>unique</strong> dans la page)</td></tr>
+            <tr><td><code>h1, h2, h3</code></td><td>les <code>h1</code>, les <code>h2</code> et les <code>h3</code></td></tr>
+            <tr><td><code>#page a</code></td><td>les liens <strong>descendants</strong> de <code>#page</code>, à n'importe quelle profondeur</td></tr>
+            <tr><td><code>#page &gt; a</code></td><td>les liens <strong>enfants directs</strong> de <code>#page</code></td></tr>
+            <tr><td><code>p + a</code></td><td>un lien qui suit <strong>immédiatement</strong> un paragraphe</td></tr>
+            <tr><td><code>img[title]</code></td><td>les images qui ont un attribut <code>title</code></td></tr>
+            <tr><td><code>a[lang='fr']</code></td><td>les liens dont l'attribut <code>lang</code> vaut <code>fr</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pseudo-classes">Les pseudo-classes</h2>
+      <p>Une pseudo-classe cible un élément <strong>dans un certain état</strong> : survolé, cliqué, visité, ayant le focus… Survole, clique, et utilise <kbd>Tab</kbd> dans l'aperçu.</p>
+      <div class="playground" data-playground data-height="12rem">
+        <script type="text/plain" data-lang="css">
+          a { color: #1d4ed8; }
+          a:visited { color: #7e22ce; }   /* lien déjà visité */
+          a:hover { color: #c2410c; }     /* survol de la souris */
+          a:active { color: red; }        /* pendant le clic */
+
+          #bloc { padding: 1em; border: 1px solid transparent; }
+          #bloc:hover { border-color: gray; background: #f3f4f6; }
+
+          .champ:focus { outline: 3px solid orange; }
+
+          li:first-child { font-weight: bold; }
+          li:nth-child(even) { background: #eef; }
+        </script>
+        <script type="text/plain" data-lang="html">
+          <p><a href="#">Un lien</a></p>
+          <div id="bloc">Survole-moi</div>
+          <p><input class="champ" placeholder="Clique ici"></p>
+          <ul><li>Un</li><li>Deux</li><li>Trois</li><li>Quatre</li></ul>
+        </script>
+      </div>
+      <p>La liste complète est sur <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Pseudo-classes">MDN</a>.</p>
+
+      <h2 id="couleurs">Les couleurs <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>À l'écran, une couleur est un mélange de <strong>rouge</strong>, <strong>vert</strong> et <strong>bleu</strong> (RVB, ou RGB en anglais), chacun de 0 à 255 : soit plus de 16 millions de couleurs. En CSS, on peut l'écrire de plusieurs façons :</p>
+      <ul>
+        <li>un <strong>nom</strong> prédéfini : <code>blue</code>, <code>tomato</code>, <code>darkgrey</code>… ;</li>
+        <li><code>rgb(0, 186, 0)</code>, ou <code>rgba(100, 100, 100, 0.5)</code> avec une opacité ;</li>
+        <li>un code <strong>hexadécimal</strong> à 6 ou 3 chiffres : <code>#0099CC</code>, <code>#C3C</code> (= <code>#CC33CC</code>).</li>
+      </ul>
+      <div class="demo" data-demo="colors"></div>
+
+      <h2 id="texte-fond">Texte et fond</h2>
+      <div class="two-col">
+        <div>
+          <h3>Texte</h3>
+          <ul>
+            <li><code>font-family</code> : <code>Arial, sans-serif</code> (toujours finir par une famille générique)</li>
+            <li><code>font-size</code> : <code>16px</code>, <code>1.2rem</code>, <code>120%</code></li>
+            <li><code>font-weight</code> : <code>normal</code>, <code>bold</code>, <code>100</code> à <code>900</code></li>
+            <li><code>font-style</code> : <code>normal</code>, <code>italic</code></li>
+            <li><code>color</code> : couleur du texte</li>
+            <li><code>text-align</code> : <code>left</code>, <code>center</code>, <code>right</code>, <code>justify</code></li>
+            <li><code>text-decoration</code> : <code>none</code>, <code>underline</code>, <code>line-through</code></li>
+            <li><code>text-transform</code> : <code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Fond</h3>
+          <ul>
+            <li><code>background-color</code> : couleur de fond</li>
+            <li><code>background-image</code> : <code>url(img/fond.jpg)</code> ou un dégradé <code>linear-gradient(…)</code></li>
+            <li><code>background-repeat</code> : <code>repeat</code>, <code>no-repeat</code>, <code>repeat-x</code></li>
+            <li><code>background-position</code> : <code>center</code>, <code>top right</code>…</li>
+            <li><code>background-size</code> : <code>cover</code>, <code>contain</code></li>
+            <li><code>background-attachment</code> : <code>scroll</code>, <code>fixed</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="playground" data-playground data-height="12rem">
+        <script type="text/plain" data-lang="css">
+          .banniere {
+            background-image: linear-gradient(135deg, #1d4ed8, #7e22ce);
+            color: white;
+            font-family: Georgia, serif;
+            padding: 2em;
+            text-align: center;
+          }
+          .banniere h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+          }
+          .banniere p {
+            font-style: italic;
+          }
+        </script>
+        <script type="text/plain" data-lang="html">
+          <div class="banniere">
+            <h1>Boulangerie</h1>
+            <p>Pains et viennoiseries artisanales</p>
+          </div>
+        </script>
+      </div>
+
+      <h2 id="ombres">Les ombres <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p><code>box-shadow</code> (ombre d'une boîte) et <code>text-shadow</code> (ombre d'un texte) prennent : décalage horizontal, décalage vertical, flou, (étendue pour box-shadow) et couleur.</p>
+      <div class="demo" data-demo="shadow"></div>
+
+      <h2 id="exercices">Exercices du TD3 <span class="section-kind section-kind--exo">À toi de jouer</span></h2>
+      <p>On reprend la page du TD2. Le HTML est fourni : <strong>écris uniquement dans l'onglet <code>styles.css</code></strong> (sauf mention contraire).</p>
+
+      <article class="exercise" data-exercise="css/td3-exo1" id="exo-td3-1">
+        <header><h3>TD3 · Exercice 1 — Premiers styles</h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Grâce à son <strong>id</strong> : le titre au centre de la page, en gras et en bleu. Grâce à une <strong>classe</strong> : une couleur d'arrière-plan sur tout le header.</p>
+        <div class="playground" data-playground data-id="css-td3-1">
+          <script type="text/plain" data-lang="css">
+            /* Écris tes styles ici */
+
+          </script>
+          <script type="text/plain" data-lang="html">
+            <header class="entete">
+              <h1 id="titre">Mon site</h1>
+              <nav>
+                <ul>
+                  <li><a href="#">Accueil</a></li>
+                  <li><a href="#">Articles</a></li>
+                  <li><a href="#">Contact</a></li>
+                </ul>
+              </nav>
+              <button disabled>Connexion</button>
+            </header>
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>#titre {
+  color: blue;
+  font-weight: bold;
+  text-align: center;
+}
+
+.entete {
+  background-color: #dbeafe;
+}</code></pre>
+        </details>
+      </article>
+
+      <article class="exercise" data-exercise="css/td3-exo2" id="exo-td3-2">
+        <header><h3>TD3 · Exercice 2 — Le menu</h3><span class="badge-done">✓ Réussi</span></header>
+        <ul>
+          <li>Supprimer les marges blanches autour du header.</li>
+          <li>Ajouter des marges internes au header pour que le contenu ne soit plus « collé aux bords ».</li>
+          <li>Aligner les 3 éléments du menu sur une ligne, avec une marge à gauche et à droite de chacun.</li>
+          <li>Supprimer les puces, puis la décoration des liens (soulignement et couleur).</li>
+        </ul>
+        <div class="playground" data-playground data-id="css-td3-2">
+          <script type="text/plain" data-lang="css">
+            .entete {
+              background-color: #dbeafe;
+            }
+
+          </script>
+          <script type="text/plain" data-lang="html">
+            <header class="entete">
+              <h1 id="titre">Mon site</h1>
+              <nav>
+                <ul>
+                  <li><a href="#">Accueil</a></li>
+                  <li><a href="#">Articles</a></li>
+                  <li><a href="#">Contact</a></li>
+                </ul>
+              </nav>
+              <button disabled>Connexion</button>
+            </header>
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Un indice</summary>
+          <p>Les marges blanches viennent du <code>body</code> (8px par défaut). Pour aligner les <code>li</code>, essaie <code>display: inline-block</code>… ou <code>display: flex</code> sur le <code>ul</code> (on le verra au module suivant).</p>
+        </details>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>body {
+  margin: 0;
+}
+
+.entete {
+  background-color: #dbeafe;
+  padding: 1em 2em;
+}
+
+.entete nav li {
+  display: inline-block;
+  list-style: none;
+  margin: 0 1em;
+}
+
+.entete nav a {
+  color: inherit;
+  text-decoration: none;
+}</code></pre>
+        </details>
+      </article>
+
+      <article class="exercise" data-exercise="css/td3-exo3" id="exo-td3-3">
+        <header><h3>TD3 · Exercice 3 — Le bouton</h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Réactive le bouton (dans le HTML, cette fois). Il doit avoir des bords arrondis, un fond vert clair, être agrandi pour faciliter le clic, et au survol : un fond gris foncé et une écriture blanche.</p>
+        <div class="playground" data-playground data-id="css-td3-3">
+          <script type="text/plain" data-lang="css">
+            /* Styles du bouton */
+
+          </script>
+          <script type="text/plain" data-lang="html">
+            <header class="entete">
+              <h1 id="titre">Mon site</h1>
+              <button disabled>Connexion</button>
+            </header>
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>button {
+  background-color: lightgreen;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.75em 1.5em;
+}
+
+button:hover {
+  background-color: #333;
+  color: white;
+}</code></pre>
+        </details>
+      </article>
+
+      <article class="exercise" data-exercise="css/td3-exo4" id="exo-td3-4">
+        <header><h3>TD3 · Exercice 4 — Les articles</h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Les articles doivent être écartés du bord de la page et entourés d'une bordure. Le titre des articles est écrit avec la police <strong>Roboto</strong> (déjà chargée depuis Google Fonts dans cet exercice). L'auteur est écrit plus petit et en italique.</p>
+        <div class="playground" data-playground data-id="css-td3-4" data-head='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap">'>
+          <script type="text/plain" data-lang="css">
+            /* Styles des articles */
+
+          </script>
+          <script type="text/plain" data-lang="html">
+            <section>
+              <h2>Actualités</h2>
+              <article>
+                <h3>Ouverture des inscriptions</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, voluptate.</p>
+                <p class="auteur">Par Ada Lovelace</p>
+              </article>
+              <article>
+                <h3>Journée portes ouvertes</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum, nihil.</p>
+                <p class="auteur">Par Alan Turing</p>
+              </article>
+            </section>
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>article {
+  border: 1px solid #ccc;
+  margin: 1em 2em;
+  padding: 1em;
+}
+
+article h3 {
+  font-family: "Roboto", sans-serif;
+}
+
+.auteur {
+  font-size: 0.8em;
+  font-style: italic;
+}</code></pre>
+        </details>
+      </article>
+
+      <article class="exercise" data-exercise="css/selecteurs" id="exo-selecteurs">
+        <header><h3>Défi — Uniquement avec des sélecteurs</h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Interdiction de toucher au HTML ! Trouve le bon sélecteur pour chaque critère.</p>
+        <div class="playground" data-playground data-id="css-selecteurs">
+          <script type="text/plain" data-lang="css">
+            /* Que des sélecteurs, pas de nouvelles classes ! */
+
+          </script>
+          <script type="text/plain" data-lang="html">
+            <div id="menu">
+              <a href="#">Accueil</a>
+              <a href="#">Blog</a>
+            </div>
+            <h2>Présentation</h2>
+            <p>Ce paragraphe suit directement un h2.</p>
+            <p class="important">Ce paragraphe est important.</p>
+            <h2>Galerie</h2>
+            <p>Encore un paragraphe après un h2, avec un <a href="#">lien hors du menu</a>.</p>
+            <img src="https://picsum.photos/id/237/120/80" title="Un chien" alt="Un chien">
+            <img src="https://picsum.photos/id/1025/120/80" alt="Un autre chien">
+            <p>Un <span class="important">mot important</span> dans un paragraphe normal.</p>
+          </script>
+        </div>
+        <details class="disclosure">
+          <summary>Voir une solution</summary>
+          <pre><code>h2 { color: green; }
+.important { font-weight: bold; }
+#menu a { color: red; }
+h2 + p { font-style: italic; }
+img[title] { border: 3px solid black; }</code></pre>
+        </details>
+      </article>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h3>La cascade et la spécificité</h3>
+      <p>Quand plusieurs règles ciblent le même élément, laquelle gagne ? Le navigateur compare leur <strong>spécificité</strong> : (id, classes, balises). La plus forte l'emporte ; à égalité, c'est la <strong>dernière écrite</strong> qui gagne (c'est la « cascade »).</p>
+      <div class="demo" data-demo="specificity"></div>
+      <div class="playground" data-playground data-height="9rem">
+        <script type="text/plain" data-lang="css">
+          /* Quelle couleur pour le titre ? Devine avant de regarder. */
+          #principal { color: green; }
+          .titre { color: red; }
+          h1 { color: blue; }
+        </script>
+        <script type="text/plain" data-lang="html">
+          <h1 id="principal" class="titre">De quelle couleur suis-je ?</h1>
+        </script>
+      </div>
+      <details class="disclosure">
+        <summary>L'héritage</summary>
+        <p>Certaines propriétés (surtout celles du texte : <code>color</code>, <code>font-family</code>, <code>font-size</code>…) se transmettent aux enfants. C'est pour ça qu'un <code>body { font-family: … }</code> suffit pour toute la page. Les propriétés de boîte (<code>margin</code>, <code>border</code>, <code>background</code>…) ne s'héritent pas.</p>
+      </details>
+      <details class="disclosure">
+        <summary>Les variables CSS (propriétés personnalisées)</summary>
+        <p>Idéal pour la charte graphique du projet : on définit les couleurs une fois, on les réutilise partout.</p>
+        <pre><code>:root {
+  --couleur-principale: #000a6a;
+  --couleur-fond: #ffffcc;
+}
+header { background: var(--couleur-principale); }
+body   { background: var(--couleur-fond); }</code></pre>
+      </details>
+      <details class="disclosure">
+        <summary>Déboguer avec les DevTools</summary>
+        <p>Inspecte un élément (clic droit → <em>Inspecter</em>) : le panneau <em>Styles</em> liste toutes les règles qui le ciblent, les déclarations barrées sont celles qui ont perdu la cascade. Tu peux y modifier les valeurs en direct.</p>
+      </details>
+
+      <h2 id="quiz">Quiz</h2>
+      <form class="quiz" data-quiz>
+        <fieldset data-answer="b">
+          <legend>1. Quel sélecteur cible l'élément &lt;div id="menu"&gt; ?</legend>
+          <label><input type="radio" name="q1" value="a"> <code>.menu</code></label>
+          <label><input type="radio" name="q1" value="b"> <code>#menu</code></label>
+          <label><input type="radio" name="q1" value="c"> <code>menu</code></label>
+          <p class="explain" hidden># pour un id, . pour une classe, rien pour un nom de balise.</p>
+        </fieldset>
+        <fieldset data-answer="c">
+          <legend>2. <code>nav &gt; a</code> cible…</legend>
+          <label><input type="radio" name="q2" value="a"> tous les liens situés dans nav, à n'importe quelle profondeur</label>
+          <label><input type="radio" name="q2" value="b"> le lien placé juste après nav</label>
+          <label><input type="radio" name="q2" value="c"> les liens enfants directs de nav</label>
+          <p class="explain" hidden>&gt; = enfant direct. Un simple espace (nav a) = descendant à n'importe quelle profondeur. + = frère immédiatement suivant.</p>
+        </fieldset>
+        <fieldset data-answer="a">
+          <legend>3. <code>#C3C</code> équivaut à…</legend>
+          <label><input type="radio" name="q3" value="a"> <code>#CC33CC</code></label>
+          <label><input type="radio" name="q3" value="b"> <code>#C3C000</code></label>
+          <label><input type="radio" name="q3" value="c"> <code>#C3CC3C</code></label>
+          <p class="explain" hidden>En notation courte, chaque chiffre est doublé : C→CC, 3→33, C→CC.</p>
+        </fieldset>
+        <fieldset data-answer="b">
+          <legend>4. Quelle est la méthode recommandée pour lier du CSS ?</legend>
+          <label><input type="radio" name="q4" value="a"> L'attribut style sur chaque balise</label>
+          <label><input type="radio" name="q4" value="b"> Un fichier .css lié par &lt;link&gt; dans le &lt;head&gt;</label>
+          <label><input type="radio" name="q4" value="c"> Une balise &lt;style&gt; dans le &lt;body&gt;</label>
+          <p class="explain" hidden>Un fichier séparé est partagé par toutes les pages et mis en cache par le navigateur.</p>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">Valider</button>
+        <button class="btn" type="reset">Recommencer</button>
+        <p class="quiz__score" role="status"></p>
+      </form>
+
+      <nav class="pager" aria-label="Modules">
+        <a href="html.html" rel="prev"><small>← Module précédent</small>HTML &amp; DOM</a>
+        <a href="mise-en-page.html" rel="next"><small>Module suivant →</small>Mise en page</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

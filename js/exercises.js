@@ -1,0 +1,307 @@
+/* ==========================================================================
+   exercises.js — exercices auto-corrigés
+   Un exercice = un élément [data-exercise="module/nom"] contenant un playground.
+   Les critères sont définis dans CHECKS ci-dessous : chaque test reçoit un
+   contexte { doc, win, $, $$, css, code, pg } et renvoie true / false.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const C = () => window.R102.color;
+
+  // ---------- Petits utilitaires pour écrire les tests ----------
+  const rgb = (str) => C().parse(str) || { r: 0, g: 0, b: 0, a: 0 };
+  const isBluish = (str) => { const c = rgb(str); return c.b > 100 && c.b > c.r + 40 && c.b > c.g + 20; };
+  const isGreenish = (str) => { const c = rgb(str); return c.a > 0 && c.g > 120 && c.g >= c.r && c.g > c.b; };
+  const px = (v) => parseFloat(v) || 0;
+  const DEFAULT_LINK = ["rgb(0, 0, 238)", "rgb(85, 26, 139)"];
+  const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
+
+  // Parcourt les règles CSS de l'aperçu (pour tester :hover, @media…)
+  function rules(doc) {
+    const out = [];
+    const walk = (list, media) => {
+      [...list].forEach((r) => {
+        if (r.cssRules && r.media) walk(r.cssRules, r.media.mediaText);
+        else if (r.selectorText) out.push({ sel: r.selectorText, style: r.style, media });
+      });
+    };
+    [...doc.styleSheets].forEach((s) => { try { walk(s.cssRules, null); } catch (e) { /* feuille externe */ } });
+    return out;
+  }
+
+  // Contraste effectif d'un texte : on remonte jusqu'au premier fond opaque
+  function effectiveBg(win, el) {
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const bg = win.getComputedStyle(n).backgroundColor;
+      if (!C().isTransparent(bg)) return rgb(bg);
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
+  }
+
+  // ---------- Catalogue des critères ----------
+  const CHECKS = {
+    /* ===== M2 — HTML ===== */
+    "html/squelette": [
+      { label: "Le document commence par <!DOCTYPE html>", test: ({ doc }) => !!doc.doctype && doc.doctype.name.toLowerCase() === "html" },
+      { label: "La balise <html> a un attribut lang", test: ({ doc }) => !!doc.documentElement.getAttribute("lang") },
+      { label: "L'encodage est déclaré : <meta charset=\"utf-8\">", test: ({ $ }) => { const m = $("meta[charset]"); return !!m && /utf-?8/i.test(m.getAttribute("charset")); } },
+      { label: "La balise meta viewport est présente", test: ({ $ }) => { const m = $('meta[name="viewport"]'); return !!m && /width=device-width/.test(m.content); } },
+      { label: "Le <title> n'est pas vide", test: ({ doc }) => doc.title.trim().length > 0 },
+      { label: "Le <body> contient un titre <h1>", test: ({ $ }) => !!$("body h1") && text($("body h1")).length > 0 }
+    ],
+    "html/td2-exo1": [
+      { label: "Un <header> contient le titre du site (<h1>)", test: ({ $ }) => !!$("header h1") && text($("header h1")).length > 0 },
+      { label: "Une <nav> contient au moins 3 liens", test: ({ $$ }) => $$("nav a").length >= 3 },
+      { label: "Le menu est une liste (ul > li > a)", test: ({ $$ }) => $$("nav ul > li > a").length >= 3 },
+      { label: "Un lien ouvre Google dans un nouvel onglet", test: ({ $$ }) => $$('a[href*="google."]').some((a) => a.target === "_blank") },
+      { label: "Un lien ouvre le site de l'IUT dans l'onglet actuel", test: ({ $$ }) => $$('a[href*="iut-amiens"]').some((a) => !a.target || a.target === "_self") },
+      { label: "Un bouton « Connexion » non cliquable (disabled)", test: ({ $$ }) => $$("button").some((b) => b.disabled && /connexion/i.test(text(b))) }
+    ],
+    "html/td2-exo2": [
+      { label: "Une <section> avec un titre <h2>", test: ({ $ }) => !!$("section > h2") },
+      { label: "La section contient au moins un <article>", test: ({ $ }) => !!$("section article") },
+      { label: "L'article a un titre (<h3>)", test: ({ $ }) => !!$("section article h3") },
+      { label: "L'article contient au moins un paragraphe <p>", test: ({ $$ }) => $$("section article p").some((p) => text(p).length > 20) },
+      { label: "L'auteur est identifiable (class=\"auteur\" ou <address>)", test: ({ $ }) => !!$("section article .auteur, section article address") }
+    ],
+    "html/td2-exo3": [
+      { label: "Un <footer> est présent", test: ({ $ }) => !!$("footer") },
+      { label: "Le footer contient une image avec un attribut alt", test: ({ $$ }) => $$("footer img").some((i) => i.hasAttribute("alt")) },
+      { label: "L'image est en taille réduite (≤ 150 px de large)", test: ({ $$ }) => $$("footer img").some((i) => i.getBoundingClientRect().width > 0 && i.getBoundingClientRect().width <= 150) },
+      { label: "Le nom du créateur est un lien mailto:", test: ({ $$ }) => $$('footer a[href^="mailto:"]').some((a) => text(a).length > 0 && a.href.includes("@")) }
+    ],
+    "html/td2-exo4": [
+      { label: "Un <table> avec une légende <caption>", test: ({ $ }) => !!$("table caption") },
+      { label: "Les en-têtes de colonnes sont dans <thead> avec des <th>", test: ({ $$ }) => $$("table thead th").length >= 2 },
+      { label: "Les données sont dans <tbody>", test: ({ $ }) => !!$("table tbody") },
+      { label: "Au moins 5 pays (lignes de données)", test: ({ $$ }) => $$("table tbody tr").length >= 5 },
+      { label: "Chaque ligne a autant de cellules que l'en-tête", test: ({ $$ }) => { const n = $$("table thead tr:first-child > *").length; const rows = $$("table tbody tr"); return n > 0 && rows.length > 0 && rows.every((r) => r.children.length === n); } }
+    ],
+
+    /* ===== M3 — CSS : sélecteurs & apparence ===== */
+    "css/td3-exo1": [
+      { label: "#titre est centré", test: ({ $, css }) => css($("#titre"), "text-align") === "center" },
+      { label: "#titre est en gras", test: ({ $, css }) => px(css($("#titre"), "font-weight")) >= 700 },
+      { label: "#titre est écrit en bleu", test: ({ $, css }) => isBluish(css($("#titre"), "color")) },
+      { label: "Le header (.entete) a une couleur de fond", test: ({ $, css }) => !C().isTransparent(css($(".entete"), "background-color")) },
+      { label: "Le style du titre passe par l'ID (#titre)", test: ({ doc }) => rules(doc).some((r) => /#titre\b/.test(r.sel)) },
+      { label: "Le HTML n'a pas d'attribut style=\"…\"", test: ({ $ }) => !$("body [style]") }
+    ],
+    "css/td3-exo2": [
+      { label: "Plus de marge blanche autour du header", test: ({ $ }) => { const r = $(".entete").getBoundingClientRect(); return Math.round(r.left) === 0 && Math.round(r.top) === 0; } },
+      { label: "Le header a des marges internes (padding)", test: ({ $, css }) => px(css($(".entete"), "padding-top")) > 0 && px(css($(".entete"), "padding-left")) > 0 },
+      { label: "Les éléments du menu sont alignés sur une ligne", test: ({ $$ }) => { const li = $$(".entete nav li"); return li.length >= 3 && li.every((l) => Math.abs(l.getBoundingClientRect().top - li[0].getBoundingClientRect().top) < 4); } },
+      { label: "Chaque élément du menu a une marge à gauche et à droite", test: ({ $$, css }) => { const els = $$(".entete nav li"); return els.length > 0 && els.every((l) => { const a = l.querySelector("a"); return (px(css(l, "margin-left")) > 0 && px(css(l, "margin-right")) > 0) || (a && px(css(a, "margin-left")) > 0 && px(css(a, "margin-right")) > 0); }) || px(css($(".entete nav ul"), "column-gap")) > 0; } },
+      { label: "Plus de puces devant les éléments du menu", test: ({ $$, css }) => $$(".entete nav li").every((l) => css(l, "list-style-type") === "none" || css(l, "display") !== "list-item") },
+      { label: "Les liens ne sont plus soulignés", test: ({ $$, css }) => $$(".entete nav a").every((a) => !css(a, "text-decoration-line").includes("underline")) },
+      { label: "Les liens n'ont plus la couleur par défaut (bleu/violet)", test: ({ $$, css }) => $$(".entete nav a").every((a) => !DEFAULT_LINK.includes(css(a, "color"))) }
+    ],
+    "css/td3-exo3": [
+      { label: "Le bouton est réactivé (plus de disabled)", test: ({ $ }) => !!$("button") && !$("button").disabled },
+      { label: "Bords arrondis", test: ({ $, css }) => px(css($("button"), "border-top-left-radius")) > 0 },
+      { label: "Fond vert clair", test: ({ $, css }) => isGreenish(css($("button"), "background-color")) && C().luminance(rgb(css($("button"), "background-color"))) > 0.35 },
+      { label: "Bouton agrandi (au moins 40 px de haut)", test: ({ $ }) => $("button").getBoundingClientRect().height >= 40 },
+      { label: "Au survol : fond gris foncé", test: ({ doc }) => rules(doc).some((r) => /button[^,]*:hover|\.[\w-]+:hover/.test(r.sel) && r.style.backgroundColor && C().luminance(rgb(probe(doc, r.style.backgroundColor))) < 0.2) },
+      { label: "Au survol : écriture blanche", test: ({ doc }) => rules(doc).some((r) => /:hover/.test(r.sel) && r.style.color && C().luminance(rgb(probe(doc, r.style.color))) > 0.9) }
+    ],
+    "css/td3-exo4": [
+      { label: "Les articles sont écartés du bord de la page (≥ 24 px)", test: ({ $$ }) => { const a = $$("article"); return a.length > 0 && a.every((el) => el.getBoundingClientRect().left >= 24); } },
+      { label: "Une bordure autour de chaque article", test: ({ $$, css }) => $$("article").every((a) => px(css(a, "border-top-width")) > 0 && css(a, "border-top-style") !== "none") },
+      { label: "Les titres d'articles utilisent la police Roboto", test: ({ $$, css }) => $$("article h3").every((h) => /roboto/i.test(css(h, "font-family").split(",")[0])) },
+      { label: "L'auteur est en italique", test: ({ $$, css }) => $$(".auteur").every((el) => css(el, "font-style") === "italic") },
+      { label: "L'auteur est écrit plus petit que le texte", test: ({ $, $$, css }) => { const p = $("article p:not(.auteur)"); return !!p && $$(".auteur").every((el) => px(css(el, "font-size")) < px(css(p, "font-size"))); } }
+    ],
+    "css/selecteurs": [
+      { label: "Tous les <h2> sont verts (sélecteur de balise)", test: ({ $$, css }) => $$("h2").every((h) => isGreenish(css(h, "color"))) },
+      { label: "Les éléments .important sont en gras", test: ({ $$, css }) => $$(".important").every((e) => px(css(e, "font-weight")) >= 700) },
+      { label: "Seuls les liens DANS #menu sont rouges", test: ({ $$, css }) => { const inMenu = $$("#menu a"); const out = $$("a").filter((a) => !a.closest("#menu")); const red = (a) => { const c = rgb(css(a, "color")); return c.r > 150 && c.g < 100 && c.b < 100; }; return inMenu.length > 0 && inMenu.every(red) && out.every((a) => !red(a)); } },
+      { label: "Le paragraphe juste après un <h2> est en italique (sélecteur +)", test: ({ $$, css }) => { const after = $$("h2 + p"); const others = $$("p").filter((p) => !after.includes(p)); return after.length > 0 && after.every((p) => css(p, "font-style") === "italic") && others.every((p) => css(p, "font-style") !== "italic"); } },
+      { label: "Les images avec un attribut title ont une bordure (sélecteur [attr])", test: ({ $$, css }) => { const w = $$("img[title]"); const wo = $$("img:not([title])"); return w.every((i) => px(css(i, "border-top-width")) > 0) && wo.every((i) => px(css(i, "border-top-width")) === 0); } },
+      { label: "Le HTML n'a pas été modifié", test: ({ pg }) => pg.code().html.replace(/\s+/g, "") === pg.initial.html.replace(/\s+/g, "") }
+    ],
+
+    /* ===== M4 — Mise en page ===== */
+    "layout/box": [
+      { label: ".boite a 20 px de padding", test: ({ $, css }) => ["top", "right", "bottom", "left"].every((s) => Math.abs(px(css($(".boite"), "padding-" + s)) - 20) < 0.5) },
+      { label: ".boite a une bordure de 5 px", test: ({ $, css }) => Math.abs(px(css($(".boite"), "border-left-width")) - 5) < 0.5 && css($(".boite"), "border-left-style") !== "none" },
+      { label: "La largeur TOTALE (bordure comprise) fait exactement 300 px", test: ({ $ }) => Math.abs($(".boite").getBoundingClientRect().width - 300) < 1 },
+      { label: ".boite est centrée horizontalement (margin auto)", test: ({ $, doc }) => { const r = $(".boite").getBoundingClientRect(); const w = doc.documentElement.clientWidth; return Math.abs(r.left - (w - r.right)) <= 2; } }
+    ],
+    "layout/flex-header": [
+      { label: "Le header est un conteneur flex", test: ({ $, css }) => css($("header"), "display").includes("flex") },
+      { label: "Logo à gauche, menu à droite (space-between)", test: ({ $, doc }) => { const l = $(".logo").getBoundingClientRect(); const m = $("header nav").getBoundingClientRect(); const w = doc.documentElement.clientWidth; return l.left < 60 && m.right > w - 60 && m.left > l.right; } },
+      { label: "Logo et menu sont centrés verticalement", test: ({ $ }) => { const l = $(".logo").getBoundingClientRect(); const m = $("header nav").getBoundingClientRect(); return Math.abs((l.top + l.bottom) / 2 - (m.top + m.bottom) / 2) < 3; } },
+      { label: "Les liens du menu sont alignés en ligne", test: ({ $$ }) => { const a = $$("header nav a"); return a.length >= 3 && a.every((x) => Math.abs(x.getBoundingClientRect().top - a[0].getBoundingClientRect().top) < 3); } },
+      { label: "Les 3 cartes sont côte à côte", test: ({ $$ }) => { const c = $$(".carte"); return c.length === 3 && c.every((x) => Math.abs(x.getBoundingClientRect().top - c[0].getBoundingClientRect().top) < 3); } },
+      { label: "Les 3 cartes ont la même largeur", test: ({ $$ }) => { const c = $$(".carte").map((x) => x.getBoundingClientRect().width); return c.length === 3 && Math.max(...c) - Math.min(...c) < 2; } },
+      { label: "Les 3 cartes ont la même hauteur", test: ({ $$ }) => { const c = $$(".carte").map((x) => x.getBoundingClientRect().height); return c.length === 3 && Math.max(...c) - Math.min(...c) < 2; } }
+    ],
+    "layout/grid-areas": [
+      { label: ".page est une grille", test: ({ $, css }) => css($(".page"), "display").includes("grid") },
+      { label: "Le header occupe toute la largeur, en haut", test: ({ $ }) => { const p = $(".page").getBoundingClientRect(); const h = $("header").getBoundingClientRect(); return Math.abs(h.width - p.width) < 2 && Math.abs(h.top - p.top) < 2; } },
+      { label: "La sidebar (aside) est à gauche du main", test: ({ $ }) => { const a = $("aside").getBoundingClientRect(); const m = $("main").getBoundingClientRect(); return a.right <= m.left + 1 && Math.abs(a.top - m.top) < 2; } },
+      { label: "La sidebar est plus étroite que le main", test: ({ $ }) => $("aside").getBoundingClientRect().width < $("main").getBoundingClientRect().width },
+      { label: "Le footer occupe toute la largeur, en bas", test: ({ $ }) => { const p = $(".page").getBoundingClientRect(); const f = $("footer").getBoundingClientRect(); const m = $("main").getBoundingClientRect(); return Math.abs(f.width - p.width) < 2 && f.top >= m.bottom - 1; } },
+      { label: "Un espace (gap) sépare les zones", test: ({ $, css }) => px(css($(".page"), "row-gap")) > 0 && px(css($(".page"), "column-gap")) > 0 }
+    ],
+
+    /* ===== M5 — Bootstrap ===== */
+    "bootstrap/grille": [
+      { label: "Un .container entoure le contenu", test: ({ $ }) => !!$(".container .row, .container-fluid .row") },
+      { label: "Une .row contient les colonnes", test: ({ $$ }) => $$(".row > [class*='col']").length >= 3 },
+      { label: "3 colonnes .col-md-4 (empilées sur mobile)", test: ({ $$ }) => $$(".row > .col-md-4, .row > .col-12.col-md-4").length === 3 },
+      { label: "Chaque colonne contient une .card", test: ({ $$ }) => { const cols = $$(".row > .col-md-4"); return cols.length === 3 && cols.every((c) => c.querySelector(".card")); } },
+      { label: "Chaque carte a un bouton .btn .btn-primary (call to action)", test: ({ $$ }) => $$(".card .btn.btn-primary").length >= 3 }
+    ],
+
+    /* ===== M6 — Responsive ===== */
+    "responsive/media-query": [
+      { label: "À 900 px : les 3 blocs sont côte à côte", width: 900, test: ({ $$ }) => { const b = $$(".bloc"); return b.length === 3 && b.every((x) => Math.abs(x.getBoundingClientRect().top - b[0].getBoundingClientRect().top) < 3); } },
+      { label: "À 900 px : le menu est visible", width: 900, test: ({ $, css }) => !!$("nav") && css($("nav"), "display") !== "none" },
+      { label: "À 400 px : les 3 blocs sont empilés", width: 400, test: ({ $$ }) => { const b = $$(".bloc").map((x) => x.getBoundingClientRect()); return b.length === 3 && b[1].top >= b[0].bottom - 1 && b[2].top >= b[1].bottom - 1; } },
+      { label: "À 400 px : chaque bloc prend toute la largeur", width: 400, test: ({ $$, doc }) => { const w = doc.documentElement.clientWidth; return $$(".bloc").every((x) => x.getBoundingClientRect().width > w * 0.8); } },
+      { label: "À 400 px : le menu est masqué", width: 400, test: ({ $, css }) => !!$("nav") && css($("nav"), "display") === "none" },
+      { label: "Une media query est utilisée (@media … min-width ou max-width)", test: ({ doc }) => rules(doc).some((r) => r.media && /(min|max)-width/.test(r.media)) }
+    ],
+
+    /* ===== M7 — Accessibilité ===== */
+    "a11y/reparer": [
+      { label: "Toutes les images ont un attribut alt", test: ({ $$ }) => $$("img").every((i) => i.hasAttribute("alt")) },
+      { label: "L'image porteuse d'information a un alt non vide", test: ({ $ }) => !!$("img.info") && $("img.info").alt.trim().length > 3 },
+      { label: "Chaque champ a un <label> associé", test: ({ $$ }) => $$("input:not([type=submit]):not([type=hidden]), textarea, select").every((f) => f.labels && f.labels.length > 0) },
+      { label: "Le bouton d'envoi est un vrai <button> (accessible au clavier)", test: ({ $$ }) => $$(".bouton").every((b) => b.tagName === "BUTTON") && $$("form button").length > 0 },
+      { label: "Le lien a un libellé explicite (pas « cliquez ici »)", test: ({ $$ }) => $$("a").every((a) => text(a).length > 3 && !/^(cliquez|clique)? ?ici\.?$/i.test(text(a))) },
+      { label: "Le texte .aide a un contraste ≥ 4,5:1", test: ({ $, win, css }) => { const el = $(".aide"); return !!el && C().contrast(rgb(css(el, "color")), effectiveBg(win, el)) >= 4.5; } },
+      { label: "Le texte n'est plus justifié", test: ({ $$, css }) => $$("p").every((p) => css(p, "text-align") !== "justify") }
+    ],
+
+    /* ===== M8 — SEO ===== */
+    "seo/page": [
+      { label: "Un <title> de 10 à 60 caractères", test: ({ doc }) => doc.title.trim().length >= 10 && doc.title.trim().length <= 60 },
+      { label: "Une meta description de 50 à 160 caractères", test: ({ $ }) => { const m = $('meta[name="description"]'); return !!m && m.content.trim().length >= 50 && m.content.trim().length <= 160; } },
+      { label: "Un seul <h1> sur la page", test: ({ $$ }) => $$("h1").length === 1 },
+      { label: "Les balises sémantiques header, nav, main et footer sont présentes", test: ({ $ }) => ["header", "nav", "main", "footer"].every((t) => $(t)) },
+      { label: "La hiérarchie des titres ne saute pas de niveau", test: ({ $$ }) => { let prev = 0; return $$("h1,h2,h3,h4,h5,h6").every((h) => { const n = +h.tagName[1]; const ok = n <= prev + 1; prev = n; return ok; }); } },
+      { label: "Toutes les images ont un alt", test: ({ $$ }) => $$("img").every((i) => i.hasAttribute("alt")) },
+      { label: "La langue de la page est déclarée", test: ({ doc }) => !!doc.documentElement.lang }
+    ]
+  };
+
+  // Convertit une valeur CSS quelconque (nom, hexa…) en rgb() calculé
+  function probe(doc, value) {
+    const el = doc.createElement("span");
+    el.style.color = value;
+    el.style.display = "none";
+    doc.body.append(el);
+    const out = doc.defaultView.getComputedStyle(el).color;
+    el.remove();
+    return out;
+  }
+
+  // Rend un document dans une iframe invisible de largeur donnée (pour tester les media queries)
+  function renderAt(srcdoc, width) {
+    return new Promise((resolve) => {
+      const f = document.createElement("iframe");
+      f.setAttribute("sandbox", "allow-same-origin");
+      f.setAttribute("aria-hidden", "true");
+      f.tabIndex = -1;
+      f.style.cssText = `position:absolute;left:-10000px;top:0;width:${width}px;height:600px;border:0;visibility:hidden`;
+      f.addEventListener("load", () => resolve(f), { once: true });
+      f.srcdoc = srcdoc;
+      document.body.append(f);
+    });
+  }
+
+  // ---------- Moteur ----------
+  function init(root) {
+    const id = root.dataset.exercise;
+    const checks = CHECKS[id];
+    const pgEl = root.querySelector("[data-playground]");
+    if (!checks || !pgEl || !window.Playground) return;
+
+    const pg = window.Playground.create(pgEl);
+
+    const list = document.createElement("ul");
+    list.className = "exercise__checks";
+    list.setAttribute("aria-label", "Critères de réussite");
+    const items = checks.map((c) => {
+      const li = document.createElement("li");
+      li.textContent = c.label;
+      list.append(li);
+      return li;
+    });
+
+    const footer = document.createElement("div");
+    footer.className = "exercise__footer";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn--primary";
+    btn.textContent = "Vérifier";
+    const msg = document.createElement("span");
+    msg.className = "exercise__msg";
+    msg.setAttribute("role", "status");
+    footer.append(btn, msg);
+
+    pgEl.after(list, footer);
+
+    if (window.R102.progress.isDone(id)) root.classList.add("is-done");
+
+    let live = pg.edited;
+
+    const makeCtx = (doc, win) => ({
+      doc, win, pg,
+      $: (s) => doc.querySelector(s),
+      $$: (s) => [...doc.querySelectorAll(s)],
+      css: (el, prop) => (el ? win.getComputedStyle(el).getPropertyValue(prop) : ""),
+      code: pg.code()
+    });
+
+    let runId = 0;
+    async function run(announce) {
+      const doc = pg.doc;
+      const win = pg.win;
+      if (!doc || !doc.body) return;
+      const current = ++runId;
+      const ctx = makeCtx(doc, win);
+      // Critères à une largeur donnée : rendu dans une iframe hors écran
+      const widths = [...new Set(checks.map((c) => c.width).filter(Boolean))];
+      const frames = {};
+      await Promise.all(widths.map((w) => renderAt(pg.iframe.srcdoc, w).then((f) => (frames[w] = f))));
+      if (current !== runId) { Object.values(frames).forEach((f) => f.remove()); return; }
+      let passed = 0;
+      checks.forEach((c, i) => {
+        let ok = false;
+        const f = c.width && frames[c.width];
+        try { ok = !!c.test(f ? makeCtx(f.contentDocument, f.contentWindow) : ctx); } catch (e) { ok = false; }
+        items[i].classList.toggle("pass", ok);
+        items[i].classList.toggle("fail", !ok);
+        if (ok) passed++;
+      });
+      Object.values(frames).forEach((f) => f.remove());
+      const all = passed === checks.length;
+      if (all) {
+        msg.textContent = "Bravo, tous les critères sont validés !";
+        msg.className = "exercise__msg ok";
+        root.classList.add("is-done");
+        window.R102.progress.markDone(id);
+      } else if (announce) {
+        msg.textContent = `${passed} / ${checks.length} critères validés.`;
+        msg.className = "exercise__msg";
+      } else {
+        msg.textContent = `${passed} / ${checks.length}`;
+        msg.className = "exercise__msg";
+      }
+    }
+
+    pg.onRender(() => {
+      if (!live && pg.edited) live = true;
+      if (live) run(false);
+    });
+    btn.addEventListener("click", () => { live = true; run(true); });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-exercise]").forEach(init);
+  });
+})();
