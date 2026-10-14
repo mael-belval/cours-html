@@ -64,4 +64,40 @@ supports/                  PDFs originaux (non versionnés)
 1. **Socle** : design system, layout, navigation, accueil, playground, moteur d'exercices, quiz. ✅
 2. **Modules M1 → M4** (cœur du semestre, TD2/TD3 auto-corrigés). ✅
 3. **Modules M5 → M8** + page projet + ressources. ✅
-4. Pistes ensuite : mode « enseignant » (afficher toutes les solutions), export de progression, plus d'exos par notion, intégration JS (DOM, événements) si le cours s'étend, traduction des démos en fiches imprimables.
+4. **Exercices bonus** : page `exos-bonus.html` (formulaire, chemins relatifs, DevTools, validateur W3C, centrer, Grid, position, navbar Bootstrap, grille maison, mobile-first, synthèse). ✅
+5. Pistes ensuite : mode « enseignant » (afficher toutes les solutions), export de progression, plus d'exos par notion, intégration JS (DOM, événements) si le cours s'étend, traduction des démos en fiches imprimables.
+
+## 6. Améliorations pédagogiques planifiées (non réalisées)
+
+Principe directeur : les supports PDF font foi, le site est un complément. Le projet exige volontairement des notions non couvertes : l'étudiant doit apprendre à **chercher par lui-même**. Copier une solution est son choix et son risque : pas de verrou sur les solutions.
+
+### A. Mettre la recherche autonome en avant
+- Encart récurrent **« À chercher »** (déjà utilisé dans les exos bonus) : mot-clés à taper, lien vers la bonne page MDN, pas la réponse.
+- Section **« Savoir chercher »** sur la page Ressources : lire MDN, formuler une recherche, lire un message d'erreur du validateur, repérer une réponse fiable (MDN, caniuse, documentation officielle), se méfier des copier-coller.
+- Page d'accueil : expliquer la démarche (reformuler, chercher, essayer, ajuster).
+- Pour les exercices existants : retirer les noms de propriétés des consignes quand ils ne servent pas la compréhension (ex. TD3 exo 2), et les remplacer par un résultat visuel.
+- Indices **gradués** plutôt qu'une solution unique : indice 1 = mot-clé de recherche, indice 2 = lien MDN, indice 3 = solution.
+
+### B. Qualité du feedback
+- Champ `hint` par critère de `CHECKS`, affiché si le critère échoue après « Vérifier » (formulé comme une question, jamais comme la réponse).
+- Message d'aide quand 0 critère n'est validé (« Ouvre l'aperçu dans un onglet et inspecte-le »).
+
+### C. Structure des modules
+- En tête de module : objectifs (« À la fin tu sauras… »), durée estimée, prérequis.
+- Encarts « Erreurs fréquentes » : id vs classe, margin vs padding, `justify-content` vs `align-items`, `target="_blank"` sans `rel`.
+- Promouvoir spécificité/héritage, DevTools et anatomie d'une URL de « Bonus » vers le corps du cours (ou au moins les pointer depuis l'essentiel).
+- Exercices « prédire avant de voir » dans chaque module CSS.
+
+### D. Évaluation
+- Quiz de 6 à 8 questions, distracteurs ciblant de vraies idées fausses, questions « que voit-on ? » et à réponses multiples.
+- Quiz final transversal (mélange des modules).
+- Auto-explication après réussite : une question « pourquoi ça marche ? ».
+
+### E. Lien avec le projet
+- Jalons intermédiaires suggérés (TD2 : 5 pages en HTML ; TD3 : charte appliquée ; avant rendu : audit).
+- Section « Erreurs fréquentes dans les rendus » et barème indicatif.
+- Corriger la date de rendu (15/01/2026 est dépassée).
+
+### F. Suivi enseignant
+- Export de la progression (JSON ou code) à déposer sur Moodle.
+- Mode « enseignant » affichant toutes les solutions.

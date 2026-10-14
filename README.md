@@ -21,7 +21,7 @@ puis ouvrir http://localhost:8000.
 | Dossier / fichier | Rôle |
 |---|---|
 | `index.html` | accueil et liste des modules |
-| `pages/` | un fichier par module, plus TD, projet, ressources |
+| `pages/` | un fichier par module, plus TD, projet, ressources et `exos-bonus.html` (exercices d'entraînement facultatifs) |
 | `css/style.css` | design system (tokens, thème sombre) et composants |
 | `js/main.js` | thème, menu mobile, sommaire, stockage, utilitaires couleur |
 | `js/playground.js` | éditeur HTML/CSS avec aperçu live |

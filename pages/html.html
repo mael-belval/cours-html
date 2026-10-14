@@ -23,6 +23,7 @@
         <ul>
           <li><a href="../index.html">Accueil</a></li>
           <li><a href="../index.html#modules" aria-current="page">Modules</a></li>
+          <li><a href="exos-bonus.html">Exos bonus</a></li>
           <li><a href="td.html">TD</a></li>
           <li><a href="projet.html">Projet</a></li>
           <li><a href="ressources.html">Ressources</a></li>
@@ -112,31 +113,29 @@
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 
-      <article class="exercise" data-exercise="html/squelette" id="exo-squelette">
-        <header><h3>Exercice — Le squelette de mémoire <span class="section-kind section-kind--exo">À toi de jouer</span></h3><span class="badge-done">✓ Réussi</span></header>
-        <p>Sans copier le bloc ci-dessus, écris un document HTML complet : doctype, langue, encodage, viewport, titre, et un <code>&lt;h1&gt;</code> dans le body.</p>
-        <div class="playground" data-playground data-id="html-squelette">
+      <article class="exercise" data-exercise="html/imbrication" id="exo-imbrication">
+        <header><h3>Exercice — Équilibrer les balises <span class="section-kind section-kind--exo">À toi de jouer</span></h3><span class="badge-done">✓ Réussi</span></header>
+        <p>Le navigateur affiche ce code sans se plaindre : il « répare » seul les erreurs. Mais le code <em>source</em>, lui, reste faux. Repère les balises qui se chevauchent ou ne sont pas refermées, et corrige le code (clic droit → <em>Inspecter</em> te montre ce que le navigateur en a fait). Ne perds aucun texte.</p>
+        <div class="playground" data-playground data-id="html-imbrication">
           <script type="text/plain" data-lang="html">
-            <html>
-              <body>
-                Bonjour !
-              </body>
-            </html>
+            <p>Bienvenue sur le site de la <b>boulangerie du coin, <a href="carte.html">consulte la carte</b></a>.
+            <ul>
+              <li>Pain au levain
+              <li>Croissant <strong>au beurre</li></strong>
+              <li>Tarte aux pommes
+            </ul>
+            <div><p>Ouvert du mardi au samedi.</div></p>
           </script>
         </div>
         <details class="disclosure">
           <summary>Voir une solution</summary>
-          <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Ma première page&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;h1&gt;Bonjour !&lt;/h1&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
+          <pre><code>&lt;p&gt;Bienvenue sur le site de la &lt;b&gt;boulangerie du coin, &lt;a href="carte.html"&gt;consulte la carte&lt;/a&gt;&lt;/b&gt;.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Pain au levain&lt;/li&gt;
+  &lt;li&gt;Croissant &lt;strong&gt;au beurre&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Tarte aux pommes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div&gt;&lt;p&gt;Ouvert du mardi au samedi.&lt;/p&gt;&lt;/div&gt;</code></pre>
         </details>
       </article>
 
@@ -345,6 +344,10 @@
         <p>Pour afficher <code>&lt;</code> sans qu'il soit pris pour une balise, on écrit <code>&amp;lt;</code>. De même : <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;nbsp;</code> (espace insécable, utile avant « : » en français).</p>
       </details>
 
+      <div class="callout callout--tip">
+        <strong>Pour s'entraîner davantage</strong>
+        <p>Des <a href="exos-bonus.html#html">exercices bonus</a> te laissent chercher par toi-même : le formulaire de contact, les chemins relatifs et la validation W3C.</p>
+      </div>
       <h2 id="quiz">Quiz</h2>
       <form class="quiz" data-quiz>
         <fieldset data-answer="c">

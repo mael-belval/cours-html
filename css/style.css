@@ -582,9 +582,10 @@ textarea.code:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
 /* Couleur d'accent par module */
 .mod-1 { --mod: var(--m1); } .mod-2 { --mod: var(--m2); } .mod-3 { --mod: var(--m3); } .mod-4 { --mod: var(--m4); }
+.mod-bonus { --mod: var(--warn); }
 .mod-5 { --mod: var(--m5); } .mod-6 { --mod: var(--m6); } .mod-7 { --mod: var(--m7); } .mod-8 { --mod: var(--m8); }
 .content.mod-1 h2, .content.mod-2 h2, .content.mod-3 h2, .content.mod-4 h2,
-.content.mod-5 h2, .content.mod-6 h2, .content.mod-7 h2, .content.mod-8 h2 { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2.5rem; }
+.content.mod-bonus h2, .content.mod-5 h2, .content.mod-6 h2, .content.mod-7 h2, .content.mod-8 h2 { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2.5rem; }
 
 /* Trouve les erreurs */
 .spot-slide { position: relative; background: #fff; color: #333; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; display: grid; gap: 1rem; grid-template-columns: 1fr 9rem; align-items: start; }
