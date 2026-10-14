@@ -103,6 +103,89 @@
     });
   };
 
+  /* ===================== M1 — Chargement d'une page ===================== */
+  DEMOS["page-load"] = (root) => {
+    // start/dur en ms (échelle fictive), dep = index de l'étape qui la déclenche
+    const steps = [
+      { name: "DNS", label: "Résolution DNS", start: 0, dur: 60, cls: "dns", who: "client ⇄ serveur DNS",
+        text: "Le navigateur ne connaît que le nom <code>www.mon-site.fr</code>. Il demande au DNS l'adresse IP correspondante.",
+        code: "Question : www.mon-site.fr ?\nRéponse  : 93.184.216.34" },
+      { name: "TCP + TLS", label: "Connexion (TCP + TLS)", start: 60, dur: 90, cls: "conn", who: "client ⇄ serveur",
+        text: "Le navigateur ouvre une connexion avec l'IP trouvée (port 443) et la chiffre (HTTPS).",
+        code: "SYN → SYN-ACK → ACK\nTLS : certificat vérifié, clés échangées" },
+      { name: "GET /", label: "GET /", start: 150, dur: 110, cls: "html", who: "client → serveur",
+        text: "Il demande la page d'accueil. Le serveur renvoie le HTML : c'est le <strong>seul</strong> fichier connu au départ.",
+        code: "GET / HTTP/2\nHost: www.mon-site.fr\n\n← 200 OK  text/html (4 Ko)" },
+      { name: "Lecture du HTML", label: "Analyse du HTML (parsing)", start: 260, dur: 30, cls: "parse", who: "navigateur",
+        text: "Il lit le HTML de haut en bas, construit le DOM et <strong>découvre</strong> les autres fichiers à télécharger : CSS, image, script.",
+        code: "<link rel=\"stylesheet\" href=\"css/style.css\">\n<img src=\"img/logo.png\">\n<script src=\"js/main.js\" defer></script>" },
+      { name: "GET style.css", label: "GET /css/style.css", start: 290, dur: 80, cls: "css", who: "client → serveur",
+        text: "Les fichiers découverts sont demandés <strong>en parallèle</strong>, chacun avec sa propre requête GET.",
+        code: "GET /css/style.css HTTP/2\n← 200 OK  text/css (12 Ko)" },
+      { name: "GET logo.png", label: "GET /img/logo.png", start: 290, dur: 130, cls: "img", who: "client → serveur",
+        text: "L'image est plus lourde : elle arrive plus tard, sans bloquer le reste.",
+        code: "GET /img/logo.png HTTP/2\n← 200 OK  image/png (48 Ko)" },
+      { name: "GET main.js", label: "GET /js/main.js", start: 290, dur: 100, cls: "js", who: "client → serveur",
+        text: "Le script est téléchargé, puis exécuté (avec <code>defer</code>, une fois le HTML analysé).",
+        code: "GET /js/main.js HTTP/2\n← 200 OK  text/javascript (20 Ko)" },
+      { name: "Affichage", label: "Rendu : CSS appliqué + mise en page + pixels", start: 420, dur: 40, cls: "paint", who: "navigateur",
+        text: "Le DOM et le CSSOM sont combinés, le navigateur calcule la mise en page puis peint la page. La page est visible !",
+        code: "DOM + CSS → arbre de rendu → layout → paint" }
+    ];
+    const total = 470;
+    let current = -1;
+    let timer = null;
+
+    const nextBtn = h("button", { type: "button", class: "btn btn--primary", text: "Étape suivante" });
+    const playBtn = h("button", { type: "button", class: "btn", text: "Lecture automatique" });
+    const resetBtn = h("button", { type: "button", class: "btn", text: "Recommencer" });
+    const info = h("div", { class: "pl-info", "aria-live": "polite" });
+    const rows = steps.map((s) => {
+      const bar = h("span", { class: `pl-bar pl-bar--${s.cls}`, style: `left:${(s.start / total) * 100}%;width:${(s.dur / total) * 100}%` });
+      return h("li", { class: "pl-row" }, h("span", { class: "pl-label", text: s.label }), h("span", { class: "pl-track" }, bar));
+    });
+    const water = h("ol", { class: "pl-water", "aria-label": "Chronologie du chargement" }, rows);
+
+    root.append(
+      h("div", { class: "controls" }, nextBtn, playBtn, resetBtn),
+      water,
+      info
+    );
+
+    function show() {
+      rows.forEach((r, i) => {
+        r.classList.toggle("is-done", i <= current);
+        r.classList.toggle("is-current", i === current);
+      });
+      info.replaceChildren();
+      if (current < 0) {
+        info.append(h("p", { text: "Tu tapes www.mon-site.fr dans la barre d'adresse et tu appuies sur Entrée. Clique sur « Étape suivante »." }));
+      } else {
+        const s = steps[current];
+        info.append(
+          h("h4", { text: `${current + 1}. ${s.name} — ${s.who}` }),
+          h("p", { html: s.text }),
+          h("pre", { class: "code-out", text: s.code })
+        );
+      }
+      const end = current >= steps.length - 1;
+      nextBtn.disabled = end;
+      if (end) stop();
+    }
+    function advance() { if (current < steps.length - 1) { current++; show(); } }
+    function stop() { clearInterval(timer); timer = null; playBtn.textContent = "Lecture automatique"; }
+    nextBtn.addEventListener("click", () => { stop(); advance(); });
+    playBtn.addEventListener("click", () => {
+      if (timer) return stop();
+      if (current >= steps.length - 1) current = -1;
+      playBtn.textContent = "Pause";
+      advance();
+      timer = setInterval(advance, 1800);
+    });
+    resetBtn.addEventListener("click", () => { stop(); current = -1; show(); });
+    show();
+  };
+
   /* ===================== M2 — Arbre DOM ===================== */
   DEMOS["dom-tree"] = (root) => {
     const start = root.querySelector("script[type='text/plain']");

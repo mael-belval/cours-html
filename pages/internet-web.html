@@ -92,6 +92,9 @@
       <h2 id="http">HTTP : le dialogue client / serveur <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>Quand tu tapes une adresse, ton navigateur (le <strong>client</strong>) envoie une <strong>requête</strong> HTTP à un <strong>serveur</strong> (Apache, nginx…). Le serveur renvoie une <strong>réponse</strong> : un code de statut, des en-têtes et le contenu demandé. Une page est faite de plusieurs fichiers (HTML, CSS, images…) : il y a donc une requête par fichier.</p>
       <div class="demo" data-demo="http"></div>
+      <h3 id="chargement">Le chargement d'une page, étape par étape</h3>
+      <p>Une seule adresse tapée déclenche toute une chaîne : DNS, connexion, <code>GET /</code>, puis une requête par fichier découvert dans le HTML (CSS, image, script…). Avance pas à pas et observe la chronologie.</p>
+      <div class="demo" data-demo="page-load"></div>
       <div class="callout">
         <strong>Les familles de codes de statut</strong>
         <p><code>2xx</code> succès (200 OK) · <code>3xx</code> redirection (301, 304) · <code>4xx</code> erreur du client (404 introuvable, 403 interdit) · <code>5xx</code> erreur du serveur (500, 503).</p>
@@ -210,7 +213,7 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif</p>
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
       <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
     </div>
   </footer>
