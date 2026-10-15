@@ -400,7 +400,7 @@
       Object.values(frames).forEach((f) => f.remove());
       const all = passed === checks.length;
       if (all) {
-        msg.textContent = "Bravo, tous les critères sont validés !";
+        msg.textContent = "Tous les critères sont validés.";
         msg.className = "exercise__msg ok";
         root.classList.add("is-done");
         window.R102.progress.markDone(id);

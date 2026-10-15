@@ -20,7 +20,7 @@
 - Chaque module suit la même structure :
   1. **L'essentiel** — rappel concis du cours (pas une copie des slides)
   2. **Démo** — composant interactif pour « voir » la notion
-  3. **À toi de jouer** — exercices dans un éditeur live avec vérification automatique
+  3. **Exercice** — exercices dans un éditeur live avec vérification automatique
   4. **Pour aller plus loin** — approfondissements hors programme (spécificité, `box-sizing`, `sticky`, `clamp()`, ARIA…)
   5. **Quiz** — auto-évaluation rapide
 - Progression (exercices réussis, checklist projet) stockée en `localStorage`, sans compte.

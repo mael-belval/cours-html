@@ -910,7 +910,7 @@ aside{background:#fff4d6;border-radius:8px;padding:1rem}
         s.classList.add("is-found");
         const exp = root.querySelector(`[data-spot-explain="${s.dataset.spot}"]`);
         if (exp) exp.hidden = false;
-        if (status) status.textContent = `${found.size} / ${spots.length} problèmes trouvés${found.size === spots.length ? " — bravo !" : ""}`;
+        if (status) status.textContent = `${found.size} / ${spots.length} problèmes trouvés${found.size === spots.length ? "" : ""}`;
       });
     });
     const reveal = root.querySelector("[data-spot-reveal]");
