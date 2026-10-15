@@ -481,6 +481,32 @@ img[title] { border: 3px solid black; }</code></pre>
         <p>En pratique, évite <code>!important</code> : il rend le débogage difficile et ne se contourne qu'avec un autre <code>!important</code> plus spécifique.</p>
       </details>
       <details class="disclosure">
+        <summary>Aller plus loin : les couches <code>@layer</code></summary>
+        <p>Les <strong>couches de cascade</strong> ajoutent un niveau de tri entre l'origine/importance et la spécificité. Elles permettent de décider de l'ordre de priorité de blocs de CSS entiers, sans se battre avec la spécificité des sélecteurs.</p>
+        <pre><code>/* Déclare l'ordre une fois pour toutes : la dernière couche l'emporte */
+@layer reset, bibliotheque, composants;
+
+@layer bibliotheque {
+  #menu a { color: red; }        /* très spécifique… */
+}
+@layer composants {
+  a { color: blue; }             /* …mais cette couche vient après : le lien est bleu */
+}</code></pre>
+        <p>Les règles de départage, pour des déclarations normales de l'auteur :</p>
+        <ul>
+          <li>la <strong>couche déclarée en dernier</strong> gagne, quelle que soit la spécificité des sélecteurs ;</li>
+          <li>les styles <strong>hors de toute couche</strong> l'emportent sur tous ceux des couches ;</li>
+          <li>la spécificité et l'ordre d'écriture ne jouent qu'à l'intérieur d'une même couche ;</li>
+          <li>avec <code>!important</code>, l'ordre s'inverse : la <strong>première</strong> couche l'emporte, et le hors-couche est le moins prioritaire.</li>
+        </ul>
+        <p>Usage typique : ranger une bibliothèque dans une couche de faible priorité pour que tes propres styles la surchargent sans effort.</p>
+        <pre><code>@import url("bootstrap.css") layer(bootstrap);
+
+/* Ces règles, hors couche, passent toujours devant Bootstrap */
+.btn { border-radius: 0; }</code></pre>
+        <p>À noter : <code>@import</code> doit figurer tout en haut de la feuille. Les couches sont prises en charge par tous les navigateurs récents.</p>
+      </details>
+      <details class="disclosure">
         <summary>L'héritage</summary>
         <p>Certaines propriétés (surtout celles du texte : <code>color</code>, <code>font-family</code>, <code>font-size</code>…) se transmettent aux enfants. C'est pour ça qu'un <code>body { font-family: … }</code> suffit pour toute la page. Les propriétés de boîte (<code>margin</code>, <code>border</code>, <code>background</code>…) ne s'héritent pas.</p>
       </details>
