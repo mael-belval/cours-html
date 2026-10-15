@@ -521,6 +521,61 @@ header { background: var(--couleur-principale); }
 body   { background: var(--couleur-fond); }</code></pre>
       </details>
       <details class="disclosure">
+        <summary>L'imbrication CSS (<em>nesting</em>)</summary>
+        <p>Le CSS permet d'écrire une règle <strong>à l'intérieur d'une autre</strong>, comme dans Sass. On évite de répéter le sélecteur parent, et les styles d'un composant restent regroupés.</p>
+        <pre><code>/* Sans imbrication */
+.carte { padding: 1rem; }
+.carte h3 { color: #000a6a; }
+.carte a:hover { text-decoration: underline; }
+
+/* Avec imbrication : même résultat */
+.carte {
+  padding: 1rem;
+  h3 { color: #000a6a; }
+  a:hover { text-decoration: underline; }
+}</code></pre>
+        <p>Le symbole <code>&amp;</code> représente le sélecteur parent. Il sert surtout à <strong>coller</strong> quelque chose à celui-ci : une pseudo-classe, une classe supplémentaire, ou à placer le parent en contexte.</p>
+        <ul>
+          <li><code>&amp;:hover</code> : le parent lui-même, survolé (sans <code>&amp;</code>, <code>:hover</code> seul ciblerait un descendant survolé) ;</li>
+          <li><code>&amp;.actif</code> : le parent qui porte aussi la classe <code>actif</code> ;</li>
+          <li><code>.sombre &amp;</code> : le parent, quand il est à l'intérieur d'un élément <code>.sombre</code> ;</li>
+          <li>les <code>@media</code> peuvent aussi s'imbriquer dans une règle, ce qui range le responsive près du composant.</li>
+        </ul>
+        <div class="playground" data-playground data-height="12rem">
+          <script type="text/plain" data-lang="css">
+            .carte {
+              border: 1px solid #94a3b8;
+              border-radius: .5rem;
+              padding: 1rem;
+              max-width: 18rem;
+
+              h3 { margin: 0 0 .5rem; color: #1d4ed8; }
+
+              a { color: inherit; }
+
+              &:hover { background: #eff6ff; }
+
+              &.mise-en-avant { border-color: #c2410c; }
+
+              @media (max-width: 30rem) {
+                padding: .5rem;
+              }
+            }
+          </script>
+          <script type="text/plain" data-lang="html">
+            <div class="carte">
+              <h3>Carte simple</h3>
+              <p>Survole-moi. <a href="#">Un lien</a></p>
+            </div>
+            <div class="carte mise-en-avant" style="margin-top: 1rem">
+              <h3>Carte mise en avant</h3>
+              <p>Elle porte aussi la classe <code>mise-en-avant</code>.</p>
+            </div>
+          </script>
+        </div>
+        <p>À noter : la spécificité d'une règle imbriquée est celle du sélecteur complet (<code>.carte h3</code> vaut (0,1,1)). L'imbrication native est prise en charge par tous les navigateurs récents ; elle ne nécessite aucun outil de compilation.</p>
+      </details>
+      <details class="disclosure">
         <summary>Déboguer avec les DevTools</summary>
         <p>Inspecte un élément (clic droit → <em>Inspecter</em>) : le panneau <em>Styles</em> liste toutes les règles qui le ciblent, les déclarations barrées sont celles qui ont perdu la cascade. Tu peux y modifier les valeurs en direct.</p>
       </details>
