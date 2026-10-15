@@ -78,18 +78,23 @@
       <pre class="tree"><span class="dir">mon-projet/</span>
 ├── index.html              ← la page d'accueil, à la racine
 ├── <span class="dir">pages/</span>
-│   ├── a-propos.html
-│   ├── contact.html
-│   ├── mentions-legales.html
+│   ├── page-1.html
+│   ├── page-2.html
+│   ├── page-3.html
 │   └── …
 ├── <span class="dir">css/</span>
-│   └── styles.css
-├── <span class="dir">js/</span>                     ← si besoin (Bootstrap bundle, scripts)
-├── <span class="dir">img/</span>
-└── <span class="dir">fonts/</span>                  ← si polices téléchargées</pre>
+│   ├── styles.css
+│   └── bootstrap.css
+├── <span class="dir">javascripts/</span>
+│   └── functions.js
+└── <span class="dir">assets/</span>
+    └── <span class="dir">imgs/</span>
+        ├── img-1.png
+        ├── img-2.png
+        └── …</pre>
       <div class="callout callout--warn">
         <strong>Les pièges des chemins</strong>
-        <p>Depuis <code>pages/contact.html</code>, la feuille de styles se trouve en <code>../css/styles.css</code> et l'accueil en <code>../index.html</code>. Noms de fichiers en minuscules, sans espaces ni accents. Plus de détails dans le <a href="html.html#plus-loin">module HTML</a>.</p>
+        <p>Depuis <code>pages/contact.html</code>, la feuille de styles se trouve en <code>../css/styles.css</code>, une image en <code>../assets/imgs/img-1.png</code> et l'accueil en <code>../index.html</code>. Noms de fichiers en minuscules, sans espaces ni accents. Plus de détails dans le <a href="html.html#plus-loin">module HTML</a>.</p>
       </div>
 
       <h2 id="checklist">Checklist avant le rendu</h2>
