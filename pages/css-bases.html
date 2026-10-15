@@ -455,6 +455,32 @@ img[title] { border: 3px solid black; }</code></pre>
         </script>
       </div>
       <details class="disclosure">
+        <summary>L'ordre complet de la cascade</summary>
+        <p>La spécificité ne départage que des règles de même <strong>origine</strong>. Avant de la comparer, le navigateur classe les déclarations selon leur origine et leur type. Du plus prioritaire au moins prioritaire :</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Ordre de priorité des déclarations dans la cascade</caption>
+            <thead><tr><th scope="col">Rang</th><th scope="col">Origine et type</th><th scope="col">Exemple</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Transition en cours</td><td>la valeur interpolée pendant un <code>transition</code></td></tr>
+              <tr><td>2</td><td><code>!important</code> du navigateur (<em>user-agent</em>)</td><td>styles internes essentiels du navigateur</td></tr>
+              <tr><td>3</td><td><code>!important</code> de l'utilisateur</td><td>feuille de style personnelle d'accessibilité</td></tr>
+              <tr><td>4</td><td><code>!important</code> de l'auteur</td><td>ton <code>color: red !important</code></td></tr>
+              <tr><td>5</td><td>Animation (<code>@keyframes</code>)</td><td>valeur appliquée par <code>animation</code></td></tr>
+              <tr><td>6</td><td>Normal de l'auteur</td><td>ton fichier <code>styles.css</code>, Bootstrap</td></tr>
+              <tr><td>7</td><td>Normal de l'utilisateur</td><td>taille de police ou couleurs choisies dans les réglages du navigateur</td></tr>
+              <tr><td>8</td><td>Normal du navigateur (<em>user-agent</em>)</td><td>marges des <code>&lt;h1&gt;</code>, soulignement des liens…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Deux points à retenir :</p>
+        <ul>
+          <li><code>!important</code> <strong>inverse</strong> l'ordre des origines : un <code>!important</code> du navigateur ou de l'utilisateur l'emporte sur celui de l'auteur. C'est ce qui garantit à l'utilisateur d'avoir le dernier mot, par exemple pour l'accessibilité.</li>
+          <li>Ce n'est qu'à origine et importance égales que la <strong>spécificité</strong> puis l'<strong>ordre d'écriture</strong> décident. C'est aussi pourquoi les styles par défaut du navigateur (rang 8) cèdent toujours devant les tiens, même avec un sélecteur très peu spécifique.</li>
+        </ul>
+        <p>En pratique, évite <code>!important</code> : il rend le débogage difficile et ne se contourne qu'avec un autre <code>!important</code> plus spécifique.</p>
+      </details>
+      <details class="disclosure">
         <summary>L'héritage</summary>
         <p>Certaines propriétés (surtout celles du texte : <code>color</code>, <code>font-family</code>, <code>font-size</code>…) se transmettent aux enfants. C'est pour ça qu'un <code>body { font-family: … }</code> suffit pour toute la page. Les propriétés de boîte (<code>margin</code>, <code>border</code>, <code>background</code>…) ne s'héritent pas.</p>
       </details>
