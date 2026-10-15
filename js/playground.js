@@ -130,6 +130,16 @@
     openBtn.textContent = "Ouvrir ↗";
     openBtn.title = "Ouvrir l'aperçu dans un nouvel onglet";
     actions.append(resetBtn, openBtn);
+    // data-hide-preview : le résultat reste masqué tant que l'étudiant ne l'a pas demandé
+    let revealBtn = null;
+    if (root.hasAttribute("data-hide-preview")) {
+      revealBtn = document.createElement("button");
+      revealBtn.type = "button";
+      revealBtn.className = "btn btn--sm";
+      revealBtn.setAttribute("aria-expanded", "false");
+      revealBtn.textContent = "Afficher le résultat";
+      actions.prepend(revealBtn);
+    }
     bar.append(actions);
 
     // --- Aperçu ---
@@ -153,6 +163,18 @@
 
     root.textContent = "";
     root.append(bar, body);
+
+    if (revealBtn) {
+      preview.hidden = true;
+      root.classList.add("playground--no-preview");
+      revealBtn.addEventListener("click", () => {
+        const show = preview.hidden;
+        preview.hidden = !show;
+        root.classList.toggle("playground--no-preview", !show);
+        revealBtn.setAttribute("aria-expanded", String(show));
+        revealBtn.textContent = show ? "Masquer le résultat" : "Afficher le résultat";
+      });
+    }
 
     // --- Rendu ---
     const listeners = [];
