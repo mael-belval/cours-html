@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bonnes pratiques — R1.02</title>
+  <meta name="description" content="Les bonnes pratiques générales du développement web : organisation des fichiers, HTML, CSS, accessibilité, performance et outils.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../index.html#modules">Modules</a></li>
+          <li><a href="exos-bonus.html">Exos bonus</a></li>
+          <li><a href="td.html">TD</a></li>
+          <li><a href="bonnes-pratiques.html" aria-current="page">Bonnes pratiques</a></li>
+          <li><a href="projet.html">Projet</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class="content mod-bonus">
+      <header class="module-head">
+        <span class="eyebrow">Transversal</span>
+        <h1>Bonnes pratiques</h1>
+        <p class="lead">Les habitudes à prendre dès maintenant pour écrire un site propre, lisible, accessible et facile à maintenir. Elles valent pour le projet comme pour la suite.</p>
+      </header>
+
+      <div class="callout">
+        <strong>Pourquoi des « bonnes pratiques » ?</strong>
+        <p>Un site qui s'affiche correctement n'est pas forcément un site bien fait. Le code est lu bien plus souvent qu'il n'est écrit : par toi dans trois semaines, par ton binôme, par un enseignant, par un moteur de recherche, par un lecteur d'écran. Ces règles rendent ce code prévisible pour tous.</p>
+      </div>
+
+      <h2 id="fichiers">Organiser ses fichiers</h2>
+      <ul>
+        <li>Respecte l'<a href="projet.html#architecture">architecture de dossiers</a> demandée : <code>index.html</code> à la racine, puis <code>pages/</code>, <code>css/</code>, <code>javascripts/</code> et <code>assets/imgs/</code>.</li>
+        <li>Nomme les fichiers en <strong>minuscules</strong>, sans espaces ni accents, avec des tirets : <code>mentions-legales.html</code>, pas <code>Mentions Légales.html</code>.</li>
+        <li>Donne des noms qui décrivent le contenu : <code>equipe-2024.jpg</code> plutôt que <code>IMG_4532.jpg</code>.</li>
+        <li>Utilise des <strong>chemins relatifs</strong> (<code>../css/styles.css</code>), jamais un chemin de ton ordinateur (<code>C:\Users\…</code>) : il ne fonctionnera que chez toi.</li>
+        <li>Un fichier, un rôle : pas de CSS dans le HTML, pas de contenu dans le CSS.</li>
+      </ul>
+
+      <h2 id="html">Écrire un HTML propre</h2>
+      <h3>Le socle de chaque page</h3>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Titre unique et descriptif de la page&lt;/title&gt;
+  &lt;meta name="description" content="Résumé de la page en une ou deux phrases."&gt;
+  &lt;link rel="stylesheet" href="../css/styles.css"&gt;
+&lt;/head&gt;</code></pre>
+      <h3>Le sens avant l'apparence</h3>
+      <ul>
+        <li>Choisis la balise pour ce que le contenu <strong>est</strong>, pas pour son rendu : <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;button&gt;</code>… Le style se règle en CSS. Voir <a href="html.html">HTML &amp; DOM</a>.</li>
+        <li>Un seul <code>&lt;h1&gt;</code> par page, puis des titres hiérarchisés sans saut de niveau (<code>h1</code> → <code>h2</code> → <code>h3</code>). On ne choisit pas un titre pour sa taille.</li>
+        <li>Pas de <code>&lt;br&gt;</code> pour espacer deux blocs ni d'espaces insécables pour aligner : les marges, c'est du CSS.</li>
+        <li>Une vraie liste (<code>&lt;ul&gt;</code>) pour un menu, un vrai tableau (<code>&lt;table&gt;</code>) pour des données, jamais l'inverse pour la mise en page.</li>
+        <li>Chaque <code>id</code> est unique dans la page.</li>
+      </ul>
+      <div class="two-col">
+        <div class="card">
+          <h3>✗ À éviter</h3>
+          <pre><code>&lt;div class="gros-titre"&gt;Nos services&lt;/div&gt;
+&lt;div onclick="aller()"&gt;Contact&lt;/div&gt;
+&lt;a href="page.html"&gt;cliquez ici&lt;/a&gt;</code></pre>
+        </div>
+        <div class="card">
+          <h3>✓ À privilégier</h3>
+          <pre><code>&lt;h2&gt;Nos services&lt;/h2&gt;
+&lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+&lt;a href="page.html"&gt;Lire la présentation&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+      <h3>Lisibilité du code</h3>
+      <ul>
+        <li><strong>Indente</strong> à chaque niveau (2 ou 4 espaces, toujours le même choix) : on doit voir l'arbre DOM en lisant le code.</li>
+        <li>Balises et attributs en minuscules, valeurs d'attributs entre guillemets, balises toujours fermées.</li>
+        <li>Commente le <em>pourquoi</em> et découpe les grandes sections (<code>&lt;!-- Menu principal --&gt;</code>), mais ne commente pas l'évident.</li>
+        <li>Valide chaque page avec le <a href="https://validator.w3.org/">validateur W3C</a> avant de rendre le projet, et corrige les erreurs en commençant par la première : les suivantes en découlent souvent.</li>
+      </ul>
+
+      <h2 id="css">Écrire un CSS maintenable</h2>
+      <ul>
+        <li><strong>Une feuille externe</strong>, liée dans toutes les pages. Pas d'attribut <code>style="…"</code> dans le HTML. Voir <a href="css-bases.html#ou-ecrire">où écrire le CSS</a>.</li>
+        <li><strong>Des classes plutôt que des identifiants</strong> pour le style : un <code>id</code> est trop spécifique et ne se réutilise pas.</li>
+        <li><strong>Des noms de classes qui disent le rôle</strong> (<code>.carte-produit</code>, <code>.bouton-principal</code>), pas l'apparence (<code>.rouge-gras</code>) : demain le bouton sera peut-être bleu.</li>
+        <li>Évite <code>!important</code> : il rend les conflits impossibles à déboguer. Si tu en as besoin, c'est souvent que la structure des sélecteurs est à revoir (voir <a href="css-bases.html#plus-loin">la cascade</a>).</li>
+        <li><strong>Ne te répète pas.</strong> Une valeur utilisée plusieurs fois (couleur, espacement) devient une <a href="css-bases.html#plus-loin">variable CSS</a>. Un même bloc de déclarations commun à plusieurs règles devient une classe.</li>
+        <li>Prévois une <strong>charte cohérente</strong> : deux polices au plus, une palette réduite, une échelle d'espacements régulière.</li>
+        <li>Préfère les <strong>unités relatives</strong> (<code>rem</code>, <code>%</code>, <code>fr</code>) aux pixels pour les tailles de texte et de conteneurs, et conçois d'abord pour mobile (<a href="responsive.html">responsive</a>).</li>
+        <li>Active <code>box-sizing: border-box</code> pour tous les éléments : les largeurs deviennent prévisibles.</li>
+        <li>Regroupe tes règles dans un ordre logique : général (<code>body</code>, titres), composants communs (menu, boutons), puis styles propres à chaque page.</li>
+      </ul>
+      <pre><code>:root {
+  --couleur-principale: #1d4ed8;
+  --espace: 1rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+.bouton-principal {
+  background: var(--couleur-principale);
+  padding: var(--espace);
+}</code></pre>
+
+      <h2 id="accessibilite-seo">Accessibilité et référencement</h2>
+      <p>Les deux se construisent avec les mêmes bonnes pratiques : on y gagne sur les deux tableaux.</p>
+      <ul>
+        <li>Toute image porteuse d'information a un <code>alt</code> pertinent ; une image purement décorative a un <code>alt=""</code> vide. Voir <a href="accessibilite.html">Accessibilité</a>.</li>
+        <li>Chaque champ de formulaire a son <code>&lt;label&gt;</code> associé.</li>
+        <li>Les couleurs du texte et du fond respectent un <strong>contraste suffisant</strong> (au moins 4,5:1 pour le texte courant).</li>
+        <li>Le site se parcourt <strong>au clavier</strong> et l'élément qui a le focus reste visible : ne fais jamais <code>outline: none</code> sans alternative.</li>
+        <li>Les liens ont un intitulé explicite (« Télécharger le dossier de presse », pas « cliquez ici »).</li>
+        <li>L'information ne repose pas sur la couleur seule.</li>
+        <li>Chaque page a un <code>&lt;title&gt;</code> unique et une meta description. Voir <a href="seo.html">SEO</a>.</li>
+      </ul>
+
+      <h2 id="performance">Soigner la performance</h2>
+      <ul>
+        <li>Redimensionne et compresse les images avant de les mettre dans le projet : inutile d'afficher en 300 px une photo de 6 000 px. Les formats <code>webp</code> ou <code>avif</code> sont bien plus légers que <code>png</code> pour des photos.</li>
+        <li>Précise <code>width</code> et <code>height</code> sur les images, et <code>loading="lazy"</code> pour celles qui sont sous la ligne de flottaison : la page ne « saute » pas au chargement.</li>
+        <li>Limite le nombre de polices et de graisses chargées (chaque variante est un téléchargement de plus).</li>
+        <li>Charge les scripts avec <code>defer</code> (ou en fin de <code>&lt;body&gt;</code>) pour ne pas bloquer l'affichage.</li>
+        <li>Ne charge que ce que tu utilises : pas de bibliothèque entière pour une seule fonctionnalité.</li>
+      </ul>
+
+      <h2 id="outils">Travailler efficacement</h2>
+      <ul>
+        <li><strong>Teste tôt et souvent</strong> : ouvre la page dans le navigateur après chaque petite modification, pas après deux heures de code.</li>
+        <li><strong>Les DevTools</strong> (<kbd>F12</kbd>) sont ton principal outil de débogage : inspecte un élément, regarde quelles règles s'appliquent, simule un écran de téléphone.</li>
+        <li><strong>Teste sur plusieurs navigateurs et tailles d'écran</strong>, et vérifie la prise en charge d'une propriété récente sur <a href="https://caniuse.com/">Can I use</a>.</li>
+        <li>Fais auditer ton site par <strong>Lighthouse</strong> (dans les DevTools) pour l'accessibilité, le SEO et la performance.</li>
+        <li>Utilise un formateur de code (extension <em>Prettier</em> dans VS Code) pour garder une indentation uniforme.</li>
+        <li>Quand tu bloques, <strong>isole le problème</strong> : enlève tout ce qui n'est pas nécessaire pour le reproduire, puis ajoute petit à petit. Et lis le message d'erreur ou le rapport du validateur : il dit presque toujours où chercher.</li>
+        <li>Sauvegarde ton travail à plusieurs endroits, et nomme clairement chaque version que tu rends.</li>
+        <li>Cite tes sources : images, polices et extraits de code récupérés ailleurs doivent être <a href="ressources.html">libres de droits</a> ou crédités.</li>
+      </ul>
+
+      <h2 id="quiz">Quiz</h2>
+      <form class="quiz" data-quiz>
+        <fieldset data-answer="b">
+          <legend>1. Quel nom de fichier est le plus adapté ?</legend>
+          <label><input type="radio" name="q1" value="a"> Photo Équipe Finale.JPG</label>
+          <label><input type="radio" name="q1" value="b"> equipe-finale.jpg</label>
+          <label><input type="radio" name="q1" value="c"> IMG_4532 (copie).jpg</label>
+          <p class="explain" hidden>Minuscules, tirets, pas d'espaces ni d'accents, et un nom qui décrit le contenu.</p>
+        </fieldset>
+        <fieldset data-answer="c">
+          <legend>2. Pour afficher un menu, quel code est le plus approprié ?</legend>
+          <label><input type="radio" name="q2" value="a"> Des &lt;div&gt; séparés par des &lt;br&gt;</label>
+          <label><input type="radio" name="q2" value="b"> Une image contenant le texte du menu</label>
+          <label><input type="radio" name="q2" value="c"> Un &lt;nav&gt; contenant une liste de liens</label>
+          <p class="explain" hidden>La sémantique permet aux lecteurs d'écran et aux moteurs de reconnaître la navigation ; la mise en forme se fait ensuite en CSS.</p>
+        </fieldset>
+        <fieldset data-answer="a">
+          <legend>3. Un <code>.bouton-principal</code> est préférable à un <code>.bouton-rouge</code> parce que…</legend>
+          <label><input type="radio" name="q3" value="a"> le nom décrit le rôle et reste juste si la couleur change</label>
+          <label><input type="radio" name="q3" value="b"> les noms de couleurs sont interdits en CSS</label>
+          <label><input type="radio" name="q3" value="c"> c'est plus court à écrire</label>
+          <p class="explain" hidden>Un nom de classe doit exprimer le rôle, pas l'apparence qui peut évoluer.</p>
+        </fieldset>
+        <fieldset data-answer="b">
+          <legend>4. Un titre doit-il être choisi selon sa taille d'affichage ?</legend>
+          <label><input type="radio" name="q4" value="a"> Oui, un h4 pour un petit titre</label>
+          <label><input type="radio" name="q4" value="b"> Non : on choisit le niveau selon la structure, puis on ajuste la taille en CSS</label>
+          <label><input type="radio" name="q4" value="c"> Peu importe, tant que ça s'affiche bien</label>
+          <p class="explain" hidden>La hiérarchie des titres structure la page pour les lecteurs d'écran et les moteurs de recherche.</p>
+        </fieldset>
+        <fieldset data-answer="c">
+          <legend>5. Que faire d'une image de 4 000 px de large affichée à 400 px ?</legend>
+          <label><input type="radio" name="q5" value="a"> La laisser : le navigateur la réduit tout seul</label>
+          <label><input type="radio" name="q5" value="b"> La passer en <code>width: 100px</code> en CSS</label>
+          <label><input type="radio" name="q5" value="c"> La redimensionner et la compresser avant de l'ajouter</label>
+          <p class="explain" hidden>Le navigateur la télécharge en entier même s'il l'affiche en petit : redimensionner avant réduit le poids de la page.</p>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">Valider</button>
+        <button class="btn" type="reset">Recommencer</button>
+        <p class="quiz__score" role="status"></p>
+      </form>
+
+      <nav class="pager" aria-label="Navigation">
+        <a href="td.html" rel="prev"><small>← Précédent</small>Les TD</a>
+        <a href="projet.html" rel="next"><small>Suite →</small>Le projet</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
+      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>
