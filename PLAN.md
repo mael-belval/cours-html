@@ -11,11 +11,11 @@
 | **TD1** | Observation de sites, éléments d'un site, maquettage, choix du sujet projet | Grille d'observation, checklist maquette |
 | **TD2** | IDE, architecture, bonnes pratiques HTML, squelette, Emmet, exercices 1→4 (navbar, articles, footer, tableau) | **Exercices HTML auto-corrigés** dans un éditeur en ligne, mémo Emmet |
 | **TD3** | Où écrire le CSS, sélecteurs, pseudo-classes, exercices 1→5 (header, menu, bouton, articles, flexbox) | **Exercices CSS auto-corrigés** |
-| **Projet** | 5 pages min., Bootstrap, responsive, CTA, validation W3C, code propre, rendu ZIP Moodle | Checklist de rendu persistante (localStorage) |
+| **Projet** | 5 pages min., Bootstrap, responsive, CTA, validation W3C, code propre, rendu ZIP sur MesCoursJV (ENT) | Checklist de rendu persistante (localStorage) |
 
 ## 2. Principes
 
-- **Vanilla JS + vanilla CSS**, aucune dépendance, aucun build. Fonctionne en ouvrant `index.html` (y compris en `file://`) et sur n'importe quel hébergement statique (GitHub Pages, Moodle…).
+- **Vanilla JS + vanilla CSS**, aucune dépendance, aucun build. Fonctionne en ouvrant `index.html` (y compris en `file://`) et sur n'importe quel hébergement statique (GitHub Pages, MesCoursJV…).
 - Le site **montre l'exemple** : HTML sémantique, valide W3C, accessible (lien d'évitement, navigation clavier, contrastes AA, `prefers-reduced-motion`), responsive mobile-first, thème clair/sombre.
 - Chaque module suit la même structure :
   1. **L'essentiel** — rappel concis du cours (pas une copie des slides)
@@ -99,5 +99,5 @@ Principe directeur : les supports PDF font foi, le site est un complément. Le p
 - Corriger la date de rendu (15/01/2026 est dépassée).
 
 ### F. Suivi enseignant
-- Export de la progression (JSON ou code) à déposer sur Moodle.
+- Export de la progression (JSON ou code) à déposer sur MesCoursJV (ENT).
 - Mode « enseignant » affichant toutes les solutions.
