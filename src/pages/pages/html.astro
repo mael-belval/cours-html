@@ -1,0 +1,276 @@
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="html" description={"Module 2 : balises HTML, structure d'une page, sémantique, arbre DOM et exercices du TD2 corrigés automatiquement."} features={["playground", "exercises", "demos", "quiz"]}>
+  <Fragment slot="lead">HTML (<em>HyperText Markup Language</em>) décrit le contenu d'une page et sa structure. Pas son apparence : ça, c'est le rôle du CSS.</Fragment>
+  <Fragment slot="sources">D'après l'Amphi 1 et le TD2.</Fragment>
+      <h2 id="balise">Anatomie d'une balise</h2>
+      <p>Un document HTML est un fichier texte dont le contenu est encadré par des <strong>balises</strong>. Une balise est un nom entouré de chevrons <code>&lt; &gt;</code>. Elle peut avoir des <strong>attributs</strong> qui précisent ses propriétés.</p>
+      <CodeBlock code={`<a href="https://www.iut-amiens.fr" target="_blank">Site de l'IUT</a>`} />
+      <ul>
+        <li><code>&lt;a …&gt;</code> : la balise <strong>ouvrante</strong>, de nom <code>a</code> (lien) ;</li>
+        <li><code>href="…"</code> et <code>target="…"</code> : deux <strong>attributs</strong>, de la forme <code>nom="valeur"</code> ;</li>
+        <li><code>Site de l'IUT</code> : le <strong>contenu</strong>, ce qui est affiché ;</li>
+        <li><code>&lt;/a&gt;</code> : la balise <strong>fermante</strong>, avec une barre oblique.</li>
+      </ul>
+      <div class="two-col">
+        <Callout variant="tip" title="Balise ouvrante / fermante">
+          <p><code>&lt;p&gt;Un paragraphe&lt;/p&gt;</code><br>Elle encadre un contenu, qui peut lui-même contenir d'autres balises.</p>
+        </Callout>
+        <Callout variant="tip" title="Balise orpheline (vide)">
+          <p><code>&lt;img src="chat.jpg" alt="Un chat"&gt;</code><br>Pas de contenu, donc pas de balise fermante : <code>img</code>, <code>br</code>, <code>meta</code>, <code>link</code>, <code>input</code>…</p>
+        </Callout>
+      </div>
+      <h3>L'imbrication</h3>
+      <p>Les balises s'emboîtent comme des poupées russes : <strong>la dernière ouverte est la première fermée</strong>.</p>
+      <div class="two-col">
+        <CodeBlock code={`<!-- ✓ correct -->
+<p>
+  <b>Du texte en gras</b>
+</p>`} />
+        <CodeBlock code={`<!-- ✗ incorrect -->
+<p>
+  <b>Du texte en gras
+</p>
+</b>`} />
+      </div>
+
+      <h3>Les grandes familles de balises</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Famille</th><th scope="col">Exemples</th></tr></thead>
+          <tbody>
+            <tr><td>Structure</td><td><code>&lt;header&gt;</code> <code>&lt;nav&gt;</code> <code>&lt;main&gt;</code> <code>&lt;section&gt;</code> <code>&lt;article&gt;</code> <code>&lt;footer&gt;</code> <code>&lt;div&gt;</code></td></tr>
+            <tr><td>Texte</td><td><code>&lt;h1&gt;</code>…<code>&lt;h6&gt;</code> <code>&lt;p&gt;</code> <code>&lt;strong&gt;</code> <code>&lt;em&gt;</code> <code>&lt;ul&gt;</code> <code>&lt;ol&gt;</code> <code>&lt;li&gt;</code></td></tr>
+            <tr><td>Liens et médias</td><td><code>&lt;a&gt;</code> <code>&lt;img&gt;</code> <code>&lt;video&gt;</code> <code>&lt;audio&gt;</code> <code>&lt;iframe&gt;</code></td></tr>
+            <tr><td>Tableaux</td><td><code>&lt;table&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code></td></tr>
+            <tr><td>Formulaires</td><td><code>&lt;form&gt;</code> <code>&lt;label&gt;</code> <code>&lt;input&gt;</code> <code>&lt;select&gt;</code> <code>&lt;textarea&gt;</code> <code>&lt;button&gt;</code></td></tr>
+            <tr><td>Mise en forme <em>(obsolète)</em></td><td><del><code>&lt;font&gt;</code> <code>&lt;center&gt;</code></del> <code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;u&gt;</code> — on utilise le CSS à la place</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="structure">Structure d'une page</h2>
+      <p>Toute page HTML suit le même squelette. Dans VS Code, tape <code>html:5</code> puis <kbd>Tab</kbd> (Emmet) pour le générer.</p>
+      <CodeBlock code={`<!DOCTYPE html>                 ← « ce document est en HTML5 »
+<html lang="fr">                ← langue du contenu (lecteurs d'écran, Google)
+  <head>                        ← informations SUR la page (non affichées)
+    <meta charset="utf-8">      ← encodage : les accents s'affichent bien
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Une description pour Google">
+    <title>Titre de l'onglet</title>
+    <link rel="stylesheet" href="./css/styles.css">
+  </head>
+  <body>                        ← ce qui est AFFICHÉ
+    …
+  </body>
+</html>`} />
+
+      <Exercise name="html/imbrication" id="exo-imbrication" title="Exercice — Équilibrer les balises">
+        <p>Le navigateur affiche ce code sans se plaindre : il « répare » seul les erreurs. Mais le code <em>source</em>, lui, reste faux. Repère les balises qui se chevauchent ou ne sont pas refermées, et corrige le code (clic droit → <em>Inspecter</em> te montre ce que le navigateur en a fait). Ne perds aucun texte.</p>
+        <Playground id="html-imbrication" html={`<p>Bienvenue sur le site de la <b>boulangerie du coin, <a href="carte.html">consulte la carte</b></a>.
+<ul>
+  <li>Pain au levain
+  <li>Croissant <strong>au beurre</li></strong>
+  <li>Tarte aux pommes
+</ul>
+<div><p>Ouvert du mardi au samedi.</div></p>`} />
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<p>Bienvenue sur le site de la <b>boulangerie du coin, <a href="carte.html">consulte la carte</a></b>.</p>
+<ul>
+  <li>Pain au levain</li>
+  <li>Croissant <strong>au beurre</strong></li>
+  <li>Tarte aux pommes</li>
+</ul>
+<div><p>Ouvert du mardi au samedi.</p></div>`} />
+        </Disclosure>
+      </Exercise>
+
+      <h2 id="semantique">Le HTML sémantique</h2>
+      <p>HTML5 propose des balises qui disent <strong>ce qu'est</strong> le contenu, et pas seulement « une boîte » (<code>&lt;div&gt;</code>). Elles aident les lecteurs d'écran, les moteurs de recherche… et les développeurs qui relisent le code.</p>
+      <div class="two-col">
+        <CodeBlock code={`<body>
+  <header>
+    <h1>Nom du site</h1>
+    <nav>…menu…</nav>
+  </header>
+  <main>
+    <section>
+      <h2>Actualités</h2>
+      <article>
+        <h3>Titre</h3>
+        <p>…</p>
+      </article>
+    </section>
+  </main>
+  <footer>…</footer>
+</body>`} />
+        <div>
+          <ul>
+            <li><code>&lt;header&gt;</code> : en-tête (logo, titre, menu)</li>
+            <li><code>&lt;nav&gt;</code> : bloc de navigation principal</li>
+            <li><code>&lt;main&gt;</code> : contenu principal, unique</li>
+            <li><code>&lt;section&gt;</code> : regroupement thématique, avec un titre</li>
+            <li><code>&lt;article&gt;</code> : contenu autonome (article, fiche produit, commentaire)</li>
+            <li><code>&lt;aside&gt;</code> : contenu annexe (encadré, barre latérale)</li>
+            <li><code>&lt;footer&gt;</code> : pied de page</li>
+          </ul>
+          <p>Les titres sont <strong>hiérarchiques</strong> : un seul <code>h1</code>, puis <code>h2</code>, <code>h3</code>… sans sauter de niveau. On ne choisit pas un titre pour sa taille !</p>
+        </div>
+      </div>
+
+      <h2 id="dom">Le DOM <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Quand le navigateur lit le HTML, il construit un <strong>arbre d'objets</strong> : le <strong>DOM</strong> (<em>Document Object Model</em>). Chaque balise devient un nœud, ses enfants sont les balises qu'elle contient. CSS s'applique à ces nœuds, et JavaScript peut les créer, les déplacer, les modifier.</p>
+      <p>Modifie le code ci-dessous : l'arbre se met à jour. Essaie de casser l'imbrication pour voir comment le navigateur « répare » le code.</p>
+      <Demo name="dom-tree" code={`<body>
+  <div><a href="contact.html">Contact</a></div>
+  <div><img src="logo.png" alt="Logo"></div>
+  <div><p>Lorem ipsum…</p></div>
+</body>`} />
+      <Callout variant="tip" title="Dans ton navigateur">
+        <p>Clic droit sur une page → <em>Inspecter</em>. L'onglet <em>Éléments</em> (<em>Inspecteur</em> sous Firefox) montre le DOM réel de la page. C'est l'outil n°1 pour comprendre pourquoi un style ne s'applique pas.</p>
+      </Callout>
+
+      <h2 id="bonnes-pratiques">Bonnes pratiques</h2>
+      <ul class="checklist">
+        <li>✔ Code lisible : indenté, commenté (<code>&lt;!-- commentaire --&gt;</code>), cohérent.</li>
+        <li>✔ Un attribut <code>lang</code> sur <code>&lt;html&gt;</code> et <code>&lt;meta charset="utf-8"&gt;</code>.</li>
+        <li>✔ Une balise <code>&lt;title&gt;</code> dans chaque page.</li>
+        <li>✔ Fermer toutes les balises qui doivent l'être, respecter l'imbrication.</li>
+        <li>✔ Titres hiérarchiques <code>h1 → h2 → h3</code>.</li>
+        <li>✔ Un attribut <code>alt</code> sur chaque image.</li>
+        <li>✔ Noms de classes en minuscules, avec des tirets : <code>class="carte-produit"</code>.</li>
+        <li>✔ Aucune mise en forme dans le HTML : le CSS est là pour ça.</li>
+        <li>✔ Un doute ? La <a href="https://developer.mozilla.org/fr/docs/Web/HTML">documentation MDN</a>.</li>
+      </ul>
+      <p>Pour aller plus loin sur l'organisation des fichiers, le CSS ou l'accessibilité, voir la page <a href="bonnes-pratiques.html">Bonnes pratiques</a>, notamment <a href="bonnes-pratiques.html#html">écrire un HTML propre</a>.</p>
+
+      <h2 id="exercices">Exercices du TD2</h2>
+      <p>Les critères se valident en direct pendant que tu tapes. Pense à Emmet dans VS Code : <code>ul>li*3>a</code> + <kbd>Tab</kbd>.</p>
+
+      <Exercise name="html/td2-exo1" id="exo-td2-1" title="TD2 · Exercice 1 — L'en-tête">
+        <p>Crée l'en-tête d'un site : un titre, une barre de navigation avec 3 menus, un lien qui ouvre Google dans un nouvel onglet, un lien vers le site de l'IUT (<code>https://www.iut-amiens.fr</code>) dans l'onglet actuel, et un bouton « Connexion » non cliquable.</p>
+        <Playground id="html-td2-1" html={`<header>
+
+</header>`} />
+        <Disclosure summary="Un indice">
+          <p>Pour ouvrir dans un nouvel onglet : l'attribut <code>target="_blank"</code>. Pour un bouton non cliquable : l'attribut booléen <code>disabled</code>.</p>
+        </Disclosure>
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<header>
+  <h1>Mon site</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="https://www.google.fr" target="_blank">Google</a></li>
+      <li><a href="https://www.iut-amiens.fr">IUT</a></li>
+    </ul>
+  </nav>
+  <button disabled>Connexion</button>
+</header>`} />
+        </Disclosure>
+      </Exercise>
+
+      <Exercise name="html/td2-exo2" id="exo-td2-2" title="TD2 · Exercice 2 — Les articles">
+        <p>Crée une section « Actualités » qui contiendra tous tes articles, et un premier article avec un titre, du texte (tape <code>lorem20</code> + <kbd>Tab</kbd> dans VS Code) et un auteur.</p>
+        <Playground id="html-td2-2" html={`<main>
+
+</main>`} />
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<main>
+  <section>
+    <h2>Actualités</h2>
+    <article>
+      <h3>Ouverture des inscriptions</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit…</p>
+      <p class="auteur">Par Ada Lovelace</p>
+    </article>
+  </section>
+</main>`} />
+        </Disclosure>
+      </Exercise>
+
+      <Exercise name="html/td2-exo3" id="exo-td2-3" title="TD2 · Exercice 3 — Le pied de page">
+        <p>Crée un footer contenant une image en taille réduite et le nom du créateur du site. Au clic sur le nom, la messagerie s'ouvre pour écrire au créateur.</p>
+        <Playground id="html-td2-3" html={`<footer>
+
+</footer>
+
+<!-- Image disponible : https://picsum.photos/id/1025/600/400 -->`} />
+        <Disclosure summary="Un indice">
+          <p>Un lien peut pointer vers une adresse e-mail : <code>href="mailto:prenom.nom@exemple.fr"</code>. Pour réduire l'image sans CSS, l'attribut <code>width</code> suffit ici (on fera mieux avec le CSS).</p>
+        </Disclosure>
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<footer>
+  <img src="https://picsum.photos/id/1025/600/400" alt="Logo du site" width="100">
+  <p>Site créé par <a href="mailto:ada.lovelace@exemple.fr">Ada Lovelace</a></p>
+</footer>`} />
+        </Disclosure>
+      </Exercise>
+
+      <Exercise name="html/td2-exo4" id="exo-td2-4" title="TD2 · Exercice 4 — Un tableau de données">
+        <p>Construis un tableau des émissions de CO₂ par pays en 2017 (en millions de tonnes) : Chine 9 839 · États-Unis 5 270 · Inde 2 467 · Russie 1 693 · Japon 1 205 · Allemagne 799 · France 356.</p>
+        <Playground id="html-td2-4" html={`<table>
+
+</table>`} css={`/* Un peu de style pour y voir clair (déjà fourni) */
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 4px 10px; }
+th { background: #eee; }
+caption { font-weight: bold; margin-bottom: 6px; }`} />
+        <Disclosure summary="Un indice">
+          <p><code>&lt;caption&gt;</code> donne un titre au tableau. <code>&lt;thead&gt;</code> regroupe la ligne d'en-têtes (<code>&lt;th&gt;</code>), <code>&lt;tbody&gt;</code> les lignes de données (<code>&lt;tr&gt;</code> contenant des <code>&lt;td&gt;</code>).</p>
+        </Disclosure>
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<table>
+  <caption>Émissions de CO₂ par pays en 2017</caption>
+  <thead>
+    <tr><th scope="col">Pays</th><th scope="col">Mt de CO₂</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Chine</td><td>9 839</td></tr>
+    <tr><td>États-Unis</td><td>5 270</td></tr>
+    <tr><td>Inde</td><td>2 467</td></tr>
+    <tr><td>Russie</td><td>1 693</td></tr>
+    <tr><td>Japon</td><td>1 205</td></tr>
+  </tbody>
+</table>`} />
+        </Disclosure>
+      </Exercise>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <Disclosure><Fragment slot="summary">Les chemins relatifs : <code>./</code>, <code>../</code> et <code>/</code></Fragment>
+        <p>Depuis <code>pages/contact.html</code> :</p>
+        <ul>
+          <li><code>href="mentions.html"</code> ou <code>"./mentions.html"</code> → un fichier du même dossier <code>pages/</code> ;</li>
+          <li><code>src="../img/logo.png"</code> → on remonte d'un dossier, puis on entre dans <code>img/</code> ;</li>
+          <li><code>href="/index.html"</code> → depuis la racine du <em>serveur</em> : ne fonctionne pas en ouvrant le fichier directement. À éviter dans le projet.</li>
+        </ul>
+      </Disclosure>
+      <Disclosure><Fragment slot="summary"><code>&lt;div&gt;</code> ou <code>&lt;section&gt;</code> ? <code>&lt;b&gt;</code> ou <code>&lt;strong&gt;</code> ?</Fragment>
+        <p><code>&lt;div&gt;</code> et <code>&lt;span&gt;</code> n'ont aucun sens : ce sont des boîtes neutres, utiles pour la mise en page. Dès qu'un contenu a un rôle (navigation, article, pied de page…), une balise sémantique est préférable.</p>
+        <p><code>&lt;strong&gt;</code> signifie « important » et <code>&lt;em&gt;</code> « accentué » : un lecteur d'écran peut changer d'intonation. <code>&lt;b&gt;</code> et <code>&lt;i&gt;</code> ne portent qu'un style visuel.</p>
+      </Disclosure>
+      <Disclosure summary="Les caractères spéciaux (entités HTML)">
+        <p>Pour afficher <code>&lt;</code> sans qu'il soit pris pour une balise, on écrit <code>&amp;lt;</code>. De même : <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;nbsp;</code> (espace insécable, utile avant « : » en français).</p>
+      </Disclosure>
+
+      <Callout variant="tip" title="Pour s'entraîner davantage">
+        <p>Des <a href="exos-bonus.html#html">exercices bonus</a> te laissent chercher par toi-même : le formulaire de contact, les chemins relatifs et la validation W3C.</p>
+      </Callout>
+      <h2 id="quiz">Quiz</h2>
+      <Quiz questions={[
+  { question: `Où place-t-on la balise &lt;title&gt; ?`, options: [`Dans &lt;body&gt;, en haut de la page`, `Dans &lt;header&gt;`, `Dans &lt;head&gt;`], answer: "c", explain: `&lt;title&gt; est une information sur la page (onglet, favoris, résultats Google) : elle va dans &lt;head&gt;. Ne pas confondre &lt;head&gt; (métadonnées) et &lt;header&gt; (en-tête visible).` },
+  { question: `Quel code est correctement imbriqué ?`, options: [`<code>&lt;p&gt;&lt;em&gt;texte&lt;/p&gt;&lt;/em&gt;</code>`, `<code>&lt;p&gt;&lt;em&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`, `<code>&lt;em&gt;&lt;p&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`], answer: "b", explain: `La dernière balise ouverte est la première fermée.` },
+  { question: `À quoi sert l'attribut alt d'une image ?`, options: [`À décrire l'image pour ceux qui ne la voient pas`, `À afficher une bulle au survol`, `À indiquer l'auteur de l'image`], answer: "a", explain: `Le texte alternatif est lu par les lecteurs d'écran, affiché si l'image ne charge pas, et utilisé par les moteurs de recherche. La bulle au survol, c'est l'attribut title.` },
+  { question: `Combien de &lt;h1&gt; par page, idéalement ?`, options: [`Autant que de sections`, `Aucun, c'est trop gros`, `Un seul`], answer: "c", explain: `Le &lt;h1&gt; est le titre principal de la page. La taille se règle en CSS, jamais en choisissant un niveau de titre.` },
+]} />
+
+      
+</Page>

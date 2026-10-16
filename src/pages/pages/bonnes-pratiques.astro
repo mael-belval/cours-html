@@ -1,54 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bonnes pratiques — R1.02</title>
-  <meta name="description" content="Les bonnes pratiques générales du développement web : organisation des fichiers, HTML, CSS, accessibilité, performance et outils.">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="../index.html#modules">Modules</a></li>
-          <li><a href="exos-bonus.html">Exos bonus</a></li>
-          <li><a href="td.html">TD</a></li>
-          <li><a href="bonnes-pratiques.html" aria-current="page">Bonnes pratiques</a></li>
-          <li><a href="projet.html">Projet</a></li>
-          <li><a href="ressources.html">Ressources</a></li>
-        </ul>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
-    </div>
-  </header>
-
-  <div class="page page--toc">
-    <aside class="toc">
-      <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
-      </nav>
-    </aside>
-
-    <main id="contenu" class="content mod-bonus">
-      <header class="module-head">
-        <span class="eyebrow">Transversal</span>
-        <h1>Bonnes pratiques</h1>
-        <p class="lead">Les habitudes à prendre dès maintenant pour écrire un site propre, lisible, accessible et facile à maintenir. Elles valent pour le projet comme pour la suite.</p>
-      </header>
-
-      <div class="callout">
-        <strong>Pourquoi des « bonnes pratiques » ?</strong>
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="bonnes-pratiques" description={"Les bonnes pratiques générales du développement web : organisation des fichiers, HTML, CSS, accessibilité, performance et outils."} features={[]}>
+  <Fragment slot="lead">Les habitudes à prendre dès maintenant pour écrire un site propre, lisible, accessible et facile à maintenir. Elles valent pour le projet comme pour la suite.</Fragment>
+      <Callout title="Pourquoi des « bonnes pratiques » ?">
         <p>Un site qui s'affiche correctement n'est pas forcément un site bien fait. Le code est lu bien plus souvent qu'il n'est écrit : par toi dans trois semaines, par ton binôme, par un enseignant, par un moteur de recherche, par un lecteur d'écran. Ces règles rendent ce code prévisible pour tous.</p>
-      </div>
+      </Callout>
 
       <h2 id="fichiers">Organiser ses fichiers</h2>
       <ul>
@@ -61,15 +21,15 @@
 
       <h2 id="html">Écrire un HTML propre</h2>
       <h3>Le socle de chaque page</h3>
-      <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;Titre unique et descriptif de la page&lt;/title&gt;
-  &lt;meta name="description" content="Résumé de la page en une ou deux phrases."&gt;
-  &lt;link rel="stylesheet" href="../css/styles.css"&gt;
-&lt;/head&gt;</code></pre>
+      <CodeBlock code={`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titre unique et descriptif de la page</title>
+  <meta name="description" content="Résumé de la page en une ou deux phrases.">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>`} />
       <h3>Le sens avant l'apparence</h3>
       <ul>
         <li>Choisis la balise pour ce que le contenu <strong>est</strong>, pas pour son rendu : <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;button&gt;</code>… Le style se règle en CSS. Voir <a href="html.html">HTML &amp; DOM</a>.</li>
@@ -81,15 +41,15 @@
       <div class="two-col">
         <div class="card">
           <h3>✗ À éviter</h3>
-          <pre><code>&lt;div class="gros-titre"&gt;Nos services&lt;/div&gt;
-&lt;div onclick="aller()"&gt;Contact&lt;/div&gt;
-&lt;a href="page.html"&gt;cliquez ici&lt;/a&gt;</code></pre>
+          <CodeBlock code={`<div class="gros-titre">Nos services</div>
+<div onclick="aller()">Contact</div>
+<a href="page.html">cliquez ici</a>`} />
         </div>
         <div class="card">
           <h3>✓ À privilégier</h3>
-          <pre><code>&lt;h2&gt;Nos services&lt;/h2&gt;
-&lt;a href="contact.html"&gt;Contact&lt;/a&gt;
-&lt;a href="page.html"&gt;Lire la présentation&lt;/a&gt;</code></pre>
+          <CodeBlock code={`<h2>Nos services</h2>
+<a href="contact.html">Contact</a>
+<a href="page.html">Lire la présentation</a>`} />
         </div>
       </div>
       <h3>Lisibilité du code</h3>
@@ -112,7 +72,7 @@
         <li>Active <code>box-sizing: border-box</code> pour tous les éléments : les largeurs deviennent prévisibles.</li>
         <li>Regroupe tes règles dans un ordre logique : général (<code>body</code>, titres), composants communs (menu, boutons), puis styles propres à chaque page.</li>
       </ul>
-      <pre><code>:root {
+      <CodeBlock code={`:root {
   --couleur-principale: #1d4ed8;
   --espace: 1rem;
 }
@@ -121,7 +81,7 @@
 .bouton-principal {
   background: var(--couleur-principale);
   padding: var(--espace);
-}</code></pre>
+}`} />
 
       <h2 id="accessibilite-seo">Accessibilité et référencement</h2>
       <p>Les deux se construisent avec les mêmes bonnes pratiques : on y gagne sur les deux tableaux.</p>
@@ -157,59 +117,13 @@
       </ul>
 
       <h2 id="quiz">Quiz</h2>
-      <form class="quiz" data-quiz>
-        <fieldset data-answer="b">
-          <legend>1. Quel nom de fichier est le plus adapté ?</legend>
-          <label><input type="radio" name="q1" value="a"> Photo Équipe Finale.JPG</label>
-          <label><input type="radio" name="q1" value="b"> equipe-finale.jpg</label>
-          <label><input type="radio" name="q1" value="c"> IMG_4532 (copie).jpg</label>
-          <p class="explain" hidden>Minuscules, tirets, pas d'espaces ni d'accents, et un nom qui décrit le contenu.</p>
-        </fieldset>
-        <fieldset data-answer="c">
-          <legend>2. Pour afficher un menu, quel code est le plus approprié ?</legend>
-          <label><input type="radio" name="q2" value="a"> Des &lt;div&gt; séparés par des &lt;br&gt;</label>
-          <label><input type="radio" name="q2" value="b"> Une image contenant le texte du menu</label>
-          <label><input type="radio" name="q2" value="c"> Un &lt;nav&gt; contenant une liste de liens</label>
-          <p class="explain" hidden>La sémantique permet aux lecteurs d'écran et aux moteurs de reconnaître la navigation ; la mise en forme se fait ensuite en CSS.</p>
-        </fieldset>
-        <fieldset data-answer="a">
-          <legend>3. Un <code>.bouton-principal</code> est préférable à un <code>.bouton-rouge</code> parce que…</legend>
-          <label><input type="radio" name="q3" value="a"> le nom décrit le rôle et reste juste si la couleur change</label>
-          <label><input type="radio" name="q3" value="b"> les noms de couleurs sont interdits en CSS</label>
-          <label><input type="radio" name="q3" value="c"> c'est plus court à écrire</label>
-          <p class="explain" hidden>Un nom de classe doit exprimer le rôle, pas l'apparence qui peut évoluer.</p>
-        </fieldset>
-        <fieldset data-answer="b">
-          <legend>4. Un titre doit-il être choisi selon sa taille d'affichage ?</legend>
-          <label><input type="radio" name="q4" value="a"> Oui, un h4 pour un petit titre</label>
-          <label><input type="radio" name="q4" value="b"> Non : on choisit le niveau selon la structure, puis on ajuste la taille en CSS</label>
-          <label><input type="radio" name="q4" value="c"> Peu importe, tant que ça s'affiche bien</label>
-          <p class="explain" hidden>La hiérarchie des titres structure la page pour les lecteurs d'écran et les moteurs de recherche.</p>
-        </fieldset>
-        <fieldset data-answer="c">
-          <legend>5. Que faire d'une image de 4 000 px de large affichée à 400 px ?</legend>
-          <label><input type="radio" name="q5" value="a"> La laisser : le navigateur la réduit tout seul</label>
-          <label><input type="radio" name="q5" value="b"> La passer en <code>width: 100px</code> en CSS</label>
-          <label><input type="radio" name="q5" value="c"> La redimensionner et la compresser avant de l'ajouter</label>
-          <p class="explain" hidden>Le navigateur la télécharge en entier même s'il l'affiche en petit : redimensionner avant réduit le poids de la page.</p>
-        </fieldset>
-        <button class="btn btn--primary" type="submit">Valider</button>
-        <button class="btn" type="reset">Recommencer</button>
-        <p class="quiz__score" role="status"></p>
-      </form>
+      <Quiz questions={[
+  { question: `Quel nom de fichier est le plus adapté ?`, options: [`Photo Équipe Finale.JPG`, `equipe-finale.jpg`, `IMG_4532 (copie).jpg`], answer: "b", explain: `Minuscules, tirets, pas d'espaces ni d'accents, et un nom qui décrit le contenu.` },
+  { question: `Pour afficher un menu, quel code est le plus approprié ?`, options: [`Des &lt;div&gt; séparés par des &lt;br&gt;`, `Une image contenant le texte du menu`, `Un &lt;nav&gt; contenant une liste de liens`], answer: "c", explain: `La sémantique permet aux lecteurs d'écran et aux moteurs de reconnaître la navigation ; la mise en forme se fait ensuite en CSS.` },
+  { question: `Un <code>.bouton-principal</code> est préférable à un <code>.bouton-rouge</code> parce que…`, options: [`le nom décrit le rôle et reste juste si la couleur change`, `les noms de couleurs sont interdits en CSS`, `c'est plus court à écrire`], answer: "a", explain: `Un nom de classe doit exprimer le rôle, pas l'apparence qui peut évoluer.` },
+  { question: `Un titre doit-il être choisi selon sa taille d'affichage ?`, options: [`Oui, un h4 pour un petit titre`, `Non : on choisit le niveau selon la structure, puis on ajuste la taille en CSS`, `Peu importe, tant que ça s'affiche bien`], answer: "b", explain: `La hiérarchie des titres structure la page pour les lecteurs d'écran et les moteurs de recherche.` },
+  { question: `Que faire d'une image de 4 000 px de large affichée à 400 px ?`, options: [`La laisser : le navigateur la réduit tout seul`, `La passer en <code>width: 100px</code> en CSS`, `La redimensionner et la compresser avant de l'ajouter`], answer: "c", explain: `Le navigateur la télécharge en entier même s'il l'affiche en petit : redimensionner avant réduit le poids de la page.` },
+]} />
 
-      <nav class="pager" aria-label="Navigation">
-        <a href="td.html" rel="prev"><small>← Précédent</small>Les TD</a>
-        <a href="projet.html" rel="next"><small>Suite →</small>Le projet</a>
-      </nav>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
-      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
-    </div>
-  </footer>
-</body>
-</html>
+      
+</Page>

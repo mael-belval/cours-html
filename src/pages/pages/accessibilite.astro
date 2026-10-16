@@ -1,55 +1,16 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accessibilité numérique — R1.02</title>
-  <meta name="description" content="Module 7 : accessibilité numérique, cadre légal, RGAA, simulation de handicaps visuels, contrastes, navigation clavier et ARIA.">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js"></script>
-  <script src="../js/playground.js" defer></script>
-  <script src="../js/exercises.js" defer></script>
-  <script src="../js/demos.js" defer></script>
-  <script src="../js/quiz.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="../index.html#modules" aria-current="page">Modules</a></li>
-          <li><a href="exos-bonus.html">Exos bonus</a></li>
-          <li><a href="td.html">TD</a></li>
-          <li><a href="bonnes-pratiques.html">Bonnes pratiques</a></li>
-          <li><a href="projet.html">Projet</a></li>
-          <li><a href="ressources.html">Ressources</a></li>
-        </ul>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
-    </div>
-  </header>
-
-  <div class="page page--toc">
-    <aside class="toc">
-      <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
-      </nav>
-    </aside>
-
-    <main id="contenu" class="content mod-7">
-      <header class="module-head">
-        <span class="eyebrow">Module 7</span>
-        <h1>Accessibilité numérique</h1>
-        <p class="lead">Rendre un site utilisable par tous, y compris les personnes en situation de handicap. Une obligation légale… et surtout une marque de qualité : ce qui est accessible est plus simple à utiliser pour tout le monde.</p>
-        <p class="sources">D'après l'Amphi 4.</p>
-      </header>
-
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="accessibilite" description={"Module 7 : accessibilité numérique, cadre légal, RGAA, simulation de handicaps visuels, contrastes, navigation clavier et ARIA."} features={["playground", "exercises", "demos", "quiz"]}>
+  <Fragment slot="lead">Rendre un site utilisable par tous, y compris les personnes en situation de handicap. Une obligation légale… et surtout une marque de qualité : ce qui est accessible est plus simple à utiliser pour tout le monde.</Fragment>
+  <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
       <h2 id="definition">Définition</h2>
       <p>Un site accessible respecte quatre principes (issus des WCAG) :</p>
       <div class="two-col">
@@ -75,46 +36,38 @@
 
       <h2 id="simulation">Se mettre à la place <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>Environ 8 % des hommes et 0,5 % des femmes ont une forme de daltonisme. Choisis une simulation et regarde ce qui devient illisible :</p>
-      <div class="demo" data-demo="vision"></div>
+      <Demo name="vision" />
 
       <h2 id="contraste">Les contrastes <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>Les WCAG mesurent le contraste entre texte et fond par un ratio de 1:1 (aucun contraste) à 21:1 (noir sur blanc). Le niveau <strong>AA</strong>, visé par le RGAA, exige au moins <strong>4,5:1</strong> pour le texte courant et <strong>3:1</strong> pour le grand texte. Le gris clair sur blanc, très à la mode, échoue souvent !</p>
-      <div class="demo" data-demo="contrast"></div>
+      <Demo name="contrast" />
 
       <h2 id="clavier">La navigation au clavier</h2>
       <p>Beaucoup de personnes n'utilisent pas de souris (handicap moteur, lecteur d'écran, utilisateurs avancés). Clique dans l'aperçu, puis navigue avec <kbd>Tab</kbd> et active avec <kbd>Entrée</kbd> ou <kbd>Espace</kbd> :</p>
-      <div class="playground" data-playground data-height="12rem">
-        <script type="text/plain" data-lang="html">
-          <p>
-            <button>Vrai bouton</button>
-            <a href="#">Vrai lien</a>
-          </p>
-          <p>
-            <span class="faux">Faux bouton (span)</span>
-            <span class="faux">Faux lien</span>
-          </p>
-          <p><input placeholder="Un champ"></p>
-        </script>
-        <script type="text/plain" data-lang="css">
-          .faux {
-            background: #eee;
-            border: 1px solid #999;
-            cursor: pointer;
-            padding: 2px 8px;
-          }
-          /* Le focus doit toujours être visible.
-             Ne JAMAIS écrire : *:focus { outline: none; } */
-          :focus-visible {
-            outline: 3px solid #b91c1c;
-            outline-offset: 2px;
-          }
-        </script>
-      </div>
+      <Playground height="12rem" html={`<p>
+  <button>Vrai bouton</button>
+  <a href="#">Vrai lien</a>
+</p>
+<p>
+  <span class="faux">Faux bouton (span)</span>
+  <span class="faux">Faux lien</span>
+</p>
+<p><input placeholder="Un champ"></p>`} css={`.faux {
+  background: #eee;
+  border: 1px solid #999;
+  cursor: pointer;
+  padding: 2px 8px;
+}
+/* Le focus doit toujours être visible.
+   Ne JAMAIS écrire : *:focus { outline: none; } */
+:focus-visible {
+  outline: 3px solid #b91c1c;
+  outline-offset: 2px;
+}`} />
       <p>Les faux boutons ne reçoivent jamais le focus : ils sont inutilisables au clavier et invisibles pour un lecteur d'écran. <strong>Utilise toujours la bonne balise</strong> : <code>&lt;button&gt;</code> pour une action, <code>&lt;a href&gt;</code> pour aller ailleurs.</p>
-      <div class="callout callout--tip">
-        <strong>Essaie sur ce site</strong>
+      <Callout variant="tip" title="Essaie sur ce site">
         <p>Recharge la page et appuie sur <kbd>Tab</kbd> : le premier élément est un lien « Aller au contenu », qui permet de sauter le menu. C'est un « lien d'évitement ».</p>
-      </div>
+      </Callout>
 
       <h2 id="regles">Quelques règles simples</h2>
       <ul class="checklist">
@@ -129,8 +82,8 @@
         <li>✔ La langue de la page déclarée (<code>&lt;html lang="fr"&gt;</code>).</li>
       </ul>
       <h3>Associer un label à un champ</h3>
-      <pre><code>&lt;label for="email"&gt;Adresse e-mail&lt;/label&gt;
-&lt;input type="email" id="email" name="email"&gt;</code></pre>
+      <CodeBlock code={`<label for="email">Adresse e-mail</label>
+<input type="email" id="email" name="email">`} />
       <p>Le <code>for</code> du label correspond à l'<code>id</code> du champ. Bonus : cliquer sur le texte place le curseur dans le champ (zone de clic plus grande sur mobile). Un <code>placeholder</code> ne remplace pas un label : il disparaît dès qu'on tape.</p>
 
       <h2 id="aria">WAI-ARIA</h2>
@@ -140,14 +93,13 @@
         <li>des <strong>états et propriétés</strong> : <code>aria-expanded="true"</code>, <code>aria-required="true"</code>, <code>aria-current="page"</code>… ;</li>
         <li>des <strong>étiquettes</strong> : <code>aria-label="Fermer"</code> sur un bouton qui ne contient qu'une icône.</li>
       </ul>
-      <div class="callout callout--warn">
-        <strong>Première règle d'ARIA</strong>
+      <Callout variant="warn" title="Première règle d'ARIA">
         <p>Ne pas utiliser ARIA si une balise HTML native fait déjà le travail. Un <code>&lt;button&gt;</code> vaut mieux qu'un <code>&lt;div role="button" tabindex="0"&gt;</code>. Pour en savoir plus : <a href="https://developer.mozilla.org/fr/docs/Learn/Accessibility/WAI-ARIA_basics">les bases de WAI-ARIA sur MDN</a>.</p>
-      </div>
+      </Callout>
 
       <h2 id="vrai-faux">Vrai ou faux : cette « slide » est-elle accessible ?</h2>
       <p>Clique sur chaque zone qui te semble poser problème. Il y en a quatre.</p>
-      <div class="demo" data-demo="spot">
+      <Demo name="spot">
         <div class="spot-slide">
           <div>
             <button type="button" data-spot="contraste" class="spot-contrast"><strong>Nos horaires d'ouverture</strong><br>Du lundi au vendredi, de 9 h à 18 h.</button>
@@ -162,125 +114,73 @@
         <p class="spot-explain" data-spot-explain="lien" hidden><strong>Lien trop petit et non explicite :</strong> difficile à cliquer, et « ici » ne veut rien dire hors contexte (un lecteur d'écran peut lister tous les liens d'une page).</p>
         <p class="spot-explain" data-spot-explain="alt" hidden><strong>Image sans texte alternatif :</strong> elle porte une information (l'adresse !) qui est perdue pour qui ne la voit pas.</p>
         <p><button type="button" class="btn btn--sm" data-spot-reveal>Tout révéler</button></p>
-      </div>
+      </Demo>
 
-      <article class="exercise" data-exercise="a11y/reparer" id="exo-a11y">
-        <header><h3>Exercice — Répare ce formulaire</h3><span class="badge-done">✓ Réussi</span></header>
+      <Exercise name="a11y/reparer" id="exo-a11y" title="Exercice — Répare ce formulaire">
         <p>Ce formulaire d'inscription cumule les problèmes d'accessibilité. Corrige le HTML et le CSS jusqu'à ce que tous les critères passent.</p>
-        <div class="playground" data-playground data-id="a11y-reparer" data-height="18rem">
-          <script type="text/plain" data-lang="html">
-            <h2>Inscription à la newsletter</h2>
-            <img class="info" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='70'%3E%3Crect width='300' height='70' fill='%230f766e'/%3E%3Ctext x='150' y='44' font-size='24' font-family='Arial' fill='white' text-anchor='middle'%3E-20 %25 pour les inscrits%3C/text%3E%3C/svg%3E">
-            <img class="deco" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='6'%3E%3Crect width='300' height='6' fill='%23ccc'/%3E%3C/svg%3E">
-            <p class="aide">Les champs marqués d'un astérisque sont obligatoires. Nous ne partagerons jamais votre adresse avec des tiers.</p>
-            <form>
-              Nom * <input type="text" id="nom">
-              E-mail * <input type="email" id="email">
-              <div class="bouton">S'inscrire</div>
-            </form>
-            <p>Pour lire notre politique de confidentialité, <a href="#">cliquez ici</a>.</p>
-          </script>
-          <script type="text/plain" data-lang="css">
-            .aide {
-              color: #bbb;
-              text-align: justify;
-            }
-            .bouton {
-              background: #0f766e;
-              color: white;
-              cursor: pointer;
-              display: inline-block;
-              padding: 0.5em 1em;
-            }
-          </script>
-        </div>
-        <details class="disclosure">
-          <summary>Voir une solution</summary>
-          <pre><code>&lt;img class="info" src="…" alt="-20 % pour les inscrits"&gt;
-&lt;img class="deco" src="…" alt=""&gt;
-&lt;p class="aide"&gt;…&lt;/p&gt;
-&lt;form&gt;
-  &lt;label for="nom"&gt;Nom *&lt;/label&gt; &lt;input type="text" id="nom"&gt;
-  &lt;label for="email"&gt;E-mail *&lt;/label&gt; &lt;input type="email" id="email"&gt;
-  &lt;button class="bouton"&gt;S'inscrire&lt;/button&gt;
-&lt;/form&gt;
-&lt;p&gt;Lire notre &lt;a href="#"&gt;politique de confidentialité&lt;/a&gt;.&lt;/p&gt;
+        <Playground id="a11y-reparer" height="18rem" html={`<h2>Inscription à la newsletter</h2>
+<img class="info" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='70'%3E%3Crect width='300' height='70' fill='%230f766e'/%3E%3Ctext x='150' y='44' font-size='24' font-family='Arial' fill='white' text-anchor='middle'%3E-20 %25 pour les inscrits%3C/text%3E%3C/svg%3E">
+<img class="deco" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='6'%3E%3Crect width='300' height='6' fill='%23ccc'/%3E%3C/svg%3E">
+<p class="aide">Les champs marqués d'un astérisque sont obligatoires. Nous ne partagerons jamais votre adresse avec des tiers.</p>
+<form>
+  Nom * <input type="text" id="nom">
+  E-mail * <input type="email" id="email">
+  <div class="bouton">S'inscrire</div>
+</form>
+<p>Pour lire notre politique de confidentialité, <a href="#">cliquez ici</a>.</p>`} css={`.aide {
+  color: #bbb;
+  text-align: justify;
+}
+.bouton {
+  background: #0f766e;
+  color: white;
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.5em 1em;
+}`} />
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<img class="info" src="…" alt="-20 % pour les inscrits">
+<img class="deco" src="…" alt="">
+<p class="aide">…</p>
+<form>
+  <label for="nom">Nom *</label> <input type="text" id="nom">
+  <label for="email">E-mail *</label> <input type="email" id="email">
+  <button class="bouton">S'inscrire</button>
+</form>
+<p>Lire notre <a href="#">politique de confidentialité</a>.</p>
 
 /* CSS */
 .aide { color: #555; text-align: left; }
-.bouton { border: none; … }</code></pre>
-        </details>
-      </article>
+.bouton { border: none; … }`} />
+        </Disclosure>
+      </Exercise>
 
       <h2 id="au-dela">Pas seulement les sites</h2>
       <p>L'accessibilité concerne tous les documents numériques : PDF, présentations, e-mails… PowerPoint et Word intègrent un <strong>vérificateur d'accessibilité</strong> (onglet <em>Révision</em>) qui signale les images sans texte alternatif, les contrastes faibles, l'ordre de lecture…</p>
       <p>Pour rire (jaune) : <a href="https://userinyerface.com">User Inyerface</a>, un site volontairement conçu avec toutes les pires pratiques d'ergonomie. Combien de temps pour remplir le formulaire ?</p>
 
       <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
-      <details class="disclosure">
-        <summary>Tester avec un lecteur d'écran</summary>
+      <Disclosure summary="Tester avec un lecteur d'écran">
         <p>Windows : <a href="https://www.nvaccess.org/">NVDA</a> (gratuit) ou le Narrateur (<kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>Entrée</kbd>). macOS / iOS : VoiceOver (<kbd>Cmd</kbd> + <kbd>F5</kbd>). Android : TalkBack. Ferme les yeux et essaie de t'inscrire sur ton propre site…</p>
-      </details>
-      <details class="disclosure">
-        <summary>Les outils d'audit automatique</summary>
+      </Disclosure>
+      <Disclosure summary="Les outils d'audit automatique">
         <ul>
           <li><strong>Lighthouse</strong> : intégré à Chrome (DevTools → onglet <em>Lighthouse</em>), donne un score d'accessibilité.</li>
           <li><a href="https://wave.webaim.org/">WAVE</a> : annote visuellement les problèmes sur la page.</li>
           <li>Les outils automatiques détectent au mieux 30 à 40 % des problèmes : rien ne remplace un test humain.</li>
         </ul>
-      </details>
-      <details class="disclosure">
-        <summary>L'European Accessibility Act (2025)</summary>
+      </Disclosure>
+      <Disclosure summary="L'European Accessibility Act (2025)">
         <p>Depuis le 28 juin 2025, une directive européenne étend l'obligation d'accessibilité à de nombreux services privés : e-commerce, banques, transports, livres numériques… L'accessibilité devient une compétence attendue de tout développeur web.</p>
-      </details>
+      </Disclosure>
 
       <h2 id="quiz">Quiz</h2>
-      <form class="quiz" data-quiz>
-        <fieldset data-answer="b">
-          <legend>1. Une image purement décorative doit avoir…</legend>
-          <label><input type="radio" name="q1" value="a"> aucun attribut alt</label>
-          <label><input type="radio" name="q1" value="b"> un attribut alt vide : <code>alt=""</code></label>
-          <label><input type="radio" name="q1" value="c"> <code>alt="image décorative"</code></label>
-          <p class="explain" hidden>alt="" indique au lecteur d'écran d'ignorer l'image. Sans attribut alt, il lirait souvent le nom du fichier.</p>
-        </fieldset>
-        <fieldset data-answer="c">
-          <legend>2. Quel ratio de contraste minimum pour du texte courant (niveau AA) ?</legend>
-          <label><input type="radio" name="q2" value="a"> 2:1</label>
-          <label><input type="radio" name="q2" value="b"> 3:1</label>
-          <label><input type="radio" name="q2" value="c"> 4,5:1</label>
-          <p class="explain" hidden>4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,66 px en gras).</p>
-        </fieldset>
-        <fieldset data-answer="a">
-          <legend>3. Le RGAA est…</legend>
-          <label><input type="radio" name="q3" value="a"> le référentiel français d'accessibilité, basé sur les WCAG</label>
-          <label><input type="radio" name="q3" value="b"> un logiciel de lecture d'écran</label>
-          <label><input type="radio" name="q3" value="c"> une norme européenne de sécurité</label>
-          <p class="explain" hidden>Référentiel Général d'Amélioration de l'Accessibilité, obligatoire pour les services publics.</p>
-        </fieldset>
-        <fieldset data-answer="b">
-          <legend>4. Pour une action « Ajouter au panier », on utilise…</legend>
-          <label><input type="radio" name="q4" value="a"> <code>&lt;div class="btn" onclick="…"&gt;</code></label>
-          <label><input type="radio" name="q4" value="b"> <code>&lt;button&gt;</code></label>
-          <label><input type="radio" name="q4" value="c"> <code>&lt;a href="#"&gt;</code></label>
-          <p class="explain" hidden>Une action = un bouton. Il est focusable, activable au clavier et annoncé comme « bouton » par les lecteurs d'écran, sans rien ajouter.</p>
-        </fieldset>
-        <button class="btn btn--primary" type="submit">Valider</button>
-        <button class="btn" type="reset">Recommencer</button>
-        <p class="quiz__score" role="status"></p>
-      </form>
+      <Quiz questions={[
+  { question: `Une image purement décorative doit avoir…`, options: [`aucun attribut alt`, `un attribut alt vide : <code>alt=""</code>`, `<code>alt="image décorative"</code>`], answer: "b", explain: `alt="" indique au lecteur d'écran d'ignorer l'image. Sans attribut alt, il lirait souvent le nom du fichier.` },
+  { question: `Quel ratio de contraste minimum pour du texte courant (niveau AA) ?`, options: [`2:1`, `3:1`, `4,5:1`], answer: "c", explain: `4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,66 px en gras).` },
+  { question: `Le RGAA est…`, options: [`le référentiel français d'accessibilité, basé sur les WCAG`, `un logiciel de lecture d'écran`, `une norme européenne de sécurité`], answer: "a", explain: `Référentiel Général d'Amélioration de l'Accessibilité, obligatoire pour les services publics.` },
+  { question: `Pour une action « Ajouter au panier », on utilise…`, options: [`<code>&lt;div class="btn" onclick="…"&gt;</code>`, `<code>&lt;button&gt;</code>`, `<code>&lt;a href="#"&gt;</code>`], answer: "b", explain: `Une action = un bouton. Il est focusable, activable au clavier et annoncé comme « bouton » par les lecteurs d'écran, sans rien ajouter.` },
+]} />
 
-      <nav class="pager" aria-label="Modules">
-        <a href="responsive.html" rel="prev"><small>← Module précédent</small>Responsive</a>
-        <a href="seo.html" rel="next"><small>Module suivant →</small>SEO</a>
-      </nav>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
-      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
-    </div>
-  </footer>
-</body>
-</html>
+      
+</Page>

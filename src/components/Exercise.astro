@@ -1,0 +1,15 @@
+---
+interface Props {
+  /** Clé du catalogue de critères dans js/exercises.js (ex. "html/imbrication") */
+  name: string;
+  /** Ancre de l'exercice dans la page */
+  id: string;
+  /** Titre en texte brut ; utiliser le slot "title" pour du HTML */
+  title?: string;
+}
+const { name, id, title } = Astro.props;
+---
+<article class="exercise" data-exercise={name} id={id}>
+  <header><h3>{title}<slot name="title" /></h3><span class="badge-done">✓ Réussi</span></header>
+  <slot />
+</article>

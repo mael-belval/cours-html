@@ -1,0 +1,36 @@
+---
+import CodeBlock from './CodeBlock.astro';
+
+// Quiz à choix unique corrigé par js/quiz.js. Les textes peuvent contenir du HTML (entités, <code>).
+interface Question {
+  question: string;
+  /** Extrait de code affiché sous la question */
+  code?: string;
+  options: string[];
+  /** Lettre de la bonne réponse : "a", "b", "c"… */
+  answer: string;
+  explain: string;
+}
+interface Props {
+  questions: Question[];
+  /** Préfixe des noms de boutons radio (uniques par quiz sur une même page) */
+  prefix?: string;
+}
+const { questions, prefix = 'q' } = Astro.props;
+const letter = (i: number) => String.fromCharCode(97 + i);
+---
+<form class="quiz" data-quiz>
+  {questions.map((q, i) => (
+    <fieldset data-answer={q.answer}>
+      <legend><Fragment set:html={`${i + 1}. ${q.question}`} /></legend>
+      {q.code !== undefined && <CodeBlock code={q.code} />}
+      {q.options.map((opt, j) => (
+        <label><input type="radio" name={`${prefix}${i + 1}`} value={letter(j)} /> <Fragment set:html={opt} /></label>
+      ))}
+      <p class="explain" hidden set:html={q.explain}></p>
+    </fieldset>
+  ))}
+  <button class="btn btn--primary" type="submit">Valider</button>
+  <button class="btn" type="reset">Recommencer</button>
+  <p class="quiz__score" role="status"></p>
+</form>

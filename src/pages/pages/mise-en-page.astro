@@ -1,0 +1,247 @@
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="mise-en-page" description={"Module 4 : box model, flux, position, float, Flexbox et CSS Grid avec des démos interactives et des exercices."} features={["playground", "exercises", "demos", "quiz"]}>
+  <Fragment slot="lead">Chaque élément est une boîte. Ce module explique comment ces boîtes se dimensionnent, puis comment les placer : flux normal, position, float, et surtout Flexbox et Grid.</Fragment>
+  <Fragment slot="sources">D'après l'Amphi 3 et le TD3.</Fragment>
+      <h2 id="box-model">Le box model <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Un élément HTML est une boîte composée, de l'intérieur vers l'extérieur :</p>
+      <ul>
+        <li>du <strong>contenu</strong>, dont on fixe la taille avec <code>width</code> / <code>height</code> ;</li>
+        <li>du <strong>padding</strong> : la marge intérieure, entre le contenu et la bordure ;</li>
+        <li>d'une <strong>bordure</strong> (<code>border</code>) ;</li>
+        <li>d'une <strong>marge</strong> extérieure (<code>margin</code>) qui l'écarte des autres éléments.</li>
+      </ul>
+      <p>Piège classique : par défaut, <code>width</code> ne concerne <em>que le contenu</em>. L'exemple de l'amphi (<code>width: 165px</code>, <code>padding-left: 35px</code>, bordure de 3px) occupe donc 3 + 35 + 165 + 3 = <strong>206 px</strong>… pas 165 ! Joue avec les curseurs, puis passe en <code>border-box</code>.</p>
+      <Demo name="box-model" />
+
+      <Exercise name="layout/box" id="exo-box" title="Exercice — 300 pixels pile">
+        <p>La boîte doit avoir 20 px de padding, une bordure de 5 px, et occuper <strong>exactement 300 px</strong> de large au total. Centre-la horizontalement. Deux solutions possibles : calculer <code>width</code>, ou utiliser <code>box-sizing</code>.</p>
+        <Playground id="layout-box" height="12rem" tabs={["css", "html"]} html={`<div class="boite">Je dois faire 300 px de large, bordure comprise.</div>`} css={`.boite {
+  background: #e9d5ff;
+  width: 300px;
+}`} />
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`.boite {
+  background: #e9d5ff;
+  border: 5px solid #7e22ce;
+  margin: 0 auto;      /* auto à gauche et à droite = centré */
+  padding: 20px;
+  width: 250px;        /* 300 - 2×20 - 2×5 */
+}
+/* ou bien : box-sizing: border-box; width: 300px; */`} />
+        </Disclosure>
+      </Exercise>
+
+      <h2 id="flux">Le flux : block et inline</h2>
+      <p>Sans CSS, le navigateur affiche les éléments dans l'ordre du code, c'est le <strong>flux normal</strong> :</p>
+      <div class="two-col">
+        <div class="card">
+          <h3><code>display: block</code></h3>
+          <p>Les uns <strong>sous</strong> les autres, sur toute la largeur. <code>width</code>, <code>height</code> et les marges verticales s'appliquent.</p>
+          <p><code>div</code>, <code>p</code>, <code>h1</code>, <code>ul</code>, <code>li</code>, <code>section</code>, <code>form</code>, <code>table</code>…</p>
+        </div>
+        <div class="card">
+          <h3><code>display: inline</code></h3>
+          <p>Les uns <strong>à la suite</strong> des autres, dans la ligne de texte. <code>width</code> et <code>height</code> sont ignorés.</p>
+          <p><code>a</code>, <code>span</code>, <code>strong</code>, <code>em</code>, <code>img</code>, <code>input</code>…</p>
+        </div>
+      </div>
+      <p><code>display: inline-block</code> combine les deux : en ligne, mais dimensionnable. Change les valeurs de <code>display</code> ci-dessous :</p>
+      <Playground height="12rem" tabs={["css", "html"]} html={`<p>Du texte avant
+  <span class="boite">Boîte 1</span>
+  <span class="boite">Boîte 2</span>
+  <span class="boite">Boîte 3</span>
+  et du texte après.</p>`} css={`.boite {
+  display: block;   /* essaie inline, puis inline-block */
+  background: #e9d5ff;
+  border: 2px solid #7e22ce;
+  margin: 6px;
+  padding: 6px;
+  width: 120px;
+}`} />
+
+      <h2 id="position">La propriété position <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>On peut sortir un élément de sa place dans le flux avec <code>position</code>, puis le placer avec <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</p>
+      <Demo name="position" />
+      <Callout variant="warn" title="Le duo à retenir">
+        <p>Parent en <code>position: relative</code> (sans décalage) + enfant en <code>position: absolute</code> = l'enfant se place par rapport au parent. Pratique pour un badge sur une image, une croix de fermeture… Mais pas pour construire toute la mise en page : on utilise Flexbox ou Grid.</p>
+      </Callout>
+
+      <h2 id="float">Les flottants</h2>
+      <p><code>float: left</code> (ou <code>right</code>) colle un élément d'un côté et laisse le contenu suivant « couler » autour. Historiquement utilisé pour faire des colonnes, il sert aujourd'hui surtout à habiller une image avec du texte.</p>
+      <Playground height="13rem" tabs={["css", "html"]} html={`<img src="https://picsum.photos/id/237/240/180" alt="Un chiot noir">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur.</p>`} css={`img {
+  float: left;      /* essaie right, puis none */
+  margin: 0 1em 0.5em 0;
+  width: 120px;
+}`} />
+
+      <h2 id="flexbox">Flexbox <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Placer des éléments à coups de largeurs, marges et flottants atteint vite ses limites (« s'arracher les cheveux » pour centrer verticalement…). <strong>Flexbox</strong> place des éléments <strong>sur un axe</strong> (une ligne ou une colonne). On l'active sur le <strong>parent</strong> :</p>
+      <CodeBlock code={`.conteneur { display: flex; }   /* tous les enfants directs deviennent des « flex items » */`} />
+      <ul>
+        <li><code>flex-direction</code> : l'axe principal — <code>row</code> (ligne, par défaut) ou <code>column</code> ;</li>
+        <li><code>justify-content</code> : la répartition <strong>sur l'axe principal</strong> ;</li>
+        <li><code>align-items</code> : l'alignement <strong>sur l'axe perpendiculaire</strong> ;</li>
+        <li><code>flex-wrap</code> : autoriser le passage à la ligne, et <code>align-content</code> pour répartir ces lignes ;</li>
+        <li>côté <strong>enfant</strong> : <code>flex-grow</code> (part de l'espace libre à prendre), <code>align-self</code>, <code>order</code>.</li>
+      </ul>
+      <p>Manipule les propriétés, puis clique sur un élément pour régler ses propriétés d'enfant.</p>
+      <Demo name="flexbox" />
+      <Callout variant="tip" title="Centrer avec Flexbox">
+        <CodeBlock code={`.parent { display: flex; justify-content: center; align-items: center; }`} />
+      </Callout>
+
+      <Exercise name="layout/flex-header" id="exo-td3-5"><Fragment slot="title">TD3 · Exercice 5 — Header et cartes en Flexbox <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+        <p>Avec Flexbox uniquement : logo à gauche et menu à droite, centrés verticalement ; puis trois cartes côte à côte, de même largeur et de même hauteur (même si leur texte n'a pas la même longueur).</p>
+        <Playground id="layout-flex" height="16rem" tabs={["css", "html"]} html={`<header>
+  <div class="logo">Logo</div>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#">Produits</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+<main class="cartes">
+  <div class="carte"><h2>Carte 1</h2><p>Un texte court.</p></div>
+  <div class="carte"><h2>Carte 2</h2><p>Un texte nettement plus long que les autres, qui prend plusieurs lignes et force la carte à grandir.</p></div>
+  <div class="carte"><h2>Carte 3</h2><p>Un texte moyen, ni trop court ni trop long.</p></div>
+</main>`} css={`body { margin: 0; }
+header { background: #3b0764; color: white; padding: 0.5em 1em; }
+.logo { font-size: 1.6rem; font-weight: bold; }
+header nav a { color: white; margin-left: 1em; }
+.cartes { padding: 1em; }
+.carte { background: #f3e8ff; border-radius: 8px; padding: 1em; }
+
+/* À toi ! */`} />
+        <Disclosure summary="Un indice">
+          <p>Pour des largeurs égales, donne à chaque carte <code>flex: 1</code> (raccourci de <code>flex-grow: 1</code> avec une base nulle). La hauteur égale est le comportement par défaut d'<code>align-items</code> (<code>stretch</code>).</p>
+        </Disclosure>
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cartes {
+  display: flex;
+  gap: 1em;
+}
+
+.carte {
+  flex: 1;
+}`} />
+        </Disclosure>
+      </Exercise>
+
+      <h2 id="grid">CSS Grid <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Là où Flexbox gère <strong>un axe</strong>, Grid découpe l'espace en <strong>deux dimensions</strong> : lignes et colonnes, comme un tableau. Supporté par tous les navigateurs depuis 2017.</p>
+      <CodeBlock code={`.wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 colonnes de même largeur */
+  gap: 10px;                               /* espace entre les cases */
+  grid-auto-rows: minmax(100px, auto);     /* lignes d'au moins 100 px */
+}
+.one { grid-column: 1 / 3; grid-row: 1; } /* de la ligne verticale 1 à la 3 */`} />
+      <p>L'unité <code>fr</code> signifie « une fraction de l'espace disponible ». Les numéros dans <code>grid-column: 1 / 3</code> désignent les <strong>lignes de la grille</strong> (les traits), pas les cases. Le modèle « Exemple du cours » reproduit celui de l'amphi : clique sur un élément pour modifier sa position.</p>
+      <Demo name="grid" />
+
+      <h3>Nommer les zones : <code>grid-template-areas</code></h3>
+      <p>Pour une mise en page complète, on peut « dessiner » la grille avec des noms de zones :</p>
+      <CodeBlock code={`.page {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "entete  entete"
+    "menu    contenu"
+    "pied    pied";
+}
+header { grid-area: entete; }
+aside  { grid-area: menu; }`} />
+
+      <Exercise name="layout/grid-areas" id="exo-grid" title="Exercice — Une page en Grid">
+        <p>Organise la page : header en haut sur toute la largeur, une sidebar étroite à gauche du contenu principal, le footer en bas sur toute la largeur, et un espace entre les zones.</p>
+        <Playground id="layout-grid" height="16rem" tabs={["css", "html"]} html={`<div class="page">
+  <header>Header</header>
+  <aside>Sidebar</aside>
+  <main>Contenu principal<br>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</main>
+  <footer>Footer</footer>
+</div>`} css={`.page > * { background: #f3e8ff; border-radius: 6px; padding: 1em; }
+header, footer { background: #d8b4fe; }
+
+.page {
+  /* À toi ! */
+}`} />
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`.page {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 150px 1fr;
+  grid-template-areas:
+    "entete entete"
+    "menu   contenu"
+    "pied   pied";
+}
+header { grid-area: entete; }
+aside  { grid-area: menu; }
+main   { grid-area: contenu; }
+footer { grid-area: pied; }`} />
+        </Disclosure>
+      </Exercise>
+
+      <h2 id="choisir">Quel outil choisir ?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Besoin</th><th scope="col">Outil</th></tr></thead>
+          <tbody>
+            <tr><td>Aligner des éléments sur une ligne (menu, barre d'outils, centrage)</td><td><strong>Flexbox</strong></td></tr>
+            <tr><td>Une liste d'éléments qui passent à la ligne (tags, boutons)</td><td><strong>Flexbox</strong> + <code>flex-wrap</code></td></tr>
+            <tr><td>Une grille de cartes, une mise en page de page complète</td><td><strong>Grid</strong></td></tr>
+            <tr><td>Un badge par-dessus une image, un bouton fermer dans un coin</td><td><code>position: absolute</code> dans un parent <code>relative</code></td></tr>
+            <tr><td>Un menu qui reste en haut quand on défile</td><td><code>position: sticky</code> ou <code>fixed</code></td></tr>
+            <tr><td>Du texte qui contourne une image</td><td><code>float</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <Disclosure><Fragment slot="summary">Le reset <code>box-sizing</code> universel</Fragment>
+        <p>Beaucoup de projets (dont Bootstrap) commencent par cette règle, pour que <code>width</code> inclue toujours padding et bordure :</p>
+        <CodeBlock code={`*, *::before, *::after { box-sizing: border-box; }`} />
+      </Disclosure>
+      <Disclosure><Fragment slot="summary"><code>z-index</code> : qui passe devant ?</Fragment>
+        <p>Les éléments positionnés (relative, absolute, fixed, sticky) peuvent se superposer. <code>z-index</code> règle l'ordre d'empilement : plus la valeur est grande, plus l'élément est devant. Sans effet sur un élément en <code>position: static</code>.</p>
+      </Disclosure>
+      <Disclosure><Fragment slot="summary">Le raccourci <code>flex</code></Fragment>
+        <p><code>flex: 1</code> = <code>flex-grow: 1; flex-shrink: 1; flex-basis: 0</code>. <code>flex-basis</code> est la taille de départ avant répartition de l'espace ; <code>flex-shrink</code> autorise l'élément à rétrécir s'il manque de place.</p>
+      </Disclosure>
+      <Disclosure summary="S'entraîner en jouant">
+        <ul>
+          <li><a href="https://flexboxfroggy.com/#fr">Flexbox Froggy</a> — 24 niveaux pour maîtriser Flexbox.</li>
+          <li><a href="https://cssgridgarden.com/#fr">Grid Garden</a> — l'équivalent pour Grid.</li>
+          <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">A Complete Guide to Flexbox</a> — le « guide de survie » cité en TD.</li>
+        </ul>
+      </Disclosure>
+
+      <Callout variant="tip" title="Pour s'entraîner davantage">
+        <p>Des <a href="exos-bonus.html#mise-en-page">exercices bonus</a> te laissent chercher par toi-même : centrer, une galerie en Grid, un badge en position absolue.</p>
+      </Callout>
+      <h2 id="quiz">Quiz</h2>
+      <Quiz questions={[
+  { question: `<code>width: 200px; padding: 10px; border: 2px solid;</code> en content-box. Largeur occupée ?`, options: [`200 px`, `212 px`, `224 px`], answer: "c", explain: `200 + 2×10 + 2×2 = 224 px. En border-box, ce serait 200 px.` },
+  { question: `Dans un conteneur flex en <code>flex-direction: row</code>, quelle propriété centre verticalement ?`, options: [`<code>align-items: center</code>`, `<code>justify-content: center</code>`, `<code>vertical-align: middle</code>`], answer: "a", explain: `En row, l'axe principal est horizontal (justify-content) ; l'axe perpendiculaire est vertical (align-items).` },
+  { question: `Un élément en <code>position: absolute</code> se place par rapport…`, options: [`à sa position normale dans le flux`, `au premier ancêtre positionné (ou à la page)`, `à la fenêtre, même quand on défile`], answer: "b", explain: `La réponse A décrit relative, la C décrit fixed.` },
+  { question: `<code>grid-template-columns: 1fr 2fr</code> crée…`, options: [`2 colonnes de 1 px et 2 px`, `3 colonnes égales`, `2 colonnes, la seconde deux fois plus large`], answer: "c", explain: `fr = fraction de l'espace disponible : 1 part et 2 parts sur 3.` },
+]} />
+
+      
+</Page>
