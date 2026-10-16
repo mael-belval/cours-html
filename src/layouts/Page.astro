@@ -6,12 +6,11 @@ interface Props {
   /** Identifiant dans le registre (src/data/site.ts) */
   id: string;
   description: string;
-  features?: string[];
 }
-const { id, description, features } = Astro.props;
+const { id, description } = Astro.props;
 const page = pageById(id);
 ---
-<Base title={page.headTitle} description={description} current={page.nav} features={features}>
+<Base title={page.headTitle} description={description} current={page.nav}>
   <div class="page page--toc">
     <aside class="toc">
       <nav aria-label="Sommaire de la page">

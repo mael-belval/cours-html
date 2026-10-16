@@ -46,13 +46,12 @@ src/
     td.astro               Les TD pas à pas (TD1, TD2, TD3) + liens vers les exos
     projet.astro           Consignes, architecture, checklist de rendu
     ressources.astro       Outils, docs, mémo Emmet, glossaire
-public/                    Copié tel quel dans dist/
-  css/style.css            Design system (tokens, thème sombre), mise en page, composants
-  js/main.js               Thème, menu mobile, sommaire, progression
-  js/playground.js         Éditeur HTML/CSS live (iframe srcdoc)
-  js/exercises.js          Moteur d'exercices auto-corrigés + catalogue des vérifications
-  js/quiz.js               Quiz
-  js/demos.js              Démos interactives (une fonction par démo, init via data-demo)
+  styles/style.css         Design system (tokens, thème sombre), mise en page, composants
+  scripts/main.js          Thème, menu mobile, sommaire, progression
+  scripts/playground.js    Éditeur HTML/CSS live (iframe srcdoc)
+  scripts/exercises.js     Moteur d'exercices auto-corrigés + catalogue des vérifications
+  scripts/quiz.js          Quiz
+  scripts/demos.js         Démos interactives (une fonction par démo, init via data-demo)
 supports/                  PDFs originaux (non versionnés)
 ```
 

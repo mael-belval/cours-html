@@ -1,15 +1,14 @@
 ---
 import { nav } from '../data/site';
+import '../styles/style.css';
 
 interface Props {
   title: string;
   description: string;
   /** Entrée du menu à marquer comme page courante */
   current: string;
-  /** Scripts à charger en plus de main.js : playground, exercises, demos, quiz */
-  features?: string[];
 }
-const { title, description, current, features = [] } = Astro.props;
+const { title, description, current } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,9 +17,16 @@ const { title, description, current, features = [] } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <link rel="stylesheet" href="/css/style.css">
-  <script is:inline src="/js/main.js"></script>
-  {features.map((f) => <script is:inline src={`/js/${f}.js`} defer></script>)}
+  <!-- Applique le thème choisi avant le premier affichage (clé de stockage : voir scripts/main.js) -->
+  <script is:inline>
+    try {
+      const t = JSON.parse(localStorage.getItem("r102:theme"));
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script>
+    import '../scripts/main.js';
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

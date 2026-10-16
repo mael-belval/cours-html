@@ -13,3 +13,7 @@ const { name, storeKey, code } = Astro.props;
   {code !== undefined && <script is:inline type="text/plain" set:html={code}></script>}
   <slot />
 </div>
+
+<script>
+  import '../scripts/demos.js';
+</script>

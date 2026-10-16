@@ -17,9 +17,11 @@ npm run build    # génère dist/
 npm run preview  # sert dist/
 ```
 
-## Déploiement (Cloudflare Pages)
+## Déploiement (Cloudflare Workers Builds)
 
-Commande de build : `npm run build` · dossier de sortie : `dist`.
+Build command : `npm run build`. Deploy command : `npx wrangler deploy` (défaut) ; `wrangler.jsonc` indique que les fichiers à servir sont dans `dist/`. Preview command : `npx wrangler preview` (défaut).
+
+CSS et JS sont traités par Vite (minifiés, noms avec empreinte dans `dist/_astro/`). Chaque composant charge son propre script : une page n'embarque que ce qu'elle utilise (`Playground`, `Exercise`, `Quiz`, `Demo`), `main.js` est présent partout.
 
 ## Organisation
 
@@ -31,8 +33,8 @@ Commande de build : `npm run build` · dossier de sortie : `dist`.
 | `src/components/` | `Exercise`, `Playground`, `Disclosure`, `Callout`, `CodeBlock`, `Quiz`, `Demo` |
 | `src/pages/index.astro` | accueil |
 | `src/pages/pages/*.astro` | contenu de chaque module, du TD, du projet… (URL `/pages/<nom>.html`) |
-| `public/css/style.css` | design system (tokens, thème sombre) et composants |
-| `public/js/` | `main.js` (thème, menu, sommaire, stockage), `playground.js`, `exercises.js` (moteur et **catalogue des critères** `CHECKS`), `demos.js`, `quiz.js` |
+| `src/styles/style.css` | design system (tokens, thème sombre) et composants, importé par `Base.astro` |
+| `src/scripts/` | `main.js` (thème, menu, sommaire, stockage), `playground.js`, `exercises.js` (moteur et **catalogue des critères** `CHECKS`), `demos.js`, `quiz.js` |
 | `supports/` | PDF originaux du cours (non versionnés) |
 
 ## Ajouter une page
@@ -63,8 +65,8 @@ Dans le contenu d'une page, le code s'écrit **brut** (pas besoin d'échapper `<
    </Exercise>
    ```
 
-2. Dans `public/js/exercises.js`, ajouter ses critères dans `CHECKS["module/nom"]` : chaque critère a un `label` et une fonction `test(ctx)` qui inspecte l'aperçu (`ctx.$`, `ctx.$$`, `ctx.css(el, prop)`, `ctx.doc`). Ajouter `width: 400` pour tester le rendu à une largeur donnée (media queries).
+2. Dans `src/scripts/exercises.js`, ajouter ses critères dans `CHECKS["module/nom"]` : chaque critère a un `label` et une fonction `test(ctx)` qui inspecte l'aperçu (`ctx.$`, `ctx.$$`, `ctx.css(el, prop)`, `ctx.doc`). Ajouter `width: 400` pour tester le rendu à une largeur donnée (media queries).
 
 ## Ajouter une démo
 
-Créer `DEMOS["nom"] = (root) => { … }` dans `public/js/demos.js`, puis placer `<Demo name="nom" />` dans la page.
+Créer `DEMOS["nom"] = (root) => { … }` dans `src/scripts/demos.js`, puis placer `<Demo name="nom" />` dans la page.

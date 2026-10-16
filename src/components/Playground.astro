@@ -33,3 +33,7 @@ const code = { html, css };
 >
   {tabs.map((lang) => code[lang] !== undefined && <script is:inline type="text/plain" data-lang={lang} set:html={code[lang]}></script>)}
 </div>
+
+<script>
+  import '../scripts/playground.js';
+</script>
