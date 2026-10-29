@@ -1,0 +1,58 @@
+---
+import { nav } from '../data/site';
+import '../styles/style.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Entrée du menu à marquer comme page courante */
+  current: string;
+}
+const { title, description, current } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <!-- Applique le thème choisi avant le premier affichage (clé de stockage : voir scripts/main.js) -->
+  <script is:inline>
+    try {
+      const t = JSON.parse(localStorage.getItem("r102:theme"));
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script>
+    import '../scripts/main.js';
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
+      <p><a href="/pages/ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+---
+import Base from './Base.astro';
+import { pageById, titleOf, urlOf } from '../data/site';
+
+interface Props {
+  /** Identifiant dans le registre (src/data/site.ts) */
+  id: string;
+  description: string;
+}
+const { id, description } = Astro.props;
+const page = pageById(id);
+---
+<Base title={page.headTitle} description={description} current={page.nav}>
+  <div class="page page--toc">
+    <aside class="toc">
+      <nav aria-label="Sommaire de la page">
+        <h2>Sur cette page</h2>
+        <ol data-toc></ol>
+      </nav>
+    </aside>
+
+    <main id="contenu" class={['content', page.cls].filter(Boolean).join(' ')}>
+      <header class="module-head">
+        <span class="eyebrow">{page.eyebrow}</span>
+        <h1>{page.h1}</h1>
+        <p class="lead"><slot name="lead" /></p>
+        {Astro.slots.has('sources') && <p class="sources"><slot name="sources" /></p>}
+      </header>
+
+      <slot />
+
+      <nav class="pager" aria-label={page.pagerLabel}>
+        <a href={urlOf(page.prev.id)} rel="prev"><small>{page.prev.hint}</small>{titleOf(page.prev.id)}</a>
+        <a href={urlOf(page.next.id)} rel="next"><small>{page.next.hint}</small>{titleOf(page.next.id)}</a>
+      </nav>
+    </main>
+  </div>
+</Base>

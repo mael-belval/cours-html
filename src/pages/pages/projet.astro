@@ -1,51 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projet web — consignes et checklist — R1.02</title>
-  <meta name="description" content="Consignes du projet web de R1.02 : pages attendues, architecture des dossiers, critères d'évaluation et checklist de rendu interactive.">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js"></script>
-  <script src="../js/demos.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="../index.html#modules">Modules</a></li>
-          <li><a href="exos-bonus.html">Exos bonus</a></li>
-          <li><a href="td.html">TD</a></li>
-          <li><a href="bonnes-pratiques.html">Bonnes pratiques</a></li>
-          <li><a href="projet.html" aria-current="page">Projet</a></li>
-          <li><a href="ressources.html">Ressources</a></li>
-        </ul>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
-    </div>
-  </header>
-
-  <div class="page page--toc">
-    <aside class="toc">
-      <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
-      </nav>
-    </aside>
-
-    <main id="contenu" class="content">
-      <header class="module-head">
-        <span class="eyebrow">Projet</span>
-        <h1>Le projet web</h1>
-        <p class="lead">Seul·e ou en binôme, réalise un site web complet sur le sujet de ton choix, en appliquant tout ce qui a été vu en cours et en TD.</p>
-      </header>
-
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import Demo from '../../components/Demo.astro';
+---
+<Page id="projet" description={"Consignes du projet web de R1.02 : pages attendues, architecture des dossiers, critères d'évaluation et checklist de rendu interactive."}>
+  <Fragment slot="lead">Seul·e ou en binôme, réalise un site web complet sur le sujet de ton choix, en appliquant tout ce qui a été vu en cours et en TD.</Fragment>
       <h2 id="pages">Les pages attendues</h2>
       <p>Au moins <strong>5 pages</strong>, avec un parcours utilisateur simple :</p>
       <div class="table-wrap">
@@ -93,14 +52,13 @@
         ├── img-1.png
         ├── img-2.png
         └── …</pre>
-      <div class="callout callout--warn">
-        <strong>Les pièges des chemins</strong>
+      <Callout variant="warn" title="Les pièges des chemins">
         <p>Depuis <code>pages/contact.html</code>, la feuille de styles se trouve en <code>../css/styles.css</code>, une image en <code>../assets/imgs/img-1.png</code> et l'accueil en <code>../index.html</code>. Noms de fichiers en minuscules, sans espaces ni accents. Plus de détails dans le <a href="html.html#plus-loin">module HTML</a>.</p>
-      </div>
+      </Callout>
 
       <h2 id="checklist">Checklist avant le rendu</h2>
       <p>Coche au fur et à mesure : ta progression est enregistrée dans ce navigateur.</p>
-      <div class="demo" data-demo="checklist" data-key="projet">
+      <Demo name="checklist" storeKey="projet">
         <p><strong>Progression</strong> : <span data-count></span></p>
         <div class="meter" aria-hidden="true"><span></span></div>
 
@@ -141,30 +99,16 @@
           <li><label><input type="checkbox" name="zip"><span>ZIP complet : code, images, polices…</span></label></li>
           <li><label><input type="checkbox" name="moodle"><span>Déposé sur MesCoursJV (ENT) avant la date limite</span></label></li>
         </ul>
-      </div>
+      </Demo>
 
       <h2 id="rendu">Le rendu</h2>
-      <div class="callout callout--warn">
-        <strong>Modalités</strong>
+      <Callout variant="warn" title="Modalités">
         <p>Un dossier <strong>ZIP</strong> contenant l'intégralité du projet (polices, images, code source…), déposé sur <strong>MesCoursJV (ENT)</strong> avant le <strong>15/01/2026</strong> (date à confirmer).</p>
-      </div>
+      </Callout>
       <p>Avant de zipper, fais tester ton site par quelqu'un qui ne le connaît pas : cette personne trouve-t-elle l'information principale en moins de trois clics ?</p>
 
       <h2 id="outils">Outils utiles</h2>
       <p>Tous les liens sont regroupés dans la page <a href="ressources.html">Ressources</a> : palettes de couleurs, polices, illustrations, logos, documentation.</p>
 
-      <nav class="pager" aria-label="Navigation">
-        <a href="td.html" rel="prev"><small>← Précédent</small>Les TD</a>
-        <a href="ressources.html" rel="next"><small>Suivant →</small>Ressources</a>
-      </nav>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
-      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
-    </div>
-  </footer>
-</body>
-</html>
+      
+</Page>

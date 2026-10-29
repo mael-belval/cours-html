@@ -1,50 +1,11 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les TD pas à pas — R1.02</title>
-  <meta name="description" content="Déroulé des TD de R1.02 : découverte et maquettage (TD1), architecture et bases HTML (TD2), mise en page CSS (TD3).">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js"></script>
-  <script src="../js/demos.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="../index.html#modules">Modules</a></li>
-          <li><a href="exos-bonus.html">Exos bonus</a></li>
-          <li><a href="td.html" aria-current="page">TD</a></li>
-          <li><a href="projet.html">Projet</a></li>
-          <li><a href="ressources.html">Ressources</a></li>
-        </ul>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
-    </div>
-  </header>
-
-  <div class="page page--toc">
-    <aside class="toc">
-      <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
-      </nav>
-    </aside>
-
-    <main id="contenu" class="content">
-      <header class="module-head">
-        <span class="eyebrow">Travaux dirigés</span>
-        <h1>Les TD pas à pas</h1>
-        <p class="lead">Le déroulé de chaque séance, avec des liens directs vers les exercices auto-corrigés. Tout au long des TD, tu construis le site de ton projet.</p>
-      </header>
-
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+---
+<Page id="td" description={"Déroulé des TD de R1.02 : découverte et maquettage (TD1), architecture et bases HTML (TD2), mise en page CSS (TD3)."}>
+  <Fragment slot="lead">Le déroulé de chaque séance, avec des liens directs vers les exercices auto-corrigés. Tout au long des TD, tu construis le site de ton projet.</Fragment>
       <h2 id="td1">TD1 — Découverte et maquettage</h2>
       <p><strong>Objectifs :</strong> comprendre comment un site est organisé (30 min), puis choisir le sujet du projet et en réaliser la maquette (1 h).</p>
 
@@ -56,7 +17,7 @@
         <li><a href="https://www.amiens.fr/">amiens.fr</a></li>
         <li><a href="https://www.zenith-amiens.fr/">zenith-amiens.fr</a></li>
       </ul>
-      <div class="demo" data-demo="checklist" data-key="td1-observation">
+      <Demo name="checklist" storeKey="td1-observation">
         <p><strong>Grille d'observation</strong> — coche au fur et à mesure (<span data-count></span>)</p>
         <div class="meter" aria-hidden="true"><span></span></div>
         <ul class="checklist">
@@ -67,9 +28,8 @@
           <li><label><input type="checkbox" name="charte"><span>Combien de couleurs ? Quelles polices ? Le logo est-il repris ailleurs ?</span></label></li>
           <li><label><input type="checkbox" name="responsive"><span>Réduire la fenêtre : que devient le menu ? les colonnes ?</span></label></li>
         </ul>
-      </div>
-      <details class="disclosure">
-        <summary>Débrief : les éléments importants d'un site</summary>
+      </Demo>
+      <Disclosure summary="Débrief : les éléments importants d'un site">
         <div class="two-col">
           <div>
             <p><strong>Organisation d'une page</strong></p>
@@ -82,7 +42,7 @@
             <ul><li>Accueil</li><li>Contact</li><li>CGU / CGV / Politique de confidentialité</li><li>Pages spécifiques à l'activité (vente, présentation…)</li></ul>
           </div>
         </div>
-      </details>
+      </Disclosure>
 
       <h3>2. Choisir son sujet</h3>
       <p>En binôme ou seul·e. Le site final comporte au moins 5 pages, une charte graphique cohérente (logo, couleurs…) et un parcours utilisateur simple. Voir les <a href="projet.html">consignes complètes du projet</a>.</p>
@@ -101,24 +61,21 @@
       </div>
       <p>Charte graphique de l'exemple : <span class="swatch swatch--jaune"></span>jaune <code>#FFFFCC</code> · <span class="swatch swatch--bleu"></span>bleu <code>#000A6A</code> · <span class="swatch swatch--gris"></span>gris <code>#EEEEEE</code>.</p>
       <div class="two-col">
-        <div class="callout callout--tip">
-          <strong>Comment faire ?</strong>
+        <Callout variant="tip" title="Comment faire ?">
           <ul>
             <li>S'inspirer des sites voisins et de la concurrence.</li>
             <li>Chaque élément doit avoir un objectif pour le visiteur.</li>
             <li>Choisir des couleurs agréables et lisibles (<a href="https://colorhunt.co/">Color Hunt</a>).</li>
             <li>Une navigation logique.</li>
           </ul>
-        </div>
-        <div class="callout">
-          <strong>Quels outils ?</strong>
+        </Callout>
+        <Callout title="Quels outils ?">
           <p><a href="https://www.figma.com/">Figma</a>, <a href="https://www.canva.com/">Canva</a>, <a href="https://moqups.com/">Moqups</a>, Pencil Project… ou simplement papier et crayon.</p>
-        </div>
+        </Callout>
       </div>
-      <div class="callout callout--warn">
-        <strong>À rendre en fin de TD1</strong>
+      <Callout variant="warn" title="À rendre en fin de TD1">
         <p>La maquette au format numérique (PDF, JPEG ou PNG) et la composition du groupe : nom du groupe, noms et prénoms des membres, sujet choisi.</p>
-      </div>
+      </Callout>
 
       <h2 id="td2">TD2 — Architecture et bases HTML</h2>
       <ol class="steps">
@@ -136,10 +93,9 @@
         </li>
         <li><strong>Projet</strong> : commencer les 5 pages en HTML (sans CSS pour l'instant), en respectant les bonnes pratiques.</li>
       </ol>
-      <div class="callout callout--tip">
-        <strong>Raccourcis VS Code utiles</strong>
+      <Callout variant="tip" title="Raccourcis VS Code utiles">
         <p><kbd>Alt</kbd> + <kbd>Maj</kbd> + <kbd>↓</kbd> dupliquer une ligne · <kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> déplacer une ligne · <kbd>Ctrl</kbd> + <kbd>/</kbd> commenter · <kbd>Maj</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd> indenter automatiquement le fichier.</p>
-      </div>
+      </Callout>
 
       <h2 id="td3">TD3 — Mise en page (CSS)</h2>
       <ol class="steps">
@@ -158,18 +114,5 @@
         <li><strong>Projet</strong> : appliquer la charte graphique de la maquette à toutes les pages.</li>
       </ol>
 
-      <nav class="pager" aria-label="Navigation">
-        <a href="../index.html" rel="prev"><small>← Retour</small>Accueil</a>
-        <a href="projet.html" rel="next"><small>Suite →</small>Le projet</a>
-      </nav>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
-      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
-    </div>
-  </footer>
-</body>
-</html>
+      
+</Page>

@@ -1,0 +1,19 @@
+---
+// Démo interactive (js/demos.js) : `name` désigne DEMOS[name].
+interface Props {
+  name: string;
+  /** Clé de stockage (data-key) quand la démo mémorise un état */
+  storeKey?: string;
+  /** Code de départ, pour les démos qui en lisent un */
+  code?: string;
+}
+const { name, storeKey, code } = Astro.props;
+---
+<div class="demo" data-demo={name} data-key={storeKey}>
+  {code !== undefined && <script is:inline type="text/plain" set:html={code}></script>}
+  <slot />
+</div>
+
+<script>
+  import '../scripts/demos.js';
+</script>

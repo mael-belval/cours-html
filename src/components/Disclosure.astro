@@ -1,0 +1,11 @@
+---
+interface Props {
+  /** Texte brut du résumé ; utiliser le slot "summary" pour du HTML */
+  summary?: string;
+}
+const { summary } = Astro.props;
+---
+<details class="disclosure">
+  <summary>{summary}<slot name="summary" /></summary>
+  <slot />
+</details>

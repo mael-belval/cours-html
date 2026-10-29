@@ -2,8 +2,8 @@
 
 Site compagnon du cours R1.02 (BUT1) : rappels de cours, démos interactives, exercices HTML/CSS auto-corrigés dans le navigateur, quiz et checklist du projet.
 
-- **Vanilla HTML / CSS / JS**, aucune dépendance, aucun build.
-- Fonctionne en ouvrant `index.html` directement, ou sur n'importe quel hébergement statique (GitHub Pages, serveur de l'IUT…).
+- Pages générées par **[Astro](https://astro.build)** en mode statique : le résultat (`dist/`) est du HTML/CSS/JS pur, sans runtime, déployé sur Cloudflare Pages.
+- Côté navigateur : **vanilla JS / CSS**, aucune dépendance.
 - Progression et brouillons enregistrés dans le `localStorage` du navigateur.
 
 Le plan détaillé et l'analyse des supports sont dans [PLAN.md](PLAN.md).
@@ -11,43 +11,62 @@ Le plan détaillé et l'analyse des supports sont dans [PLAN.md](PLAN.md).
 ## Lancer en local
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev      # http://localhost:4321, rechargement à chaud
+npm run build    # génère dist/
+npm run preview  # sert dist/
 ```
 
-puis ouvrir http://localhost:8000.
+## Déploiement (Cloudflare Workers Builds)
+
+Build command : `npm run build`. Deploy command : `npx wrangler deploy` (défaut) ; `wrangler.jsonc` indique que les fichiers à servir sont dans `dist/`. Preview command : `npx wrangler preview` (défaut).
+
+CSS et JS sont traités par Vite (minifiés, noms avec empreinte dans `dist/_astro/`). Chaque composant charge son propre script : une page n'embarque que ce qu'elle utilise (`Playground`, `Exercise`, `Quiz`, `Demo`), `main.js` est présent partout.
 
 ## Organisation
 
 | Dossier / fichier | Rôle |
 |---|---|
-| `index.html` | accueil et liste des modules |
-| `pages/` | un fichier par module, plus TD, bonnes pratiques, projet, ressources et `exos-bonus.html` (exercices d'entraînement facultatifs) |
-| `css/style.css` | design system (tokens, thème sombre) et composants |
-| `js/main.js` | thème, menu mobile, sommaire, stockage, utilitaires couleur |
-| `js/playground.js` | éditeur HTML/CSS avec aperçu live |
-| `js/exercises.js` | moteur d'exercices et **catalogue des critères** (`CHECKS`) |
-| `js/demos.js` | démos interactives (`data-demo="…"`) |
-| `js/quiz.js` | quiz |
+| `src/data/site.ts` | **registre des pages** : menu, cartes de l'accueil, pager précédent/suivant, titres, couleurs de module |
+| `src/layouts/Base.astro` | `<head>`, en-tête, navigation, pied de page (un seul endroit pour tout changement de design) |
+| `src/layouts/Page.astro` | page de contenu : sommaire, en-tête de module, pager |
+| `src/components/` | `Exercise`, `Playground`, `Disclosure`, `Callout`, `CodeBlock`, `Quiz`, `Demo` |
+| `src/pages/index.astro` | accueil |
+| `src/pages/pages/*.astro` | contenu de chaque module, du TD, du projet… (URL `/pages/<nom>.html`) |
+| `src/styles/style.css` | design system (tokens, thème sombre) et composants, importé par `Base.astro` |
+| `src/scripts/` | `main.js` (thème, menu, sommaire, stockage), `playground.js`, `exercises.js` (moteur et **catalogue des critères** `CHECKS`), `demos.js`, `quiz.js` |
 | `supports/` | PDF originaux du cours (non versionnés) |
+
+## Ajouter une page
+
+1. Créer `src/pages/pages/<nom>.astro` en s'inspirant d'une page existante (layout `Page`, slots `lead` et `sources`).
+2. L'ajouter dans `src/data/site.ts` (titre, en-tête, précédent/suivant, carte d'accueil si besoin) et, si c'est une entrée du menu, dans `nav`.
+
+## Composants
+
+Dans le contenu d'une page, le code s'écrit **brut** (pas besoin d'échapper `<`, `>`, `&` dans les props) ; dans le texte courant, les accolades `{` `}` s'écrivent `&#123;` `&#125;` (syntaxe Astro).
+
+```astro
+<Callout variant="tip" title="Astuce"><p>…</p></Callout>
+<Disclosure summary="Un indice"><p>…</p></Disclosure>
+<CodeBlock code={`<p>Du HTML affiché tel quel</p>`} />
+<Demo name="dom-tree" />
+<Quiz questions={[{ question: `…`, options: [`A`, `B`], answer: "b", explain: `…` }]} />
+```
 
 ## Ajouter un exercice
 
-1. Dans une page, ajouter un bloc :
+1. Dans une page, ajouter un bloc (la pastille de progression de l'accueil compte les `<Exercise>` toute seule) :
 
-   ```html
-   <article class="exercise" data-exercise="module/nom" id="exo-nom">
-     <header><h3>Titre</h3><span class="badge-done">✓ Réussi</span></header>
+   ```astro
+   <Exercise name="module/nom" id="exo-nom" title="Titre">
      <p>Consigne…</p>
-     <div class="playground" data-playground data-id="module-nom">
-       <script type="text/plain" data-lang="html">…code de départ…</script>
-       <script type="text/plain" data-lang="css">…</script>
-     </div>
-   </article>
+     <Playground id="module-nom" html={`…code de départ…`} css={`…`} />
+   </Exercise>
    ```
 
-2. Dans `js/exercises.js`, ajouter ses critères dans `CHECKS["module/nom"]` : chaque critère a un `label` et une fonction `test(ctx)` qui inspecte l'aperçu (`ctx.$`, `ctx.$$`, `ctx.css(el, prop)`, `ctx.doc`). Ajouter `width: 400` pour tester le rendu à une largeur donnée (media queries).
-3. Mettre à jour `data-total` de la carte du module dans `index.html`.
+2. Dans `src/scripts/exercises.js`, ajouter ses critères dans `CHECKS["module/nom"]` : chaque critère a un `label` et une fonction `test(ctx)` qui inspecte l'aperçu (`ctx.$`, `ctx.$$`, `ctx.css(el, prop)`, `ctx.doc`). Ajouter `width: 400` pour tester le rendu à une largeur donnée (media queries).
 
 ## Ajouter une démo
 
-Créer `DEMOS["nom"] = (root) => { … }` dans `js/demos.js`, puis placer `<div class="demo" data-demo="nom"></div>` dans la page.
+Créer `DEMOS["nom"] = (root) => { … }` dans `src/scripts/demos.js`, puis placer `<Demo name="nom" />` dans la page.

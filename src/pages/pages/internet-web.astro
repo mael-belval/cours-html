@@ -1,53 +1,13 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Internet &amp; Web — R1.02</title>
-  <meta name="description" content="Module 1 : histoire d'Internet et du Web, protocoles, dialogue HTTP client-serveur et composants du web.">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js"></script>
-  <script src="../js/demos.js" defer></script>
-  <script src="../js/quiz.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="../index.html#modules" aria-current="page">Modules</a></li>
-          <li><a href="exos-bonus.html">Exos bonus</a></li>
-          <li><a href="td.html">TD</a></li>
-          <li><a href="bonnes-pratiques.html">Bonnes pratiques</a></li>
-          <li><a href="projet.html">Projet</a></li>
-          <li><a href="ressources.html">Ressources</a></li>
-        </ul>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
-    </div>
-  </header>
-
-  <div class="page page--toc">
-    <aside class="toc">
-      <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
-      </nav>
-    </aside>
-
-    <main id="contenu" class="content mod-1">
-      <header class="module-head">
-        <span class="eyebrow">Module 1</span>
-        <h1>Internet &amp; Web</h1>
-        <p class="lead">D'où vient le Web, comment une page arrive dans ton navigateur, et quelles technologies la composent.</p>
-        <p class="sources">D'après l'Amphi 1.</p>
-      </header>
-
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="internet-web" description={"Module 1 : histoire d'Internet et du Web, protocoles, dialogue HTTP client-serveur et composants du web."}>
+  <Fragment slot="lead">D'où vient le Web, comment une page arrive dans ton navigateur, et quelles technologies la composent.</Fragment>
+  <Fragment slot="sources">D'après l'Amphi 1.</Fragment>
       <h2 id="histoire">Une brève histoire</h2>
       <p>Internet n'est pas né d'un coup : c'est l'aboutissement de décennies de recherche. Clique sur une date pour en savoir plus.</p>
       <ol class="timeline">
@@ -93,18 +53,16 @@
 
       <h2 id="http">HTTP : le dialogue client / serveur <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>Quand tu tapes une adresse, ton navigateur (le <strong>client</strong>) envoie une <strong>requête</strong> HTTP à un <strong>serveur</strong> (Apache, nginx…). Le serveur renvoie une <strong>réponse</strong> : un code de statut, des en-têtes et le contenu demandé. Une page est faite de plusieurs fichiers (HTML, CSS, images…) : il y a donc une requête par fichier.</p>
-      <div class="demo" data-demo="http"></div>
+      <Demo name="http" />
       <h3 id="chargement">Le chargement d'une page, étape par étape</h3>
       <p>Une seule adresse tapée déclenche toute une chaîne : DNS, connexion, <code>GET /</code>, puis une requête par fichier découvert dans le HTML (CSS, image, script…). Avance pas à pas et observe la chronologie.</p>
-      <div class="demo" data-demo="page-load"></div>
-      <div class="callout">
-        <strong>Les familles de codes de statut</strong>
+      <Demo name="page-load" />
+      <Callout title="Les familles de codes de statut">
         <p><code>2xx</code> succès (200 OK) · <code>3xx</code> redirection (301, 304) · <code>4xx</code> erreur du client (404 introuvable, 403 interdit) · <code>5xx</code> erreur du serveur (500, 503).</p>
-      </div>
-      <div class="callout callout--tip">
-        <strong>À essayer tout de suite</strong>
+      </Callout>
+      <Callout variant="tip" title="À essayer tout de suite">
         <p>Ouvre les outils de développement de ton navigateur (<kbd>F12</kbd>), onglet <em>Réseau</em> (<em>Network</em>), puis recharge la page : tu vois passer toutes les requêtes, leur code et leur durée.</p>
-      </div>
+      </Callout>
       <p>Dans ce cours, pas besoin de serveur : on ouvre directement les fichiers <code>.html</code> dans le navigateur.</p>
 
       <h2 id="metiers">Front, back, fullstack</h2>
@@ -138,8 +96,7 @@
       <p>Pour développer, il suffit d'un navigateur (Firefox, Chrome…) et d'un éditeur de code (Visual Studio Code…).</p>
 
       <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
-      <details class="disclosure">
-        <summary>Anatomie d'une URL</summary>
+      <Disclosure summary="Anatomie d'une URL">
         <p><code>https://www.iut-amiens.fr:443/formations/but.html?annee=1#programme</code></p>
         <div class="table-wrap">
           <table>
@@ -155,9 +112,8 @@
           </table>
         </div>
         <p>Le port est souvent implicite (443 pour HTTPS, 80 pour HTTP). L'ancre (<code>#…</code>) n'est jamais envoyée au serveur : elle sert au navigateur à faire défiler la page.</p>
-      </details>
-      <details class="disclosure">
-        <summary>Que se passe-t-il quand je tape une adresse ?</summary>
+      </Disclosure>
+      <Disclosure summary="Que se passe-t-il quand je tape une adresse ?">
         <ol>
           <li>Le navigateur demande au <strong>DNS</strong> l'adresse IP correspondant au nom de domaine.</li>
           <li>Il ouvre une connexion avec le serveur (et la chiffre avec TLS si HTTPS).</li>
@@ -165,63 +121,21 @@
           <li>En lisant le HTML, il découvre les CSS, images, scripts… et les demande à leur tour.</li>
           <li>Il construit le DOM, applique le CSS, calcule la mise en page puis affiche les pixels.</li>
         </ol>
-      </details>
-      <details class="disclosure">
-        <summary>HTTP vs HTTPS</summary>
+      </Disclosure>
+      <Disclosure summary="HTTP vs HTTPS">
         <p>HTTPS, c'est HTTP dans un tunnel chiffré (TLS). Personne entre toi et le serveur ne peut lire ni modifier les échanges : indispensable dès qu'il y a des mots de passe ou des données personnelles. Aujourd'hui, les navigateurs signalent les sites en HTTP comme « non sécurisés ».</p>
-      </details>
+      </Disclosure>
 
-      <div class="callout callout--tip">
-        <strong>Pour s'entraîner davantage</strong>
+      <Callout variant="tip" title="Pour s'entraîner davantage">
         <p>Des <a href="exos-bonus.html#lire-requete">exercices bonus</a> te laissent chercher par toi-même : un exercice « lire une vraie requête » dans les DevTools.</p>
-      </div>
+      </Callout>
       <h2 id="quiz">Quiz</h2>
-      <form class="quiz" data-quiz>
-        <fieldset data-answer="b">
-          <legend>1. Le Web et Internet, c'est…</legend>
-          <label><input type="radio" name="q1" value="a"> La même chose</label>
-          <label><input type="radio" name="q1" value="b"> Le Web est un service qui utilise Internet</label>
-          <label><input type="radio" name="q1" value="c"> Internet est une partie du Web</label>
-          <p class="explain" hidden>Internet est le réseau ; le Web (HTTP) n'est qu'un de ses services, comme l'e-mail (SMTP) ou le transfert de fichiers (FTP).</p>
-        </fieldset>
-        <fieldset data-answer="c">
-          <legend>2. Le serveur répond <code>404</code>. Cela signifie :</legend>
-          <label><input type="radio" name="q2" value="a"> Tout s'est bien passé</label>
-          <label><input type="radio" name="q2" value="b"> Le serveur est en panne</label>
-          <label><input type="radio" name="q2" value="c"> La ressource demandée n'existe pas</label>
-          <p class="explain" hidden>Les codes 4xx sont des erreurs « côté client » : ici l'URL demandée ne correspond à rien. Une panne serveur serait un 5xx.</p>
-        </fieldset>
-        <fieldset data-answer="a">
-          <legend>3. Qui a inventé le Web ?</legend>
-          <label><input type="radio" name="q3" value="a"> Tim Berners-Lee, au CERN</label>
-          <label><input type="radio" name="q3" value="b"> Ray Tomlinson, sur ARPANET</label>
-          <label><input type="radio" name="q3" value="c"> Apple, avec WebKit</label>
-          <p class="explain" hidden>Tim Berners-Lee, en 1990. Ray Tomlinson est l'inventeur de l'e-mail en réseau (1971).</p>
-        </fieldset>
-        <fieldset data-answer="b">
-          <legend>4. Lequel de ces langages est exécuté par le serveur ?</legend>
-          <label><input type="radio" name="q4" value="a"> CSS</label>
-          <label><input type="radio" name="q4" value="b"> PHP</label>
-          <label><input type="radio" name="q4" value="c"> HTML</label>
-          <p class="explain" hidden>PHP s'exécute sur le serveur et produit du HTML envoyé au navigateur. HTML et CSS sont interprétés par le navigateur.</p>
-        </fieldset>
-        <button class="btn btn--primary" type="submit">Valider</button>
-        <button class="btn" type="reset">Recommencer</button>
-        <p class="quiz__score" role="status"></p>
-      </form>
+      <Quiz questions={[
+  { question: `Le Web et Internet, c'est…`, options: [`La même chose`, `Le Web est un service qui utilise Internet`, `Internet est une partie du Web`], answer: "b", explain: `Internet est le réseau ; le Web (HTTP) n'est qu'un de ses services, comme l'e-mail (SMTP) ou le transfert de fichiers (FTP).` },
+  { question: `Le serveur répond <code>404</code>. Cela signifie :`, options: [`Tout s'est bien passé`, `Le serveur est en panne`, `La ressource demandée n'existe pas`], answer: "c", explain: `Les codes 4xx sont des erreurs « côté client » : ici l'URL demandée ne correspond à rien. Une panne serveur serait un 5xx.` },
+  { question: `Qui a inventé le Web ?`, options: [`Tim Berners-Lee, au CERN`, `Ray Tomlinson, sur ARPANET`, `Apple, avec WebKit`], answer: "a", explain: `Tim Berners-Lee, en 1990. Ray Tomlinson est l'inventeur de l'e-mail en réseau (1971).` },
+  { question: `Lequel de ces langages est exécuté par le serveur ?`, options: [`CSS`, `PHP`, `HTML`], answer: "b", explain: `PHP s'exécute sur le serveur et produit du HTML envoyé au navigateur. HTML et CSS sont interprétés par le navigateur.` },
+]} />
 
-      <nav class="pager" aria-label="Modules">
-        <a href="../index.html" rel="prev"><small>← Retour</small>Accueil</a>
-        <a href="html.html" rel="next"><small>Module suivant →</small>HTML &amp; DOM</a>
-      </nav>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
-      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
-    </div>
-  </footer>
-</body>
-</html>
+      
+</Page>

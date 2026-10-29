@@ -1,50 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ressources, mémos et glossaire — R1.02</title>
-  <meta name="description" content="Outils, documentation, mémo Emmet et glossaire pour le cours R1.02 Internet et Web et le projet.">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+---
+import Page from '../../layouts/Page.astro';
 
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="../index.html"><span class="brand__logo" aria-hidden="true">&lt;/&gt;</span><span>Internet &amp; Web<small>R1.02 · BUT1</small></span></a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
-        <ul>
-          <li><a href="../index.html">Accueil</a></li>
-          <li><a href="../index.html#modules">Modules</a></li>
-          <li><a href="exos-bonus.html">Exos bonus</a></li>
-          <li><a href="td.html">TD</a></li>
-          <li><a href="bonnes-pratiques.html">Bonnes pratiques</a></li>
-          <li><a href="projet.html">Projet</a></li>
-          <li><a href="ressources.html" aria-current="page">Ressources</a></li>
-        </ul>
-      </nav>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">☾</button>
-    </div>
-  </header>
-
-  <div class="page page--toc">
-    <aside class="toc">
-      <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
-      </nav>
-    </aside>
-
-    <main id="contenu" class="content">
-      <header class="module-head">
-        <span class="eyebrow">Boîte à outils</span>
-        <h1>Ressources</h1>
-        <p class="lead">Documentation, outils de design, mémos et glossaire.</p>
-      </header>
-
+---
+<Page id="ressources" description={"Outils, documentation, mémo Emmet et glossaire pour le cours R1.02 Internet et Web et le projet."}>
+  <Fragment slot="lead">Documentation, outils de design, mémos et glossaire.</Fragment>
       <h2 id="documentation">Documentation</h2>
       <ul>
         <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML">MDN — HTML</a> et <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference">MDN — référence CSS</a> : la référence, en français.</li>
@@ -120,7 +79,7 @@
             <tr><td><code>section#actus</code></td><td><code>&lt;section id="actus"&gt;&lt;/section&gt;</code></td></tr>
             <tr><td><code>a[href=contact.html]</code></td><td>un lien avec son attribut</td></tr>
             <tr><td><code>li.item$*3</code></td><td><code>item1</code>, <code>item2</code>, <code>item3</code> (<code>$</code> = numéro)</td></tr>
-            <tr><td><code>h2{Titre}</code></td><td><code>&lt;h2&gt;Titre&lt;/h2&gt;</code></td></tr>
+            <tr><td><code>h2&#123;Titre&#125;</code></td><td><code>&lt;h2&gt;Titre&lt;/h2&gt;</code></td></tr>
             <tr><td><code>lorem20</code></td><td>20 mots de faux texte</td></tr>
             <tr><td><code>link:css</code></td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td></tr>
           </tbody>
@@ -165,18 +124,5 @@
         <dt><strong>W3C</strong></dt><dd>World Wide Web Consortium, l'organisme qui définit les standards du Web.</dd>
       </dl>
 
-      <nav class="pager" aria-label="Navigation">
-        <a href="projet.html" rel="prev"><small>← Précédent</small>Le projet</a>
-        <a href="../index.html" rel="next"><small>Retour →</small>Accueil</a>
-      </nav>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p>R1.02 Internet et Web — BUT1 · Support de cours interactif · Par <a href="https://mael-belval.fr">Maël Belval</a></p>
-      <p><a href="ressources.html">Ressources</a> · <a href="https://validator.w3.org/">Validateur W3C</a></p>
-    </div>
-  </footer>
-</body>
-</html>
+      
+</Page>

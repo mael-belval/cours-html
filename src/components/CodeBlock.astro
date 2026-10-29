@@ -1,0 +1,8 @@
+---
+interface Props {
+  /** Code brut : pas besoin d'échapper < > & */
+  code: string;
+}
+const { code } = Astro.props;
+---
+<pre><code>{code}</code></pre>

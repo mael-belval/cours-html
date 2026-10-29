@@ -1,0 +1,140 @@
+---
+import Page from '../../layouts/Page.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="seo" description={"Module 8 : le référencement naturel (SEO), balises title et meta description, sémantique, sitemap.xml, robots.txt et PageSpeed Insights."}>
+  <Fragment slot="lead">Le <em>Search Engine Optimization</em> regroupe les techniques qui améliorent la visibilité d'un site dans les résultats des moteurs de recherche, sans payer de publicité.</Fragment>
+  <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
+      <h2 id="principe">Le principe</h2>
+      <p>Les moteurs de recherche envoient des robots (<em>crawlers</em>) qui parcourent le Web de lien en lien, lisent le code des pages et les classent. Ils ne « voient » pas la page comme toi : ils lisent son HTML. Un HTML clair, sémantique et rapide à charger est donc la base du référencement.</p>
+      <p>Le SEO est un travail de long terme : les effets se mesurent en semaines, voire en mois. Un bon point de départ : le <a href="https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/guide-du-debutant-en-referencement">guide du débutant de France Num</a>.</p>
+
+      <h2 id="bonnes-pratiques">Les bonnes pratiques</h2>
+      <ul class="checklist">
+        <li>✔ Un code source épuré, et un site navigable même sans JavaScript.</li>
+        <li>✔ Un temps de chargement faible (images optimisées, peu de scripts).</li>
+        <li>✔ Un <code>&lt;title&gt;</code> et une <code>meta description</code> uniques et pertinents sur chaque page.</li>
+        <li>✔ Le respect de la sémantique : un seul <code>h1</code>, des titres hiérarchisés, <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>.</li>
+        <li>✔ Des textes alternatifs sur les images.</li>
+        <li>✔ Le respect des règles d'accessibilité : ce qui est bon pour un lecteur d'écran est bon pour un robot.</li>
+        <li>✔ Un fichier <code>sitemap.xml</code> et un fichier <code>robots.txt</code>.</li>
+      </ul>
+      <p>Retrouve l'ensemble des bonnes pratiques de code, d'accessibilité et de performance dans la page <a href="bonnes-pratiques.html">Bonnes pratiques</a>, en particulier <a href="bonnes-pratiques.html#performance">soigner la performance</a>.</p>
+
+      <h2 id="title-description">Titre et description <span class="section-kind section-kind--demo">Démo</span></h2>
+      <p>Le <code>&lt;title&gt;</code> et la <code>&lt;meta name="description"&gt;</code> sont souvent repris tels quels dans la page de résultats. Ils doivent donner envie de cliquer. Au-delà d'environ 60 et 160 caractères, ils sont tronqués.</p>
+      <Demo name="serp" />
+
+      <h2 id="semantique">La sémantique</h2>
+      <div class="two-col">
+        <div>
+          <h3>✗ Illisible pour un robot</h3>
+          <CodeBlock code={`<div class="top">
+  <div class="big">Ma boulangerie</div>
+  <div class="links">…</div>
+</div>
+<div class="content">
+  <div class="big2">Nos pains</div>
+  <div>Pains au levain…</div>
+</div>`} />
+        </div>
+        <div>
+          <h3>✓ Structuré et explicite</h3>
+          <CodeBlock code={`<header>
+  <h1>Ma boulangerie</h1>
+  <nav>…</nav>
+</header>
+<main>
+  <h2>Nos pains</h2>
+  <p>Pains au levain…</p>
+</main>`} />
+        </div>
+      </div>
+      <p>Les deux versions peuvent avoir exactement le même rendu. Mais seule la seconde dit au moteur ce qui est le titre principal, la navigation, le contenu.</p>
+
+      <h2 id="sitemap-robots">sitemap.xml et robots.txt <span class="section-kind section-kind--demo">Démo</span></h2>
+      <ul>
+        <li><strong><code>sitemap.xml</code></strong> liste les pages (et autres fichiers) du site et leurs relations : le robot sait ce qu'il doit explorer.</li>
+        <li><strong><code>robots.txt</code></strong>, placé à la racine du site, indique aux robots ce qu'ils peuvent ou ne peuvent pas explorer.</li>
+      </ul>
+      <p>Génère les deux fichiers pour ton projet :</p>
+      <Demo name="robots" />
+      <p>D'autres fichiers « à la racine » existent (<code>security.txt</code>, <code>humans.txt</code>, <code>ads.txt</code>…) : voir <a href="https://robots-txt.com/">robots-txt.com</a>.</p>
+
+      <h2 id="pagespeed">Mesurer : PageSpeed Insights</h2>
+      <p><a href="https://pagespeed.web.dev/">PageSpeed Insights</a> (Google) analyse une page en ligne et donne quatre scores sur 100, en version mobile et ordinateur : <strong>performances</strong>, <strong>accessibilité</strong>, <strong>bonnes pratiques</strong> et <strong>SEO</strong>, avec des explications et des conseils pour les améliorer.</p>
+      <p>Le même outil, appelé <strong>Lighthouse</strong>, est intégré à Chrome : <kbd>F12</kbd> → onglet <em>Lighthouse</em>. Il fonctionne aussi sur un fichier local : idéal pour tester ton projet avant le rendu.</p>
+
+      <Exercise name="seo/page" id="exo-seo" title="Exercice — Une page bien référencée">
+        <p>Cette page « fonctionne », mais elle est mal structurée pour un moteur de recherche. Réécris-la pour valider tous les critères. Son contenu : la page d'accueil d'une boulangerie artisanale à Amiens.</p>
+        <Playground id="seo-page" height="18rem" html={`<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Accueil</title>
+  </head>
+  <body>
+    <div class="top">
+      <h1>La Mie Câline</h1>
+      <div class="menu"><a href="#">Accueil</a> <a href="#">Nos produits</a> <a href="#">Contact</a></div>
+    </div>
+    <h1>Bienvenue !</h1>
+    <h4>Nos pains</h4>
+    <p>Pains au levain naturel, cuits chaque matin dans notre four à bois.</p>
+    <img src="https://picsum.photos/id/431/300/150">
+    <div class="bas">© La Mie Câline, 12 rue des Lilas, Amiens</div>
+  </body>
+</html>`} />
+        <Disclosure summary="Voir une solution">
+          <CodeBlock code={`<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>La Mie Câline — Boulangerie artisanale à Amiens</title>
+    <meta name="description" content="Pains au levain, viennoiseries pur beurre et pâtisseries maison, cuits chaque matin au four à bois à Amiens.">
+  </head>
+  <body>
+    <header>
+      <p class="logo">La Mie Câline</p>
+      <nav><a href="#">Accueil</a> <a href="#">Nos produits</a> <a href="#">Contact</a></nav>
+    </header>
+    <main>
+      <h1>Boulangerie artisanale à Amiens</h1>
+      <h2>Nos pains</h2>
+      <p>Pains au levain naturel, cuits chaque matin dans notre four à bois.</p>
+      <img src="…" alt="Pains au levain sortant du four">
+    </main>
+    <footer>© La Mie Câline, 12 rue des Lilas, Amiens</footer>
+  </body>
+</html>`} />
+        </Disclosure>
+      </Exercise>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <Disclosure summary="Des URL lisibles">
+        <p><code>/produits/pain-au-levain.html</code> est plus parlant (pour l'humain comme pour le robot) que <code>/page.php?id=482</code>. Dans le projet : des noms de fichiers en minuscules, sans espaces ni accents, avec des tirets.</p>
+      </Disclosure>
+      <Disclosure summary="Le partage sur les réseaux sociaux (Open Graph)">
+        <p>Ces balises contrôlent l'aperçu affiché quand on partage ton lien :</p>
+        <CodeBlock code={`<meta property="og:title" content="La Mie Câline">
+<meta property="og:description" content="Boulangerie artisanale à Amiens">
+<meta property="og:image" content="https://www.exemple.fr/img/partage.jpg">`} />
+      </Disclosure>
+      <Disclosure summary="Les liens entrants">
+        <p>Un site vers lequel pointent beaucoup de sites de qualité est jugé plus fiable par les moteurs. C'est l'idée fondatrice de l'algorithme PageRank de Google (1998).</p>
+      </Disclosure>
+
+      <h2 id="quiz">Quiz</h2>
+      <Quiz questions={[
+  { question: `À quoi sert le fichier robots.txt ?`, options: [`À lister toutes les pages du site`, `À bloquer les pirates`, `À indiquer aux robots ce qu'ils peuvent explorer`], answer: "c", explain: `La liste des pages, c'est le sitemap. Et robots.txt n'est pas une protection : c'est une consigne que les robots honnêtes respectent.` },
+  { question: `Quel élément est le plus souvent affiché comme titre cliquable dans Google ?`, options: [`Le contenu de &lt;title&gt;`, `Le premier &lt;h2&gt;`, `Le nom du fichier`], answer: "a", explain: `D'où l'importance d'un title unique et descriptif sur chaque page.` },
+  { question: `Accessibilité et SEO…`, options: [`sont sans rapport`, `se renforcent mutuellement`, `s'opposent : il faut choisir`], answer: "b", explain: `Sémantique, textes alternatifs, titres hiérarchisés, liens explicites : les mêmes pratiques servent les deux.` },
+]} />
+
+      
+</Page>

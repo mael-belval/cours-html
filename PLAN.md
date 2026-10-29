@@ -15,7 +15,7 @@
 
 ## 2. Principes
 
-- **Vanilla JS + vanilla CSS**, aucune dépendance, aucun build. Fonctionne en ouvrant `index.html` (y compris en `file://`) et sur n'importe quel hébergement statique (GitHub Pages, MesCoursJV…).
+- **Vanilla JS + vanilla CSS** côté navigateur ; les pages sont générées par **Astro** (génération statique, aucun JavaScript Astro envoyé au client). Le résultat est un dossier `dist/` de fichiers statiques, servi par Cloudflare Pages ou tout hébergement statique.
 - Le site **montre l'exemple** : HTML sémantique, valide W3C, accessible (lien d'évitement, navigation clavier, contrastes AA, `prefers-reduced-motion`), responsive mobile-first, thème clair/sombre.
 - Chaque module suit la même structure :
   1. **L'essentiel** — rappel concis du cours (pas une copie des slides)
@@ -28,27 +28,30 @@
 ## 3. Arborescence du site
 
 ```
-index.html                 Accueil : parcours, modules, progression
-pages/
-  internet-web.html        M1 — Internet & Web (Amphi 1)
-  html.html                M2 — HTML & DOM (Amphi 1 + TD2)
-  css-bases.html           M3 — CSS : sélecteurs & apparence (Amphi 2 + TD3)
-  mise-en-page.html        M4 — Box model, position, Flexbox, Grid (Amphi 3 + TD3)
-  bootstrap.html           M5 — Bootstrap (Amphi 3)
-  responsive.html          M6 — Responsive (Amphi 4)
-  accessibilite.html       M7 — Accessibilité (Amphi 4)
-  seo.html                 M8 — SEO (Amphi 4)
-  td.html                  Les TD pas à pas (TD1, TD2, TD3) + liens vers les exos
-  projet.html              Consignes, architecture, checklist de rendu
-  ressources.html          Outils, docs, mémo Emmet, glossaire
-css/
-  style.css                Design system (tokens, thème sombre), mise en page, composants
-js/
-  main.js                  En-tête/navigation partagés, thème, progression
-  playground.js            Éditeur HTML/CSS live (iframe srcdoc)
-  exercises.js             Moteur d'exercices auto-corrigés + catalogue des vérifications
-  quiz.js                  Quiz
-  demos.js                 Démos interactives (une fonction par démo, init via data-demo)
+src/
+  data/site.ts             Registre des pages : menu, cartes d'accueil, pagers, en-têtes
+  layouts/Base.astro       <head>, en-tête/navigation, pied de page
+  layouts/Page.astro       Page de contenu : sommaire, en-tête de module, pager
+  components/              Exercise, Playground, Disclosure, Callout, CodeBlock, Quiz, Demo
+  pages/index.astro        Accueil : parcours, modules, progression
+  pages/pages/             Contenu des pages (URL /pages/<nom>.html)
+    internet-web.astro     M1 — Internet & Web (Amphi 1)
+    html.astro             M2 — HTML & DOM (Amphi 1 + TD2)
+    css-bases.astro        M3 — CSS : sélecteurs & apparence (Amphi 2 + TD3)
+    mise-en-page.astro     M4 — Box model, position, Flexbox, Grid (Amphi 3 + TD3)
+    bootstrap.astro        M5 — Bootstrap (Amphi 3)
+    responsive.astro       M6 — Responsive (Amphi 4)
+    accessibilite.astro    M7 — Accessibilité (Amphi 4)
+    seo.astro              M8 — SEO (Amphi 4)
+    td.astro               Les TD pas à pas (TD1, TD2, TD3) + liens vers les exos
+    projet.astro           Consignes, architecture, checklist de rendu
+    ressources.astro       Outils, docs, mémo Emmet, glossaire
+  styles/style.css         Design system (tokens, thème sombre), mise en page, composants
+  scripts/main.js          Thème, menu mobile, sommaire, progression
+  scripts/playground.js    Éditeur HTML/CSS live (iframe srcdoc)
+  scripts/exercises.js     Moteur d'exercices auto-corrigés + catalogue des vérifications
+  scripts/quiz.js          Quiz
+  scripts/demos.js         Démos interactives (une fonction par démo, init via data-demo)
 supports/                  PDFs originaux (non versionnés)
 ```
 
