@@ -15,6 +15,7 @@ const cards = pages.filter((p) => p.card);
       <section class="hero" aria-labelledby="titre-accueil">
         <span class="eyebrow">BUT1 · Ressource R1.02</span>
         <h1 id="titre-accueil">Internet et Web, en pratique</h1>
+        <p>Les supports d'amphi, les TD et le projet de R1.02, avec des exercices corrigés directement dans le navigateur.</p>
         <div class="hero-actions">
           <a class="btn btn--primary" href="/pages/internet-web.html">Commencer le parcours</a>
           <a class="btn" href="/pages/projet.html">Consignes du projet</a>
@@ -29,6 +30,20 @@ const cards = pages.filter((p) => p.card);
         <div class="meter" role="progressbar" aria-label="Exercices réussis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
       </section>
 
+      <h2>Comment utiliser ce site</h2>
+      <p>En général, un module suit ce parcours :</p>
+      <ol class="steps">
+        <li><strong>L'essentiel</strong> : un rappel court de ce qui a été vu en amphi.</li>
+        <li><strong>Démo</strong> : des curseurs et des menus pour manipuler une notion et voir tout de suite le code CSS correspondant.</li>
+        <li><strong>Exercice</strong> : un éditeur dans la page. Écris ton code, l'aperçu se met à jour et les critères se valident en direct.</li>
+        <li><strong>Pour aller plus loin</strong> : des approfondissements hors programme, pour celles et ceux qui veulent creuser.</li>
+        <li><strong>Quiz</strong> : quelques questions pour vérifier ce que tu as retenu.</li>
+      </ol>
+
+      <Callout variant="tip" title="Astuce clavier">
+        <p>Dans les éditeurs, <kbd>Tab</kbd> insère une indentation. Pour sortir de l'éditeur au clavier, appuie sur <kbd>Échap</kbd> puis <kbd>Tab</kbd>.</p>
+      </Callout>
+
       <h2 id="modules">Les modules</h2>
       <ul class="cards">
         {cards.map((p) => (
@@ -42,30 +57,6 @@ const cards = pages.filter((p) => p.card);
           </li>
         ))}
       </ul>
-
-      <h2>Comment utiliser ce site</h2>
-      <div class="two-col">
-        <div class="card">
-          <h3>L'essentiel</h3>
-          <p>Un rappel court de ce qui a été vu en amphi.</p>
-        </div>
-        <div class="card">
-          <h3>Démo</h3>
-          <p>Des curseurs et des menus pour manipuler une notion et voir immédiatement le code CSS correspondant.</p>
-        </div>
-        <div class="card">
-          <h3>Exercice</h3>
-          <p>Un éditeur dans la page : écris ton code, l'aperçu se met à jour et les critères se valident en direct.</p>
-        </div>
-        <div class="card">
-          <h3>Pour aller plus loin</h3>
-          <p>Des approfondissements hors programme pour celles et ceux qui veulent creuser.</p>
-        </div>
-      </div>
-
-      <Callout variant="tip" title="Astuce clavier">
-        <p>Dans les éditeurs, <kbd>Tab</kbd> insère une indentation. Pour sortir de l'éditeur au clavier, appuie sur <kbd>Échap</kbd> puis <kbd>Tab</kbd>.</p>
-      </Callout>
 
       <p><button class="btn btn--sm" type="button" data-reset-progress>Effacer ma progression</button></p>
     </main>
