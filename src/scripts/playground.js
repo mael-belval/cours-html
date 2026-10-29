@@ -28,7 +28,9 @@
   }
 
   function buildDoc(html, css, head) {
-    const style = `<style>${BASE_CSS}</style>${head || ""}<style>${css}</style>`;
+    // Ressources du site (ex : /vendor/…) : adresse absolue, pour qu'elles se chargent aussi depuis un blob
+    const absHead = (head || "").replace(/(href|src)="\//g, `$1="${location.origin}/`);
+    const style = `<style>${BASE_CSS}</style>${absHead}<style>${css}</style>`;
     if (/<html[\s>]/i.test(html)) {
       // Document complet écrit par l'étudiant : on injecte les styles dans son <head>
       if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, style + "</head>");
@@ -153,7 +155,10 @@
     label.textContent = "Aperçu";
     label.setAttribute("aria-hidden", "true");
     const iframe = document.createElement("iframe");
-    iframe.title = "Aperçu du code";
+    // Titre distinct par aperçu : celui de l'exercice ou de la section qui le contient
+    const owner = root.closest("[data-exercise]")?.querySelector("h3");
+    iframe.title = owner ? `Aperçu : ${owner.textContent.replace(/\s+/g, " ").trim()}` : `Aperçu du code ${counter}`;
+    iframe.loading = "lazy";
     // allow-same-origin : nécessaire pour que les exercices puissent inspecter l'aperçu.
     // Pas de allow-scripts : le code de l'aperçu n'exécute pas de JavaScript.
     iframe.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");

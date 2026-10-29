@@ -24,22 +24,22 @@ Site compagnon du cours R1.02 : rappels de cours, démos interactives, exercices
 ## Operating Context
 
 - Les PDF du cours (dossier `supports/`, non versionné) font foi ; le site les complète sans les copier.
-- Les exercices s'ajoutent dans les pages avec leurs critères dans `js/exercises.js`, selon le README.
+- Les exercices s'ajoutent dans les pages avec leurs critères dans `src/scripts/exercises.js`, selon le README.
 - Le rendu du projet se fait en ZIP sur MesCoursJV (ENT).
 
 ## Capabilities and Constraints
 
-- Site statique HTML / CSS / JS vanilla, sans dépendance ni build (voir README.md et PLAN.md). Il fonctionne en ouvrant `index.html` directement ou sur un hébergement statique.
+- Site statique généré par Astro (`npm run build` produit `dist/`) : le résultat est du HTML / CSS / JS pur côté navigateur, sans runtime. Astro est la seule dépendance de build ; Bootstrap 5.3.3 est servi par le site (`public/vendor/`) pour les aperçus d'exercices. Voir README.md et PLAN.md.
 - Modules : Internet & Web, HTML & DOM, CSS, mise en page, Bootstrap, responsive, accessibilité, SEO ; plus TD, bonnes pratiques, projet, ressources et exercices bonus facultatifs.
 - Contenu et interface 100 % en français.
 
 ## Brand Commitments
 
-Aucune identité de marque propre établie. Le design system actuel est dans `css/style.css` ; sa documentation (DESIGN.md) n'existe pas encore.
+Aucune identité de marque propre établie. Le design system est dans `src/styles/style.css` et documenté dans DESIGN.md.
 
 ## Evidence on Hand
 
-- Contenu pédagogique réel dans `pages/` ; moteur d'exercices et critères dans `js/exercises.js`.
+- Contenu pédagogique réel dans `src/pages/` ; moteur d'exercices et critères dans `src/scripts/exercises.js`.
 - À ne jamais inventer : témoignages, chiffres d'usage, statistiques de réussite ; ni reproduire les PDF à l'identique.
 
 ## Product Principles

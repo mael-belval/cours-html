@@ -67,6 +67,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
 rounded:
+  xs: "4px"
   sm: "6px"
   md: "10px"
   pill: "99px"
@@ -180,6 +181,8 @@ Déclinaison complète, pas une inversion. **Papier de nuit** (#141417) pour le 
 - **Body** (400, 1.0625rem, 1.65 en clair et 1.72 en sombre) : texte courant, colonne de 46rem soit environ 65-75 caractères, retours à la ligne `pretty`.
 - **Label** (700, 0.8rem, +0.06em, majuscules) : étiquettes de section (`eyebrow`, `section-kind`).
 - **Code** (400, 0.9em, 1.5) : code en ligne, blocs, éditeurs, boutons d'onglet.
+- **Interface** (0.95rem, 0.9rem, 0.85rem) : navigation, boutons, cartes, sommaire, légendes de démo, du plus important au plus discret.
+- **Petit** (0.75rem à 0.8rem) : tags, pastilles, compteurs. En dessous (0.65-0.7rem), seulement du décor masqué aux lecteurs d'écran (règle de démo, étiquette « Aperçu »).
 
 ### Named Rules
 **The Serif Heads Rule.** Le serif est réservé aux titres h1 et h2. Les h3, titres de cartes, étiquettes et boutons restent en sans-serif : c'est l'interface, pas le texte.
@@ -205,7 +208,7 @@ Le système est plat, avec une seule ombre ambiante. La profondeur vient d'abord
 
 ## Shapes
 
-Coins doux et mesurés : 6px (boutons, champs, encarts, onglets), 10px (cartes, éditeurs, démos, exercices), pilule 99px (tags, étiquettes de section, jauges). Les bordures sont toujours des filets de 1px ; l'accent directionnel se fait par un filet de 4px (gauche pour encarts et exercices, haut pour cartes de module). Les zones de manipulation (scène de démo, grille, flex) utilisent des bordures pointillées 2px.
+Coins doux et mesurés : 4px (code en ligne, `kbd`, nœuds de démo), 6px (boutons, champs, encarts, onglets), 10px (cartes, éditeurs, démos, exercices), pilule 99px (tags, étiquettes de section, jauges). Les bordures sont toujours des filets de 1px ; l'accent directionnel se fait par un filet de 4px (gauche pour encarts et exercices, haut pour cartes de module). Les zones de manipulation (scène de démo, grille, flex) utilisent des bordures pointillées 2px.
 
 ## Components
 
@@ -237,7 +240,7 @@ Barre collante translucide. Liens à 0.95rem, coins 6px ; page courante : fond b
 Premier élément de la navigation : un bouton à chevron qui déplie les 8 modules. Sur grand écran, panneau flottant (blanc, filet 1px, coins 10px, ombre ambiante, 19rem minimum) ; sur mobile, liste dépliée dans le menu. Chaque entrée porte un numéro dans un cercle à filet 1.5px à la couleur du module : l'identification ne repose jamais sur la seule teinte. Le module courant est marqué par `aria-current` ; le bouton prend l'état « courant » (fond bleu doux). Échap referme la liste et rend le focus au bouton.
 
 ### Bande de reprise
-Bloc plat sous le hero de l'accueil (blanc, filet 1px, coins 10px, sans ombre) : nombre d'exercices réussis, jauge (`meter`) et bouton « Reprendre : … » vers la dernière page d'exercices visitée. Masquée tant qu'il n'y a ni exercice réussi ni page visitée. En fin de page de module, un bilan « Exercices réussis sur cette page : n/total » précède le pager.
+Bloc plat sous le hero de l'accueil (blanc, filet 1px, coins 10px, sans ombre) : nombre d'exercices réussis, jauge (`div` `role="progressbar"`) et bouton « Reprendre : … » vers la dernière page d'exercices visitée. Masquée tant qu'il n'y a ni exercice réussi ni page visitée. En fin de page de module, un bilan « Exercices réussis sur cette page : n/total » précède le pager.
 
 ### Étapes
 Liste ordonnée à pastilles rondes bleu doux (`steps`), pour décrire le parcours d'un module sur l'accueil. Éléments d'aide non cliquables : jamais en carte, ni ombre, ni fond de carte.
@@ -264,4 +267,4 @@ Pilules sable à 0.75rem ; `section-kind` en capitales : démo (bleu doux), exer
 - **Don't** colorer de grandes surfaces à la couleur d'un module.
 - **Don't** présenter un contenu non cliquable (aide, légende) sous forme de carte : réserver `card` aux destinations.
 - **Don't** transmettre une information par la seule couleur : un ✓/✗ ou un libellé l'accompagne toujours.
-- **Don't** charger de police web ni de dépendance externe : le site reste statique et autonome.
+- **Don't** charger de police web ni de dépendance externe : le site reste statique et autonome. Bootstrap est servi par le site (`public/vendor/`). Seule exception : l'exercice TD3 n°4 charge Roboto depuis Google Fonts, parce que c'est le sujet de l'exercice ; hors ligne, l'aperçu retombe sur une police par défaut.
