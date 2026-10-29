@@ -23,7 +23,7 @@ export interface PageInfo {
   prev: PageLink;
   next: PageLink;
   /** Carte sur l'accueil (absente = pas de carte) */
-  card?: { eyebrow: string; summary: string; tags: string[] };
+  card?: { eyebrow: string; summary: string; tags: string[]; /** Pied de carte quand la page n'a pas d'exercices suivis */ note?: string };
 }
 
 export const pages: PageInfo[] = [
@@ -38,7 +38,7 @@ export const pages: PageInfo[] = [
     pagerLabel: "Modules",
     prev: { id: "index", hint: "← Retour" },
     next: { id: "html", hint: "Module suivant →" },
-    card: { eyebrow: "Module 1 · Amphi 1", summary: "Histoire, Internet ≠ Web, protocoles, le dialogue HTTP entre client et serveur, les métiers du web.", tags: ["HTTP", "W3C", "client/serveur"] },
+    card: { eyebrow: "Module 1 · Amphi 1", summary: "Histoire, Internet ≠ Web, protocoles, le dialogue HTTP entre client et serveur, les métiers du web.", tags: ["HTTP", "W3C", "client/serveur"], note: "Cours et quiz" },
   },
   {
     id: "html",
@@ -163,7 +163,7 @@ export const pages: PageInfo[] = [
     pagerLabel: "Navigation",
     prev: { id: "td", hint: "← Précédent" },
     next: { id: "projet", hint: "Suite →" },
-    card: { eyebrow: "Transversal", summary: "Fichiers, HTML, CSS, accessibilité, performance et outils : les habitudes à prendre pour un code propre et maintenable.", tags: ["code propre", "nommage", "performance"] },
+    card: { eyebrow: "Transversal", summary: "Fichiers, HTML, CSS, accessibilité, performance et outils : les habitudes à prendre pour un code propre et maintenable.", tags: ["code propre", "nommage", "performance"], note: "Fiche et quiz" },
   },
   {
     id: "projet",
@@ -203,9 +203,8 @@ export const pages: PageInfo[] = [
   },
 ];
 
-/** Menu principal */
+/** Menu principal : « Modules » ouvre la liste des 8 modules (le logo mène à l'accueil) */
 export const nav = [
-  { key: "index", label: "Accueil", href: "/" },
   { key: "modules", label: "Modules", href: "/#modules" },
   { key: "exos-bonus", label: "Exos bonus", href: "/pages/exos-bonus.html" },
   { key: "td", label: "TD", href: "/pages/td.html" },
@@ -213,6 +212,11 @@ export const nav = [
   { key: "projet", label: "Projet", href: "/pages/projet.html" },
   { key: "ressources", label: "Ressources", href: "/pages/ressources.html" },
 ];
+
+/** Les 8 modules du cours, dans l'ordre, pour le menu déroulant (numéro = suffixe de mod-N) */
+export const moduleLinks = pages
+  .filter((p) => p.nav === "modules")
+  .map((p) => ({ id: p.id, title: p.title, cls: p.cls, num: p.cls.replace("mod-", "") }));
 
 export const urlOf = (id: string) => (id === "index" ? "/" : `/pages/${id}.html`);
 export const pageById = (id: string) => {

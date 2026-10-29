@@ -36,6 +36,7 @@
       if (!done.includes(id)) {
         done.push(id);
         store.set("done", done);
+        document.dispatchEvent(new CustomEvent("r102:progress"));
       }
     },
     reset() { store.remove("done"); }
@@ -113,21 +114,61 @@
     });
   }
 
+  // ---- Menu « Modules » : liste dépliable dans la navigation ----
+  function initModulesMenu() {
+    const btn = document.querySelector(".nav-modules__btn");
+    const list = document.getElementById("menu-modules");
+    if (!btn || !list) return null;
+    const setOpen = (open) => {
+      list.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => setOpen(list.hidden));
+    document.addEventListener("click", (e) => {
+      if (!list.hidden && !btn.parentElement.contains(e.target)) setOpen(false);
+    });
+    // Fermer quand le focus clavier quitte le menu
+    btn.parentElement.addEventListener("focusout", (e) => {
+      if (!list.hidden && !btn.parentElement.contains(e.relatedTarget)) setOpen(false);
+    });
+    return { btn, isOpen: () => !list.hidden, close: () => setOpen(false) };
+  }
+
   // ---- Menu mobile ----
   function initNav() {
+    const modules = initModulesMenu();
     const toggle = document.querySelector(".nav-toggle");
     const nav = document.getElementById("site-nav");
-    if (!toggle || !nav) return;
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
+    if (toggle && nav) {
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+    }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      if (e.key !== "Escape") return;
+      if (modules && modules.isOpen()) {
+        modules.close();
+        modules.btn.focus();
+      } else if (nav && toggle && nav.classList.contains("is-open")) {
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
         toggle.focus();
       }
+    });
+  }
+
+  // ---- Sommaire : replié sur petit écran, toujours ouvert à côté du contenu ----
+  function initTocDetails() {
+    const details = document.querySelector(".toc-details");
+    if (!details) return;
+    const wide = window.matchMedia("(min-width: 62rem)");
+    const sync = () => { details.open = wide.matches; };
+    sync();
+    wide.addEventListener("change", sync);
+    details.addEventListener("toggle", () => { if (wide.matches && !details.open) details.open = true; });
+    details.addEventListener("click", (e) => {
+      if (!wide.matches && e.target.closest("a")) details.open = false;
     });
   }
 
@@ -167,18 +208,72 @@
     headings.forEach((h) => observer.observe(h));
   }
 
+  // ---- Dernière page d'exercices visitée, pour « Reprendre » sur l'accueil ----
+  function rememberLastPage() {
+    const m = location.pathname.match(/\/pages\/([^/]+\.html)$/);
+    if (!m || !document.querySelector("[data-exercise]")) return;
+    const h1 = document.querySelector("h1");
+    if (h1) store.set("last", { file: m[1], title: h1.textContent.trim() });
+  }
+
+  // ---- Accueil : bande « Reprendre » et jauge globale ----
+  function showResume(doneAll, totalAll) {
+    const band = document.querySelector("[data-resume]");
+    if (!band || totalAll === 0) return;
+    const last = store.get("last", null);
+    if (doneAll === 0 && !last) return;
+    band.hidden = false;
+    band.querySelector("[data-resume-count]").textContent =
+      `${doneAll} exercice${doneAll > 1 ? "s" : ""} réussi${doneAll > 1 ? "s" : ""} sur ${totalAll}`;
+    const pct = Math.round((doneAll / totalAll) * 100);
+    const meter = band.querySelector(".meter");
+    meter.setAttribute("aria-valuenow", String(pct));
+    meter.firstElementChild.style.width = pct + "%";
+    const link = band.querySelector("[data-resume-link]");
+    if (last && /^[\w-]+\.html$/.test(last.file)) {
+      link.href = "/pages/" + last.file;
+      link.textContent = "Reprendre : " + last.title;
+      link.hidden = false;
+    }
+  }
+
+  // ---- Fin de module : bilan des exercices de la page ----
+  function initModuleSummary() {
+    const pager = document.querySelector(".pager");
+    const exercises = [...document.querySelectorAll(".exercise[data-exercise]")];
+    if (!pager || exercises.length === 0) return;
+    const p = document.createElement("p");
+    p.className = "module-summary";
+    p.setAttribute("role", "status");
+    pager.before(p);
+    const update = () => {
+      const n = exercises.filter((ex) => progress.isDone(ex.dataset.exercise)).length;
+      p.textContent = n === exercises.length
+        ? `✓ Exercices de cette page : ${n}/${exercises.length}, tous réussis`
+        : `Exercices réussis sur cette page : ${n}/${exercises.length}`;
+      p.classList.toggle("is-complete", n === exercises.length);
+    };
+    update();
+    document.addEventListener("r102:progress", update);
+  }
+
   // ---- Accueil : progression par module ----
   function initModuleProgress() {
     const done = progress.all();
+    let doneAll = 0;
+    let totalAll = 0;
     document.querySelectorAll("[data-module-progress]").forEach((el) => {
       const prefix = el.dataset.moduleProgress + "/";
       const total = Number(el.dataset.total || 0);
       const n = done.filter((id) => id.startsWith(prefix)).length;
       if (total > 0) {
-        el.textContent = n > 0 ? `${n}/${total} exercice${total > 1 ? "s" : ""} réussi${n > 1 ? "s" : ""}` : `${total} exercice${total > 1 ? "s" : ""}`;
+        totalAll += total;
+        doneAll += Math.min(n, total);
+        el.textContent = n > 0 ? `${n}/${total} exercice${total > 1 ? "s" : ""} réussi${total > 1 ? "s" : ""}` : `${total} exercice${total > 1 ? "s" : ""}`;
         if (n >= total) el.textContent = "✓ Module terminé";
       }
     });
+    showResume(doneAll, totalAll);
 
     const resetBtn = document.querySelector("[data-reset-progress]");
     if (resetBtn) {
@@ -209,6 +304,9 @@
     initThemeToggle();
     initNav();
     initToc();
+    initTocDetails();
+    rememberLastPage();
+    initModuleSummary();
     initModuleProgress();
     initToggles();
   });

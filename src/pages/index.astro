@@ -21,6 +21,14 @@ const cards = pages.filter((p) => p.card);
         </div>
       </section>
 
+      <section class="resume" data-resume aria-label="Ta progression" hidden>
+        <div class="resume__row">
+          <p class="resume__count" data-resume-count></p>
+          <a class="btn btn--sm" data-resume-link hidden></a>
+        </div>
+        <div class="meter" role="progressbar" aria-label="Exercices réussis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      </section>
+
       <h2 id="modules">Les modules</h2>
       <ul class="cards">
         {cards.map((p) => (
@@ -29,6 +37,7 @@ const cards = pages.filter((p) => p.card);
             <h3><a href={urlOf(p.id)}>{p.title}</a></h3>
             <p>{p.card!.summary}</p>
             {p.progress && <span class="progress-pill" data-module-progress={p.progress} data-total={exerciseCount(p.id)}></span>}
+            {!p.progress && p.card!.note && <span class="progress-pill progress-pill--static">{p.card!.note}</span>}
             <div class="tags">{p.card!.tags.map((t) => <span class="tag">{t}</span>)}</div>
           </li>
         ))}

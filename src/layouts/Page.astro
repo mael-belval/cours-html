@@ -10,12 +10,14 @@ interface Props {
 const { id, description } = Astro.props;
 const page = pageById(id);
 ---
-<Base title={page.headTitle} description={description} current={page.nav}>
+<Base title={page.headTitle} description={description} current={page.nav} currentId={id}>
   <div class="page page--toc">
     <aside class="toc">
       <nav aria-label="Sommaire de la page">
-        <h2>Sur cette page</h2>
-        <ol data-toc></ol>
+        <details class="toc-details" open>
+          <summary>Sur cette page</summary>
+          <ol data-toc></ol>
+        </details>
       </nav>
     </aside>
 

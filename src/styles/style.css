@@ -205,8 +205,45 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .icon-btn:hover { background: var(--surface-2); }
 .nav-toggle { display: none; }
 
+/* Menu Modules : un bouton qui déplie la liste des 8 modules */
+.nav-modules { position: relative; }
+.nav-modules__btn {
+  display: flex; align-items: center; gap: .4rem; width: 100%;
+  padding: .4rem .7rem; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text); font-size: .95rem; cursor: pointer;
+}
+.nav-modules__btn::after {
+  content: ""; width: .4rem; height: .4rem; margin-top: -.2rem;
+  border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg;
+  transition: rotate .15s;
+}
+.nav-modules__btn[aria-expanded="true"]::after { rotate: 225deg; margin-top: .15rem; }
+.nav-modules__btn:hover { background: var(--surface-2); }
+.nav-modules.is-current > .nav-modules__btn { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.site-nav .nav-modules__list {
+  display: block; position: absolute; top: calc(100% + .35rem); left: 0; z-index: 60;
+  min-width: 19rem; padding: .35rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.site-nav .nav-modules__list[hidden] { display: none; }
+.site-nav .nav-modules__list a { display: flex; align-items: center; gap: .7rem; }
+.nav-num {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  border: 1.5px solid var(--mod, var(--accent)); color: var(--mod, var(--accent));
+  font-size: .8rem; font-weight: 700;
+}
+
 @media (max-width: 60rem) {
   .nav-toggle { display: inline-grid; margin-left: auto; }
+  .icon-btn { min-width: 2.75rem; height: 2.75rem; }
+  .brand { min-height: 2.75rem; }
+  .nav-modules__btn { justify-content: space-between; padding: .7rem .75rem; }
+  .site-nav .nav-modules__list {
+    position: static; min-width: 0; padding: 0 0 .25rem 1rem;
+    background: none; border: 0; box-shadow: none;
+  }
   .site-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     background: var(--bg); border-bottom: 1px solid var(--border); padding: .5rem 1rem 1rem;
@@ -229,7 +266,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .toc { font-size: .9rem; }
 .toc nav { position: sticky; top: 5rem; }
-.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 .5rem; }
+.toc-details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem;
+  font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted);
+  cursor: pointer; list-style: none;
+}
+.toc-details > summary::-webkit-details-marker { display: none; }
+.toc-details > summary::after {
+  content: ""; width: .5rem; height: .5rem; margin-top: -.25rem;
+  border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg;
+}
+.toc-details[open] > summary::after { rotate: 225deg; margin-top: .1rem; }
+@media (min-width: 62rem) {
+  .toc-details > summary { min-height: 0; margin-bottom: .5rem; cursor: default; pointer-events: none; }
+  .toc-details > summary::after { display: none; }
+}
 .toc ol { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
 .toc li + li { margin: 0; }
 .toc a { display: block; padding: .3rem .8rem; color: var(--text-muted); text-decoration: none; margin-left: -2px; border-left: 2px solid transparent; }
@@ -304,6 +355,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .module-card .tags { margin-top: auto; padding-top: .5rem; display: flex; flex-wrap: wrap; gap: .35rem; }
 .tag { font-size: .75rem; padding: .1rem .5rem; border-radius: 99px; background: var(--surface-2); color: var(--text-muted); }
 .module-card .progress-pill { font-size: .8rem; color: var(--ok); font-weight: 600; }
+.module-card .progress-pill--static { color: var(--text-muted); font-weight: 400; }
+
+/* Reprise et bilan de progression */
+.resume {
+  display: grid; gap: .6rem; margin: 0 0 2rem; padding: 1rem 1.25rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.resume[hidden], .resume [hidden] { display: none; }
+.resume__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.resume__count { margin: 0; font-weight: 600; }
+.resume .meter { margin: 0; }
+.module-summary { margin: 3rem 0 0; font-weight: 600; color: var(--text-muted); }
+.module-summary.is-complete { color: var(--ok); }
+.module-summary + .pager { margin-top: 1rem; }
 
 .hero { padding: 1rem 0 2rem; }
 .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 40rem; }
