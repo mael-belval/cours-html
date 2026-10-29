@@ -651,6 +651,18 @@ textarea.code[hidden] { display: none; }
 .tree { font-family: var(--mono); font-size: .9rem; line-height: 1.7; }
 .tree .dir { color: var(--warn); font-weight: 700; }
 
+/* Mode contraste forcé : les jauges et pastilles gardent une forme lisible */
+@media (forced-colors: active) {
+  .meter { border: 1px solid CanvasText; }
+  .meter > * { background: Highlight; }
+  .nav-num { border-color: CanvasText; color: CanvasText; }
+}
+
+.noscript-note {
+  margin: 0; padding: .6rem 1rem; text-align: center; font-size: .9rem;
+  background: var(--warn-soft); color: var(--warn); border-bottom: 1px solid var(--border);
+}
+
 /* Impression */
 @media print {
   .site-header, .site-footer, .toc, .pager, .playground__actions, .nav-toggle { display: none !important; }
@@ -664,6 +676,9 @@ textarea.code[hidden] { display: none; }
 .mod-5 { --mod: var(--m5); } .mod-6 { --mod: var(--m6); } .mod-7 { --mod: var(--m7); } .mod-8 { --mod: var(--m8); }
 .content.mod-1 h2, .content.mod-2 h2, .content.mod-3 h2, .content.mod-4 h2,
 .content.mod-bonus h2, .content.mod-5 h2, .content.mod-6 h2, .content.mod-7 h2, .content.mod-8 h2 { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2.5rem; }
+/* Le filet de l'en-tête de module suffit : pas de second filet sous le chapô */
+.content.mod-1 .module-head + h2, .content.mod-2 .module-head + h2, .content.mod-3 .module-head + h2, .content.mod-4 .module-head + h2,
+.content.mod-bonus .module-head + h2, .content.mod-5 .module-head + h2, .content.mod-6 .module-head + h2, .content.mod-7 .module-head + h2, .content.mod-8 .module-head + h2 { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 
 /* Trouve les erreurs */
 .spot-slide { position: relative; background: #fff; color: #333; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; display: grid; gap: 1rem; grid-template-columns: 1fr 9rem; align-items: start; }
@@ -676,9 +691,6 @@ textarea.code[hidden] { display: none; }
 .spot-contrast strong { font-size: 1.3rem; }
 .spot-justify { text-align: justify !important; margin-top: .5rem; }
 .spot-more { margin: .5rem 0 0; padding: .2rem; }
-/* Le filet de l'en-tête de module suffit : pas de second filet sous le chapô */
-.content.mod-1 .module-head + h2, .content.mod-2 .module-head + h2, .content.mod-3 .module-head + h2, .content.mod-4 .module-head + h2,
-.content.mod-bonus .module-head + h2, .content.mod-5 .module-head + h2, .content.mod-6 .module-head + h2, .content.mod-7 .module-head + h2, .content.mod-8 .module-head + h2 { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 .spot-slide .spot-link { display: inline; width: auto; font-size: .65rem; color: #2563eb; text-decoration: underline; padding: 0; }
 
 /* Maquette fil de fer (TD1) */

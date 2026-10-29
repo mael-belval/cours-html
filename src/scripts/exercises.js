@@ -327,6 +327,8 @@
       f.tabIndex = -1;
       f.style.cssText = `position:absolute;left:-10000px;top:0;width:${width}px;height:600px;border:0;visibility:hidden`;
       f.addEventListener("load", () => resolve(f), { once: true });
+      // Sécurité : si le rendu ne répond jamais, on rend la main plutôt que de bloquer la vérification
+      setTimeout(() => resolve(f), 4000);
       f.srcdoc = srcdoc;
       document.body.append(f);
     });
@@ -380,7 +382,10 @@
     async function run(announce) {
       const doc = pg.doc;
       const win = pg.win;
-      if (!doc || !doc.body) return;
+      if (!doc || !doc.body) {
+        if (announce) { msg.textContent = "L'aperçu n'est pas encore prêt, réessaie dans un instant."; msg.className = "exercise__msg"; }
+        return;
+      }
       const current = ++runId;
       const ctx = makeCtx(doc, win);
       // Critères à une largeur donnée : rendu dans une iframe hors écran

@@ -49,7 +49,10 @@
     const langs = Object.keys(sources);
     if (!langs.length) sources.html = "";
     const initial = { ...sources };
-    const saved = id && window.R102 ? window.R102.store.get("pg:" + id, null) : null;
+    // Un brouillon n'est repris que s'il a la forme attendue (langue connue → chaîne)
+    const raw = id && window.R102 ? window.R102.store.get("pg:" + id, null) : null;
+    const saved = raw && typeof raw === "object" && !Array.isArray(raw) ? {} : null;
+    if (saved) Object.keys(initial).forEach((l) => { if (typeof raw[l] === "string") saved[l] = raw[l]; });
     const values = { ...initial, ...(saved || {}) };
 
     const uid = "pg" + ++counter;
@@ -202,7 +205,7 @@
     });
 
     let timer = null;
-    let userEdited = !!saved;
+    let userEdited = !!saved && Object.keys(saved).length > 0;
     Object.values(textareas).forEach((ta) => {
       ta.addEventListener("input", () => {
         userEdited = true;
@@ -237,7 +240,10 @@
     openBtn.addEventListener("click", () => {
       const c = code();
       const blob = new Blob([buildDoc(c.html || "", c.css || "", root.dataset.head)], { type: "text/html" });
-      window.open(URL.createObjectURL(blob), "_blank", "noopener");
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener");
+      // L'onglet a eu le temps de charger : on libère la mémoire
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
     });
 
     const api = {

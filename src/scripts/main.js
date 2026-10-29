@@ -29,7 +29,11 @@
 
   // ---- Progression : liste des identifiants d'exercices réussis ----
   const progress = {
-    all() { return store.get("done", []); },
+    // Le stockage peut avoir été modifié à la main : on ne garde que des chaînes
+    all() {
+      const raw = store.get("done", []);
+      return Array.isArray(raw) ? raw.filter((id) => typeof id === "string") : [];
+    },
     isDone(id) { return progress.all().includes(id); },
     markDone(id) {
       const done = progress.all();
@@ -220,19 +224,20 @@
   function showResume(doneAll, totalAll) {
     const band = document.querySelector("[data-resume]");
     if (!band || totalAll === 0) return;
-    const last = store.get("last", null);
+    const stored = store.get("last", null);
+    const last = stored && typeof stored.file === "string" && typeof stored.title === "string" ? stored : null;
     if (doneAll === 0 && !last) return;
     band.hidden = false;
     band.querySelector("[data-resume-count]").textContent =
       `${doneAll} exercice${doneAll > 1 ? "s" : ""} réussi${doneAll > 1 ? "s" : ""} sur ${totalAll}`;
-    const pct = Math.round((doneAll / totalAll) * 100);
+    const pct = Math.min(100, Math.round((doneAll / totalAll) * 100));
     const meter = band.querySelector(".meter");
     meter.setAttribute("aria-valuenow", String(pct));
     meter.firstElementChild.style.width = pct + "%";
     const link = band.querySelector("[data-resume-link]");
-    if (last && /^[\w-]+\.html$/.test(last.file)) {
+    if (last && /^[\w-]+\.html$/.test(last.file) && last.title.trim()) {
       link.href = "/pages/" + last.file;
-      link.textContent = "Reprendre : " + last.title;
+      link.textContent = "Reprendre : " + last.title.trim().slice(0, 120);
       link.hidden = false;
     }
   }
@@ -300,14 +305,13 @@
     });
   }
 
+  // Chaque initialisation est isolée : une erreur dans l'une ne doit pas casser les autres
   document.addEventListener("DOMContentLoaded", () => {
-    initThemeToggle();
-    initNav();
-    initToc();
-    initTocDetails();
-    rememberLastPage();
-    initModuleSummary();
-    initModuleProgress();
-    initToggles();
+    [
+      initThemeToggle, initNav, initToc, initTocDetails, rememberLastPage,
+      initModuleSummary, initModuleProgress, initToggles
+    ].forEach((init) => {
+      try { init(); } catch (e) { console.error("[R102] " + init.name, e); }
+    });
   });
 })();

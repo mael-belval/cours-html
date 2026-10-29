@@ -29,9 +29,22 @@ const { title, description, current, currentId } = Astro.props;
   <script>
     import '../scripts/main.js';
   </script>
+  <!-- Sans JavaScript : menu et liste des modules restent atteignables -->
+  <noscript>
+    <style>
+      .nav-toggle, [data-theme-toggle] { display: none !important; }
+      .site-nav { display: block !important; position: static !important; }
+      .site-nav .nav-modules__list[hidden] { display: block !important; position: static !important; box-shadow: none; border: 0; }
+      .nav-modules__btn { display: none !important; }
+      .site-header { position: static; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <noscript>
+    <p class="noscript-note" role="note">JavaScript est désactivé : la lecture du cours fonctionne, mais les démos, les éditeurs et la correction des exercices ne s'afficheront pas.</p>
+  </noscript>
 
   <header class="site-header">
     <div class="site-header__inner">
