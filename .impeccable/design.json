@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-29T00:00:00Z",
+  "generatedAt": "2026-10-30T00:00:00Z",
   "title": "Design System: R1.02 Internet et Web",
   "extensions": {
     "colorMeta": {
@@ -58,6 +58,22 @@
       "description": "Ligne de vérification réussie.",
       "html": "<ul class=\"ds-checks\"><li class=\"pass\">Le titre est un h1</li></ul>",
       "css": ".ds-checks{list-style:none;padding:0;margin:0;font-family:system-ui,sans-serif}.ds-checks li{position:relative;padding:.35rem .6rem .35rem 2rem;border-radius:6px;background:#e1f3e7}.ds-checks li::before{content:\"✓\";position:absolute;left:.6rem;color:#17703a;font-weight:700}"
+    },
+    {
+      "name": "Menu Modules",
+      "kind": "nav",
+      "refersTo": "menu-modules",
+      "description": "Liste dépliable des 8 modules, numéro dans un cercle à la couleur du module.",
+      "html": "<ul class=\"ds-menu\"><li><a href=\"#\"><span class=\"ds-num\">1</span>Internet &amp; Web</a></li><li><a href=\"#\"><span class=\"ds-num\" style=\"--c:#c2410c\">2</span>HTML &amp; DOM</a></li></ul>",
+      "css": ".ds-menu{list-style:none;margin:0;padding:.35rem;min-width:19rem;background:#fff;border:1px solid #dedad0;border-radius:10px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);font-family:system-ui,sans-serif}.ds-menu a{display:flex;align-items:center;gap:.7rem;padding:.4rem .7rem;border-radius:6px;color:#1d1d1f;text-decoration:none;font-size:.95rem}.ds-menu a:hover{background:#f2f0ea}.ds-menu a:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}.ds-num{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid var(--c,#0b57d0);color:var(--c,#0b57d0);font-size:.8rem;font-weight:700}"
+    },
+    {
+      "name": "Bande de reprise",
+      "kind": "custom",
+      "refersTo": "resume-band",
+      "description": "Progression globale et lien pour reprendre la dernière page d'exercices.",
+      "html": "<div class=\"ds-resume\"><p>4 exercices réussis sur 28</p><a class=\"ds-btn\" href=\"#\">Reprendre : CSS</a><div class=\"ds-meter\"><span></span></div></div>",
+      "css": ".ds-resume{display:grid;gap:.6rem;padding:1rem 1.25rem;background:#fff;border:1px solid #dedad0;border-radius:10px;font-family:system-ui,sans-serif;color:#1d1d1f}.ds-resume p{margin:0;font-weight:600}.ds-btn{justify-self:start;min-height:2rem;padding:.25rem .7rem;border:1px solid #dedad0;border-radius:6px;background:#fff;font-size:.85rem;font-weight:600;color:#1d1d1f;text-decoration:none}.ds-meter{height:.6rem;background:#f2f0ea;border-radius:99px;overflow:hidden}.ds-meter span{display:block;width:14%;height:100%;background:#17703a}"
     }
   ],
   "narrative": {

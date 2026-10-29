@@ -25,6 +25,14 @@ colors:
   mod-responsive: "#0f766e"
   mod-a11y: "#b91c1c"
   mod-seo: "#4d7c0f"
+  paper-dark: "#141417"
+  surface-dark: "#1c1c21"
+  surface-2-dark: "#26262c"
+  ink-dark: "#ececf0"
+  ink-muted-dark: "#a6a6b0"
+  rule-dark: "#36363e"
+  accent-dark: "#8ab4f8"
+  accent-soft-dark: "#1f2a3d"
 typography:
   display:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
@@ -95,6 +103,16 @@ components:
     textColor: "{colors.ink-muted}"
     rounded: "{rounded.pill}"
     padding: "0.1rem 0.5rem"
+  menu-modules:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "0.35rem"
+  resume-band:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "1rem 1.25rem"
 ---
 
 # Design System: R1.02 Internet et Web
@@ -136,6 +154,9 @@ Palette crème et encre avec un bleu d'accent unique, complétée par des couleu
 
 ### Modules
 Huit couleurs d'intercalaire, une par module : Internet (#0b57d0), HTML (#c2410c), CSS (#1d4ed8), Mise en page (#7e22ce), Bootstrap (#6d28d9), Responsive (#0f766e), Accessibilité (#b91c1c), SEO (#4d7c0f). En thème sombre, chacune passe à une variante claire.
+
+### Thème sombre
+Déclinaison complète, pas une inversion. **Papier de nuit** (#141417) pour le fond, **Surface de nuit** (#1c1c21) pour cartes et éditeurs, **Sable de nuit** (#26262c) pour les fonds secondaires, **Encre claire** (#ececf0) et **Encre claire atténuée** (#a6a6b0) pour le texte, **Filet de nuit** (#36363e) pour les bordures. L'accent devient un **Bleu Cahier clair** (#8ab4f8) sur fond doux (#1f2a3d) ; les couleurs sémantiques et de module sont éclaircies pour rester au-dessus de 4,5:1 (contrastes mesurés entre 6,8:1 et 15,6:1).
 
 ### Named Rules
 **The One Voice Rule.** Le bleu Cahier est le seul accent global. Les couleurs de module n'apparaissent qu'en filet, étiquette ou titre de section, jamais en grand aplat.
@@ -203,7 +224,19 @@ Conteneur bordé avec filet gauche vert de 4px. En-tête avec badge « Réussi �
 Éditeur à onglets monospace, textarea sur fond Code Crème, aperçu dans une iframe blanche avec légende. Onglet actif : fond blanc, gras, ombre.
 
 ### Navigation
-Barre collante translucide. Liens à 0.95rem, coins 6px ; page courante : fond bleu doux, texte bleu, graisse 600. Sous 60rem, menu déroulant plein largeur. Bouton de thème et bouton de menu en `icon-btn` de 2.5rem.
+Barre collante translucide. Liens à 0.95rem, coins 6px ; page courante : fond bleu doux, texte bleu, graisse 600. Le logo mène à l'accueil et porte `aria-current` sur celui-ci. Sous 60rem, menu déroulant plein largeur. Bouton de thème et bouton de menu en `icon-btn` de 2.5rem, portés à 2.75rem (44px) sous 60rem pour le tactile.
+
+### Menu Modules
+Premier élément de la navigation : un bouton à chevron qui déplie les 8 modules. Sur grand écran, panneau flottant (blanc, filet 1px, coins 10px, ombre ambiante, 19rem minimum) ; sur mobile, liste dépliée dans le menu. Chaque entrée porte un numéro dans un cercle à filet 1.5px à la couleur du module : l'identification ne repose jamais sur la seule teinte. Le module courant est marqué par `aria-current` ; le bouton prend l'état « courant » (fond bleu doux). Échap referme la liste et rend le focus au bouton.
+
+### Bande de reprise
+Bloc plat sous le hero de l'accueil (blanc, filet 1px, coins 10px, sans ombre) : nombre d'exercices réussis, jauge (`meter`) et bouton « Reprendre : … » vers la dernière page d'exercices visitée. Masquée tant qu'il n'y a ni exercice réussi ni page visitée. En fin de page de module, un bilan « Exercices réussis sur cette page : n/total » précède le pager.
+
+### Étapes
+Liste ordonnée à pastilles rondes bleu doux (`steps`), pour décrire le parcours d'un module sur l'accueil. Éléments d'aide non cliquables : jamais en carte, ni ombre, ni fond de carte.
+
+### Sommaire de page
+Colonne collante de 14rem au-delà de 62rem ; en dessous, bloc replié « Sur cette page » (`details`), refermé après un clic sur un lien.
 
 ### Tags et étiquettes
 Pilules sable à 0.75rem ; `section-kind` en capitales : démo (bleu doux), exercice (vert doux), pour aller plus loin (ambre doux).
@@ -222,5 +255,6 @@ Pilules sable à 0.75rem ; `section-kind` en capitales : démo (bleu doux), exer
 - **Don't** utiliser de dégradés, de texte en dégradé ni d'effets de lueur.
 - **Don't** mettre d'ombre sur les boutons, encarts ou tags.
 - **Don't** colorer de grandes surfaces à la couleur d'un module.
+- **Don't** présenter un contenu non cliquable (aide, légende) sous forme de carte : réserver `card` aux destinations.
 - **Don't** transmettre une information par la seule couleur : un ✓/✗ ou un libellé l'accompagne toujours.
 - **Don't** charger de police web ni de dépendance externe : le site reste statique et autonome.
