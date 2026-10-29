@@ -676,6 +676,9 @@ textarea.code[hidden] { display: none; }
 .spot-contrast strong { font-size: 1.3rem; }
 .spot-justify { text-align: justify !important; margin-top: .5rem; }
 .spot-more { margin: .5rem 0 0; padding: .2rem; }
+/* Le filet de l'en-tête de module suffit : pas de second filet sous le chapô */
+.content.mod-1 .module-head + h2, .content.mod-2 .module-head + h2, .content.mod-3 .module-head + h2, .content.mod-4 .module-head + h2,
+.content.mod-bonus .module-head + h2, .content.mod-5 .module-head + h2, .content.mod-6 .module-head + h2, .content.mod-7 .module-head + h2, .content.mod-8 .module-head + h2 { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 .spot-slide .spot-link { display: inline; width: auto; font-size: .65rem; color: #2563eb; text-decoration: underline; padding: 0; }
 
 /* Maquette fil de fer (TD1) */
