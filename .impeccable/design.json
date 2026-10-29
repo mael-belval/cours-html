@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-29T00:00:00Z",
+  "title": "Design System: R1.02 Internet et Web",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Bleu Cahier", "canonical": "#0b57d0", "tonalRamp": ["#08306f", "#0b3f95", "#0b57d0", "#3b78dc", "#6c9be6", "#9dbdf0", "#c8dbf7", "#e3ecfb"] },
+      "paper": { "role": "neutral", "displayName": "Papier Crème", "canonical": "#fbfaf7", "tonalRamp": ["#1d1d1f", "#5b5b63", "#8f8c82", "#dedad0", "#f2f0ea", "#f4f2ec", "#fbfaf7", "#ffffff"] },
+      "ok": { "role": "secondary", "displayName": "Vert Validé", "canonical": "#17703a", "tonalRamp": ["#0b3a1e", "#0f5029", "#17703a", "#3f9060", "#74b38c", "#a6d1b7", "#cbe6d4", "#e1f3e7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Titre de page", "purpose": "h1 des pages et de l'accueil." },
+      "body": { "displayName": "Texte courant", "purpose": "Colonne de lecture de 46rem." },
+      "code": { "displayName": "Code", "purpose": "Code, onglets d'éditeur, valeurs." }
+    },
+    "shadows": [
+      { "name": "ambient", "value": "0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05)", "purpose": "Cartes, démos, éditeurs." }
+    ],
+    "motion": [
+      { "name": "meter-fill", "value": "width .3s", "purpose": "Barre de progression." },
+      { "name": "packet", "value": "1s ease-in-out", "purpose": "Paquet HTTP de la démo." }
+    ],
+    "breakpoints": [
+      { "name": "playground-split", "value": "52rem" },
+      { "name": "nav-collapse", "value": "60rem" },
+      { "name": "toc-sidebar", "value": "62rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale (Vérifier, Commencer).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Vérifier</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.45rem 1rem;border-radius:6px;border:1px solid #dedad0;background:#fff;color:#1d1d1f;font:600 .95rem system-ui,sans-serif;cursor:pointer}.ds-btn:hover{background:#f2f0ea}.ds-btn-primary{background:#0b57d0;border-color:#0b57d0;color:#fff}.ds-btn-primary:hover{background:color-mix(in srgb,#0b57d0 85%,black)}.ds-btn:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}"
+    },
+    {
+      "name": "Encart",
+      "kind": "custom",
+      "refersTo": "callout",
+      "description": "Info, astuce ou attention avec filet gauche coloré.",
+      "html": "<div class=\"ds-callout\"><strong>À retenir</strong><p>Une idée clé du cours.</p></div>",
+      "css": ".ds-callout{border:1px solid #dedad0;border-left:4px solid #0b57d0;background:#fff;border-radius:6px;padding:.9rem 1.1rem;font:1rem/1.65 system-ui,sans-serif;color:#1d1d1f}.ds-callout strong{display:block;margin-bottom:.25rem}.ds-callout p{margin:0}"
+    },
+    {
+      "name": "Carte de module",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Entrée de module avec filet supérieur à la couleur du module.",
+      "html": "<div class=\"ds-card\"><h3>HTML &amp; DOM</h3><p>Balises, structure, arbre DOM.</p><span class=\"ds-tag\">Amphi 1</span></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #dedad0;border-top:4px solid #c2410c;border-radius:10px;padding:1.25rem;box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);font-family:system-ui,sans-serif;color:#1d1d1f}.ds-card h3{margin:0 0 .5rem;font-size:1.1rem}.ds-card p{margin:0 0 .5rem;color:#5b5b63;font-size:.95rem}.ds-tag{font-size:.75rem;padding:.1rem .5rem;border-radius:99px;background:#f2f0ea;color:#5b5b63}"
+    },
+    {
+      "name": "Critère d'exercice",
+      "kind": "custom",
+      "refersTo": "exercise",
+      "description": "Ligne de vérification réussie.",
+      "html": "<ul class=\"ds-checks\"><li class=\"pass\">Le titre est un h1</li></ul>",
+      "css": ".ds-checks{list-style:none;padding:0;margin:0;font-family:system-ui,sans-serif}.ds-checks li{position:relative;padding:.35rem .6rem .35rem 2rem;border-radius:6px;background:#e1f3e7}.ds-checks li::before{content:\"✓\";position:absolute;left:.6rem;color:#17703a;font-weight:700}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Cahier de TD",
+    "overview": "Une page claire sur papier chaud, où le cours se lit comme un cahier annoté. Sobre et studieux : un seul bleu d'accent, très peu d'effets, le contenu et les éditeurs d'abord.",
+    "keyCharacteristics": [
+      "Fond crème et surfaces blanches séparées par des filets 1px.",
+      "Typographie système, code en monospace.",
+      "Colonne de lecture de 46rem avec sommaire latéral.",
+      "Ombre ambiante réservée aux démos, cartes et éditeurs.",
+      "Accessibilité intégrée."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Le bleu Cahier est le seul accent global ; les couleurs de module restent en filet, étiquette ou titre.", "section": "colors" },
+      { "name": "The Paired Soft Rule", "body": "Chaque couleur sémantique a son fond doux ; le texte coloré se pose dessus.", "section": "colors" },
+      { "name": "The Honest Mono Rule", "body": "Le monospace désigne uniquement ce qui se tape.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surface plate au repos ; l'ombre ne marque que les conteneurs interactifs.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do garder une seule couleur d'accent globale.",
+      "Do séparer par des filets 1px plutôt que par des ombres.",
+      "Do vérifier le contraste AA en clair et en sombre.",
+      "Do garder un focus visible de 3px."
+    ],
+    "donts": [
+      "Don't utiliser de dégradés ni d'effets de lueur.",
+      "Don't mettre d'ombre sur boutons, encarts ou tags.",
+      "Don't colorer de grandes surfaces à la couleur d'un module.",
+      "Don't charger de police web ni de dépendance externe."
+    ]
+  }
+}

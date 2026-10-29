@@ -1,0 +1,226 @@
+---
+name: R1.02 Internet et Web
+description: Site compagnon de cours BUT1, sobre et studieux, façon cahier de TD.
+colors:
+  paper: "#fbfaf7"
+  surface: "#ffffff"
+  surface-2: "#f2f0ea"
+  ink: "#1d1d1f"
+  ink-muted: "#5b5b63"
+  rule: "#dedad0"
+  code-bg: "#f4f2ec"
+  accent: "#0b57d0"
+  accent-soft: "#e3ecfb"
+  ok: "#17703a"
+  ok-soft: "#e1f3e7"
+  ko: "#b3261e"
+  ko-soft: "#fbe5e3"
+  warn: "#8a5a00"
+  warn-soft: "#fdf1d6"
+  mod-internet: "#0b57d0"
+  mod-html: "#c2410c"
+  mod-css: "#1d4ed8"
+  mod-layout: "#7e22ce"
+  mod-bootstrap: "#6d28d9"
+  mod-responsive: "#0f766e"
+  mod-a11y: "#b91c1c"
+  mod-seo: "#4d7c0f"
+typography:
+  display:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "clamp(1.9rem, 4vw + 1rem, 2.75rem)"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "1.6rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
+  title:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  body:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 700
+    letterSpacing: "0.06em"
+  code:
+    fontFamily: "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace"
+    fontSize: "0.9em"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  sm: "6px"
+  md: "10px"
+  pill: "99px"
+spacing:
+  xs: "0.25rem"
+  sm: "0.5rem"
+  md: "1rem"
+  lg: "2rem"
+components:
+  button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "0.45rem 1rem"
+    height: "2.5rem"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.sm}"
+    padding: "0.45rem 1rem"
+    height: "2.5rem"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "1.25rem"
+  callout:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "0.9rem 1.1rem"
+  tag:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.ink-muted}"
+    rounded: "{rounded.pill}"
+    padding: "0.1rem 0.5rem"
+---
+
+# Design System: R1.02 Internet et Web
+
+## Overview
+
+**Creative North Star: "Le Cahier de TD"**
+
+Une page claire sur papier chaud, où le cours se lit comme un cahier annoté : encarts à filet coloré, étiquettes de section, exercices bordés de vert. Le site est un outil de lecture et de manipulation pour des étudiants de BUT1 ; le contenu et les éditeurs passent avant l'ornement. L'ambiance est sobre et studieuse : un seul bleu d'accent, très peu d'effets, aucune décoration gratuite.
+
+Chaque module a sa couleur d'intercalaire (bleu, orange, violet, teal…), utilisée en filet ou en étiquette, jamais en aplat de page. Le thème sombre est une déclinaison complète de la même logique, pas une inversion automatique.
+
+**Key Characteristics:**
+- Fond crème (#fbfaf7) et surfaces blanches séparées par des filets 1px.
+- Typographie système, hiérarchie par taille et graisse ; le code en monospace.
+- Colonne de lecture étroite (46rem) avec sommaire latéral collant au-delà de 62rem.
+- Ombre ambiante légère réservée aux cartes, démos et éditeurs.
+- Accessibilité intégrée : focus visible 3px, lien d'évitement, `prefers-reduced-motion`.
+
+## Colors
+
+Palette crème et encre avec un bleu d'accent unique, complétée par des couleurs sémantiques et huit couleurs de module.
+
+### Primary
+- **Bleu Cahier** (#0b57d0, clair / #8ab4f8, sombre) : liens, bouton principal, état actif de la navigation, focus. Seul accent global.
+
+### Secondary
+- **Vert Validé** (#17703a) : exercices, critères réussis, progression.
+- **Rouge Erreur** (#b3261e) : critères échoués, réponses fausses.
+- **Ambre Avertissement** (#8a5a00) : encarts « Pour aller plus loin » et bonus.
+
+### Neutral
+- **Papier Crème** (#fbfaf7) : fond de page.
+- **Blanc Feuille** (#ffffff) : cartes, exercices, éditeurs.
+- **Sable Léger** (#f2f0ea) : fonds secondaires, en-têtes de tableau, barre d'onglets.
+- **Encre** (#1d1d1f) / **Encre Atténuée** (#5b5b63) : texte et métadonnées.
+- **Filet Sable** (#dedad0) : toutes les bordures.
+- **Code Crème** (#f4f2ec) : fond du code.
+
+### Modules
+Huit couleurs d'intercalaire, une par module : Internet (#0b57d0), HTML (#c2410c), CSS (#1d4ed8), Mise en page (#7e22ce), Bootstrap (#6d28d9), Responsive (#0f766e), Accessibilité (#b91c1c), SEO (#4d7c0f). En thème sombre, chacune passe à une variante claire.
+
+### Named Rules
+**The One Voice Rule.** Le bleu Cahier est le seul accent global. Les couleurs de module n'apparaissent qu'en filet, étiquette ou titre de section, jamais en grand aplat.
+
+**The Paired Soft Rule.** Chaque couleur sémantique a un fond doux associé (`-soft`). Le texte coloré se pose sur son fond doux, jamais sur un fond arbitraire, pour tenir le contraste AA.
+
+## Typography
+
+**Display / Body Font:** pile système (`system-ui`, Segoe UI, Roboto, Helvetica Neue, Arial).
+**Label/Mono Font:** `ui-monospace` (Cascadia Code, SF Mono, Consolas).
+
+**Character:** neutre et familier, rendu natif sur chaque OS. Aucune police web chargée : le site reste léger et fonctionne hors ligne. La personnalité vient de la structure, pas des lettres.
+
+### Hierarchy
+- **Display** (700, clamp(1.9rem, 4vw + 1rem, 2.75rem), 1.25) : titre de page, interlettrage -0.02em.
+- **Headline** (700, 1.6rem, 1.25) : titres de section h2.
+- **Title** (700, 1.2rem, 1.25) : sous-sections h3, titres de cartes (1.1rem).
+- **Body** (400, 1.0625rem, 1.65) : texte courant, colonne de 46rem soit environ 65-75 caractères.
+- **Label** (700, 0.8rem, +0.06em, majuscules) : étiquettes de section (`eyebrow`, `section-kind`).
+- **Code** (400, 0.9em, 1.5) : code en ligne, blocs, éditeurs, boutons d'onglet.
+
+### Named Rules
+**The Honest Mono Rule.** Le monospace désigne uniquement ce qui se tape : code, noms de fichiers, valeurs, onglets d'éditeur.
+
+## Layout
+
+Colonne de lecture centrée (`--content` 46rem) dans un conteneur de 72rem. Au-delà de 62rem, les pages de cours ajoutent un sommaire de 14rem, collant à 5rem du haut. En dessous, le sommaire devient une carte statique. Les grilles de cartes utilisent `repeat(auto-fill, minmax(16rem, 1fr))`. Le rythme vertical repose sur des marges de 1 à 2rem ; les titres h2 de module ajoutent un filet supérieur et 2rem de padding. La navigation passe en menu repliable sous 60rem. Les éditeurs passent de deux colonnes à une colonne sous 52rem.
+
+## Elevation & Depth
+
+Le système est plat, avec une seule ombre ambiante. La profondeur vient d'abord des filets 1px et des changements de teinte (papier, blanc, sable).
+
+### Shadow Vocabulary
+- **Ambient** (`box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05)`) : cartes, démos, éditeurs, onglet actif. Jamais sur les boutons ni les encarts.
+- **Header blur** (`backdrop-filter: blur(8px)`, fond à 88 %) : seul usage du flou, pour l'en-tête collant.
+
+### Named Rules
+**The Flat-By-Default Rule.** Une surface est plate au repos. L'ombre ne signale que les conteneurs interactifs de premier plan (démo, éditeur) ; un exercice contenant un éditeur supprime l'ombre de celui-ci.
+
+## Shapes
+
+Coins doux et mesurés : 6px (boutons, champs, encarts, onglets), 10px (cartes, éditeurs, démos, exercices), pilule 99px (tags, étiquettes de section, jauges). Les bordures sont toujours des filets de 1px ; l'accent directionnel se fait par un filet de 4px (gauche pour encarts et exercices, haut pour cartes de module). Les zones de manipulation (scène de démo, grille, flex) utilisent des bordures pointillées 2px.
+
+## Components
+
+### Buttons
+- **Shape:** coins 6px, hauteur minimale 2.5rem (2rem en version petite).
+- **Default:** fond blanc, filet sable, texte encre, graisse 600.
+- **Primary:** fond bleu Cahier, texte blanc ; survol : mélange à 15 % de noir.
+- **Hover / Focus:** survol par teinte sable ; focus par contour de 3px en bleu, décalé de 2px.
+
+### Cards / Containers
+- **Corner Style:** 10px.
+- **Background:** blanc, filet sable, ombre ambiante.
+- **Module card:** filet supérieur de 4px à la couleur du module ; le titre porte un lien étendu à toute la carte, avec contour de focus sur la carte.
+- **Internal Padding:** 1.25rem.
+
+### Callouts
+Fond blanc, filet 1px et filet gauche de 4px : bleu (info), vert (astuce), ambre (attention ; variante « plus » avec fond ambre doux).
+
+### Exercise
+Conteneur bordé avec filet gauche vert de 4px. En-tête avec badge « Réussi » masqué par défaut. Liste de critères avec pastille ○, ✓ (fond vert doux) ou ✗ (fond rouge doux).
+
+### Playground
+Éditeur à onglets monospace, textarea sur fond Code Crème, aperçu dans une iframe blanche avec légende. Onglet actif : fond blanc, gras, ombre.
+
+### Navigation
+Barre collante translucide. Liens à 0.95rem, coins 6px ; page courante : fond bleu doux, texte bleu, graisse 600. Sous 60rem, menu déroulant plein largeur. Bouton de thème et bouton de menu en `icon-btn` de 2.5rem.
+
+### Tags et étiquettes
+Pilules sable à 0.75rem ; `section-kind` en capitales : démo (bleu doux), exercice (vert doux), pour aller plus loin (ambre doux).
+
+## Do's and Don'ts
+
+### Do:
+- **Do** garder une seule couleur d'accent globale (bleu Cahier) et réserver la couleur de module aux filets, étiquettes et titres.
+- **Do** séparer par des filets 1px de la couleur `rule` plutôt que par des ombres.
+- **Do** définir chaque couleur en clair et en sombre via les variables CSS, et vérifier le contraste AA.
+- **Do** laisser le focus visible : contour 3px en accent, décalé de 2px.
+- **Do** respecter `prefers-reduced-motion` pour tout mouvement.
+- **Do** utiliser le monospace uniquement pour le code et les valeurs saisissables.
+
+### Don't:
+- **Don't** utiliser de dégradés, de texte en dégradé ni d'effets de lueur.
+- **Don't** mettre d'ombre sur les boutons, encarts ou tags.
+- **Don't** colorer de grandes surfaces à la couleur d'un module.
+- **Don't** transmettre une information par la seule couleur : un ✓/✗ ou un libellé l'accompagne toujours.
+- **Don't** charger de police web ni de dépendance externe : le site reste statique et autonome.
