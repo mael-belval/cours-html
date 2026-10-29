@@ -22,17 +22,22 @@
   --warn-soft: #fdf1d6;
   --code-bg: #f4f2ec;
 
-  --m1: #0b57d0; /* Internet */
-  --m2: #c2410c; /* HTML */
-  --m3: #1d4ed8; /* CSS */
-  --m4: #7e22ce; /* Mise en page */
-  --m5: #6d28d9; /* Bootstrap */
-  --m6: #0f766e; /* Responsive */
-  --m7: #b91c1c; /* Accessibilité */
-  --m8: #4d7c0f; /* SEO */
+  /* Modules : huit teintes OKLCH espacées d'au moins 35° (cyan, orange, magenta, violet, or, teal, rouge, lime),
+     toutes à 4,6:1 minimum sur les fonds du site ; le bleu reste réservé à l'action (--accent). */
+  --m1: #077291; /* Internet */
+  --m2: #a94e00; /* HTML */
+  --m3: #ab3d8d; /* CSS */
+  --m4: #7e4fbf; /* Mise en page */
+  --m5: #816501; /* Bootstrap */
+  --m6: #077567; /* Responsive */
+  --m7: #bd3743; /* Accessibilité */
+  --m8: #4b7403; /* SEO */
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+  /* Titres h1/h2 : serif de livre, présent sur chaque système (pas de police à charger) */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --leading: 1.65;
   --radius: 10px;
   --radius-sm: 6px;
   --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05);
@@ -59,8 +64,9 @@
     --warn: #f5c56b;
     --warn-soft: #3a2e14;
     --code-bg: #222228;
-    --m1: #8ab4f8; --m2: #fb923c; --m3: #93c5fd; --m4: #d8b4fe;
-    --m5: #c4b5fd; --m6: #5eead4; --m7: #fca5a5; --m8: #bef264;
+    --m1: #29c9fa; --m2: #fe9b61; --m3: #f292d3; --m4: #c4a4fe;
+    --m5: #dab33a; --m6: #0fd4bb; --m7: #ff9595; --m8: #99c965;
+    --leading: 1.72; /* texte clair sur fond sombre : un peu plus d'air */
     color-scheme: dark;
   }
 }
@@ -81,8 +87,9 @@
   --warn: #f5c56b;
   --warn-soft: #3a2e14;
   --code-bg: #222228;
-  --m1: #8ab4f8; --m2: #fb923c; --m3: #93c5fd; --m4: #d8b4fe;
-  --m5: #c4b5fd; --m6: #5eead4; --m7: #fca5a5; --m8: #bef264;
+  --m1: #29c9fa; --m2: #fe9b61; --m3: #f292d3; --m4: #c4a4fe;
+  --m5: #dab33a; --m6: #0fd4bb; --m7: #ff9595; --m8: #99c965;
+  --leading: 1.72;
   color-scheme: dark;
 }
 
@@ -101,16 +108,19 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: var(--leading);
   -webkit-text-size-adjust: 100%;
 }
 
 h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 .75rem; text-wrap: balance; }
-h1 { font-size: clamp(1.9rem, 4vw + 1rem, 2.75rem); letter-spacing: -.02em; margin-top: 0; }
-h2 { font-size: 1.6rem; letter-spacing: -.01em; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; }
+h1 { font-size: clamp(2rem, 4vw + 1rem, 2.9rem); letter-spacing: -.015em; margin-top: 0; }
+h2 { font-size: 1.7rem; letter-spacing: -.005em; }
 h3 { font-size: 1.2rem; }
 p, ul, ol { margin: 0 0 1rem; }
 li + li { margin-top: .25rem; }
+p, li, dd { text-wrap: pretty; }
+.ratio, .counter, .control output, .progress-pill, .resume__count, .module-summary, .nav-num, .units-out { font-variant-numeric: tabular-nums; }
 
 a { color: var(--accent); text-underline-offset: .15em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -650,7 +660,7 @@ textarea.code[hidden] { display: none; }
 
 /* Couleur d'accent par module */
 .mod-1 { --mod: var(--m1); } .mod-2 { --mod: var(--m2); } .mod-3 { --mod: var(--m3); } .mod-4 { --mod: var(--m4); }
-.mod-bonus { --mod: var(--warn); }
+.mod-bonus { --mod: var(--text-muted); }
 .mod-5 { --mod: var(--m5); } .mod-6 { --mod: var(--m6); } .mod-7 { --mod: var(--m7); } .mod-8 { --mod: var(--m8); }
 .content.mod-1 h2, .content.mod-2 h2, .content.mod-3 h2, .content.mod-4 h2,
 .content.mod-bonus h2, .content.mod-5 h2, .content.mod-6 h2, .content.mod-7 h2, .content.mod-8 h2 { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2.5rem; }
