@@ -9,7 +9,7 @@
       "ok": { "role": "secondary", "displayName": "Vert Validé", "canonical": "#17703a", "tonalRamp": ["#0b3a1e", "#0f5029", "#17703a", "#3f9060", "#74b38c", "#a6d1b7", "#cbe6d4", "#e1f3e7"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Titre de page", "purpose": "h1 des pages et de l'accueil." },
+      "display": { "displayName": "Titre de page (serif)", "purpose": "h1 des pages et de l'accueil ; h2 en serif aussi." },
       "body": { "displayName": "Texte courant", "purpose": "Colonne de lecture de 46rem." },
       "code": { "displayName": "Code", "purpose": "Code, onglets d'éditeur, valeurs." }
     },
@@ -49,7 +49,7 @@
       "refersTo": "card",
       "description": "Entrée de module avec filet supérieur à la couleur du module.",
       "html": "<div class=\"ds-card\"><h3>HTML &amp; DOM</h3><p>Balises, structure, arbre DOM.</p><span class=\"ds-tag\">Amphi 1</span></div>",
-      "css": ".ds-card{background:#fff;border:1px solid #dedad0;border-top:4px solid #c2410c;border-radius:10px;padding:1.25rem;box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);font-family:system-ui,sans-serif;color:#1d1d1f}.ds-card h3{margin:0 0 .5rem;font-size:1.1rem}.ds-card p{margin:0 0 .5rem;color:#5b5b63;font-size:.95rem}.ds-tag{font-size:.75rem;padding:.1rem .5rem;border-radius:99px;background:#f2f0ea;color:#5b5b63}"
+      "css": ".ds-card{background:#fff;border:1px solid #dedad0;border-top:4px solid #a94e00;border-radius:10px;padding:1.25rem;box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);font-family:system-ui,sans-serif;color:#1d1d1f}.ds-card h3{margin:0 0 .5rem;font-size:1.1rem}.ds-card p{margin:0 0 .5rem;color:#5b5b63;font-size:.95rem}.ds-tag{font-size:.75rem;padding:.1rem .5rem;border-radius:99px;background:#f2f0ea;color:#5b5b63}"
     },
     {
       "name": "Critère d'exercice",
@@ -81,7 +81,7 @@
     "overview": "Une page claire sur papier chaud, où le cours se lit comme un cahier annoté. Sobre et studieux : un seul bleu d'accent, très peu d'effets, le contenu et les éditeurs d'abord.",
     "keyCharacteristics": [
       "Fond crème et surfaces blanches séparées par des filets 1px.",
-      "Typographie système, code en monospace.",
+      "Titres h1/h2 en serif de livre, texte système, code en monospace.",
       "Colonne de lecture de 46rem avec sommaire latéral.",
       "Ombre ambiante réservée aux démos, cartes et éditeurs.",
       "Accessibilité intégrée."

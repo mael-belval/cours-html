@@ -17,14 +17,14 @@ colors:
   ko-soft: "#fbe5e3"
   warn: "#8a5a00"
   warn-soft: "#fdf1d6"
-  mod-internet: "#0b57d0"
-  mod-html: "#c2410c"
-  mod-css: "#1d4ed8"
-  mod-layout: "#7e22ce"
-  mod-bootstrap: "#6d28d9"
-  mod-responsive: "#0f766e"
-  mod-a11y: "#b91c1c"
-  mod-seo: "#4d7c0f"
+  mod-internet: "#077291"
+  mod-html: "#a94e00"
+  mod-css: "#ab3d8d"
+  mod-layout: "#7e4fbf"
+  mod-bootstrap: "#816501"
+  mod-responsive: "#077567"
+  mod-a11y: "#bd3743"
+  mod-seo: "#4b7403"
   paper-dark: "#141417"
   surface-dark: "#1c1c21"
   surface-2-dark: "#26262c"
@@ -35,14 +35,14 @@ colors:
   accent-soft-dark: "#1f2a3d"
 typography:
   display:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "clamp(1.9rem, 4vw + 1rem, 2.75rem)"
+    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
+    fontSize: "clamp(2rem, 4vw + 1rem, 2.9rem)"
     fontWeight: 700
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.6rem"
+    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
+    fontSize: "1.7rem"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.01em"
@@ -127,7 +127,7 @@ Chaque module a sa couleur d'intercalaire (bleu, orange, violet, teal…), utili
 
 **Key Characteristics:**
 - Fond crème (#fbfaf7) et surfaces blanches séparées par des filets 1px.
-- Typographie système, hiérarchie par taille et graisse ; le code en monospace.
+- Titres h1/h2 en serif de livre, texte et interface en sans-serif système, code en monospace ; aucune police web.
 - Colonne de lecture étroite (46rem) avec sommaire latéral collant au-delà de 62rem.
 - Ombre ambiante légère réservée aux cartes, démos et éditeurs.
 - Accessibilité intégrée : focus visible 3px, lien d'évitement, `prefers-reduced-motion`.
@@ -153,7 +153,9 @@ Palette crème et encre avec un bleu d'accent unique, complétée par des couleu
 - **Code Crème** (#f4f2ec) : fond du code.
 
 ### Modules
-Huit couleurs d'intercalaire, une par module : Internet (#0b57d0), HTML (#c2410c), CSS (#1d4ed8), Mise en page (#7e22ce), Bootstrap (#6d28d9), Responsive (#0f766e), Accessibilité (#b91c1c), SEO (#4d7c0f). En thème sombre, chacune passe à une variante claire.
+Huit couleurs d'intercalaire, une par module, de teintes OKLCH espacées d'au moins 35° : Internet **Cyan** (#077291), HTML **Orange brûlé** (#a94e00), CSS **Magenta** (#ab3d8d), Mise en page **Violet** (#7e4fbf), Bootstrap **Or** (#816501), Responsive **Teal** (#077567), Accessibilité **Rouge brique** (#bd3743), SEO **Lime** (#4b7403). Toutes tiennent 4,6:1 au moins sur les fonds du site. Le bleu reste réservé à l'action, aucun module n'a la teinte des liens. Les cartes transversales (Exercices bonus, Bonnes pratiques) prennent l'encre atténuée : l'ambre signifie « avertissement » et n'identifie plus aucun module.
+
+En thème sombre, chaque module passe à une variante claire de même teinte : #29c9fa, #fe9b61, #f292d3, #c4a4fe, #dab33a, #0fd4bb, #ff9595, #99c965 (8,6:1 au moins sur les surfaces sombres).
 
 ### Thème sombre
 Déclinaison complète, pas une inversion. **Papier de nuit** (#141417) pour le fond, **Surface de nuit** (#1c1c21) pour cartes et éditeurs, **Sable de nuit** (#26262c) pour les fonds secondaires, **Encre claire** (#ececf0) et **Encre claire atténuée** (#a6a6b0) pour le texte, **Filet de nuit** (#36363e) pour les bordures. L'accent devient un **Bleu Cahier clair** (#8ab4f8) sur fond doux (#1f2a3d) ; les couleurs sémantiques et de module sont éclaircies pour rester au-dessus de 4,5:1 (contrastes mesurés entre 6,8:1 et 15,6:1).
@@ -165,20 +167,25 @@ Déclinaison complète, pas une inversion. **Papier de nuit** (#141417) pour le 
 
 ## Typography
 
-**Display / Body Font:** pile système (`system-ui`, Segoe UI, Roboto, Helvetica Neue, Arial).
+**Display Font:** serif de livre déjà installé sur chaque système (Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia).
+**Body Font:** pile système (`system-ui`, Segoe UI, Roboto, Helvetica Neue, Arial).
 **Label/Mono Font:** `ui-monospace` (Cascadia Code, SF Mono, Consolas).
 
-**Character:** neutre et familier, rendu natif sur chaque OS. Aucune police web chargée : le site reste léger et fonctionne hors ligne. La personnalité vient de la structure, pas des lettres.
+**Character:** un manuel bien tenu : titres en serif de livre, interface et texte courant neutres. Aucune police web chargée : le site reste léger et fonctionne hors ligne ; le serif change d'un système à l'autre, la hiérarchie ne dépend pas de ses formes.
 
 ### Hierarchy
-- **Display** (700, clamp(1.9rem, 4vw + 1rem, 2.75rem), 1.25) : titre de page, interlettrage -0.02em.
-- **Headline** (700, 1.6rem, 1.25) : titres de section h2.
+- **Display** (serif, 700, clamp(2rem, 4vw + 1rem, 2.9rem), 1.25) : titre de page, interlettrage -0.015em.
+- **Headline** (serif, 700, 1.7rem, 1.25) : titres de section h2.
 - **Title** (700, 1.2rem, 1.25) : sous-sections h3, titres de cartes (1.1rem).
-- **Body** (400, 1.0625rem, 1.65) : texte courant, colonne de 46rem soit environ 65-75 caractères.
+- **Body** (400, 1.0625rem, 1.65 en clair et 1.72 en sombre) : texte courant, colonne de 46rem soit environ 65-75 caractères, retours à la ligne `pretty`.
 - **Label** (700, 0.8rem, +0.06em, majuscules) : étiquettes de section (`eyebrow`, `section-kind`).
 - **Code** (400, 0.9em, 1.5) : code en ligne, blocs, éditeurs, boutons d'onglet.
 
 ### Named Rules
+**The Serif Heads Rule.** Le serif est réservé aux titres h1 et h2. Les h3, titres de cartes, étiquettes et boutons restent en sans-serif : c'est l'interface, pas le texte.
+
+**The Tabular Figures Rule.** Les nombres qui changent (compteurs, jauges, ratios, numéros de module) s'affichent en chiffres tabulaires.
+
 **The Honest Mono Rule.** Le monospace désigne uniquement ce qui se tape : code, noms de fichiers, valeurs, onglets d'éditeur.
 
 ## Layout
@@ -215,7 +222,7 @@ Coins doux et mesurés : 6px (boutons, champs, encarts, onglets), 10px (cartes, 
 - **Internal Padding:** 1.25rem.
 
 ### Callouts
-Fond blanc, filet 1px et filet gauche de 4px : bleu (info), vert (astuce), ambre (attention ; variante « plus » avec fond ambre doux).
+Fond blanc, filet 1px et filet gauche de 4px : bleu (info), vert (astuce), ambre (attention ; variante « plus » avec fond ambre doux). Seuls cas où l'ambre est employé : il signifie toujours attention ou approfondissement.
 
 ### Exercise
 Conteneur bordé avec filet gauche vert de 4px. En-tête avec badge « Réussi » masqué par défaut. Liste de critères avec pastille ○, ✓ (fond vert doux) ou ✗ (fond rouge doux).
