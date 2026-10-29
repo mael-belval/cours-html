@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-10-29T23:05:52.026Z",
         "reason": "User confirmed: coloured left rules are the Cahier de TD signature (callouts, exercises); paths updated after the Astro migration"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "createdAt": "2026-10-29T23:23:39.470Z",
+        "reason": "Agent: .serp reproduces Google's results page (Arial) for the SEO preview demo; same sanctioned exception as overused-font Arial"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "… &#125",
+        "createdAt": "2026-10-29T23:30:46.912Z",
+        "reason": "agent: exemple de code de l'exercice TD3 n°4 qui enseigne Roboto, pas du CSS du site"
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-10-29T23:31:28.610Z",
+        "reason": "agent: lien Google Fonts de l'exercice TD3 n°4, pas une police du site"
       }
     ]
   }

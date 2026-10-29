@@ -228,10 +228,13 @@
     const last = stored && typeof stored.file === "string" && typeof stored.title === "string" ? stored : null;
     if (doneAll === 0 && !last) return;
     band.hidden = false;
-    band.querySelector("[data-resume-count]").textContent =
+    const count = band.querySelector("[data-resume-count]");
+    const meter = band.querySelector(".meter");
+    // Aucun exercice réussi : ni compteur ni jauge, seulement le retour à la dernière page
+    count.hidden = meter.hidden = doneAll === 0;
+    count.textContent =
       `${doneAll} exercice${doneAll > 1 ? "s" : ""} réussi${doneAll > 1 ? "s" : ""} sur ${totalAll}`;
     const pct = Math.min(100, Math.round((doneAll / totalAll) * 100));
-    const meter = band.querySelector(".meter");
     meter.setAttribute("aria-valuenow", String(pct));
     meter.firstElementChild.style.width = pct + "%";
     const link = band.querySelector("[data-resume-link]");
