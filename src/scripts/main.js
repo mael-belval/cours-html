@@ -308,11 +308,29 @@
     });
   }
 
+  // ---- Zones défilables : accessibles au clavier (WCAG 2.1.1) ----
+  // Ces conteneurs ont overflow:auto ; les démos sont construites après le chargement : on observe aussi le DOM.
+  const SCROLLERS = "pre, .table-wrap, .stage, .code-out, .vp-frame-wrap";
+  function makeScrollersFocusable() {
+    document.querySelectorAll(SCROLLERS).forEach((el) => {
+      if (el.hasAttribute("tabindex")) return;
+      el.tabIndex = 0;
+    });
+  }
+  function initScrollers() {
+    let pending = false;
+    const run = () => { pending = false; makeScrollersFocusable(); };
+    const schedule = () => { if (!pending) { pending = true; setTimeout(run, 50); } };
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+  }
+
   // Chaque initialisation est isolée : une erreur dans l'une ne doit pas casser les autres
   document.addEventListener("DOMContentLoaded", () => {
     [
       initThemeToggle, initNav, initToc, initTocDetails, rememberLastPage,
-      initModuleSummary, initModuleProgress, initToggles
+      initModuleSummary, initModuleProgress, initToggles, initScrollers
     ].forEach((init) => {
       try { init(); } catch (e) { console.error("[R102] " + init.name, e); }
     });

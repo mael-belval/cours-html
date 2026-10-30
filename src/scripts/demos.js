@@ -71,8 +71,8 @@
         h("div", { class: "http-node" }, "Serveur", h("span", { text: "Apache, nginx…" }))
       ),
       h("div", { class: "http-log" },
-        h("div", {}, h("h4", { text: "Requête (client → serveur)" }), reqPre),
-        h("div", {}, h("h4", { text: "Réponse (serveur → client)" }), resPre)
+        h("div", {}, h("h3", { text: "Requête (client → serveur)" }), reqPre),
+        h("div", {}, h("h3", { text: "Réponse (serveur → client)" }), resPre)
       ),
       live
     );
@@ -163,7 +163,7 @@
       } else {
         const s = steps[current];
         info.append(
-          h("h4", { text: `${current + 1}. ${s.name} — ${s.who}` }),
+          h("h3", { text: `${current + 1}. ${s.name} — ${s.who}` }),
           h("p", { html: s.text }),
           h("pre", { class: "code-out", text: s.code })
         );
@@ -860,8 +860,8 @@ aside{background:#fff4d6;border-radius:8px;padding:1rem}
       h("div", { class: "controls" }, control("Domaine", domain), control("Pages à interdire (séparées par des virgules)", blocked)),
       control("Pages du site (une par ligne)", pages),
       h("div", { class: "two-col", style: "margin-top:1rem" },
-        h("div", {}, h("h4", { text: "robots.txt" }), robots),
-        h("div", {}, h("h4", { text: "sitemap.xml" }), sitemap))
+        h("div", {}, h("h3", { text: "robots.txt" }), robots),
+        h("div", {}, h("h3", { text: "sitemap.xml" }), sitemap))
     );
     function run() {
       const d = domain.value.replace(/\/+$/, "");

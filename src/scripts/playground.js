@@ -88,16 +88,19 @@
 
       const ta = document.createElement("textarea");
       ta.className = "code";
-      ta.id = `${uid}-panel-${lang}`;
-      ta.setAttribute("role", "tabpanel");
       ta.setAttribute("aria-labelledby", tab.id);
+      const panel = document.createElement("div");
+      panel.id = `${uid}-panel-${lang}`;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.hidden = i !== 0;
       ta.spellcheck = false;
       ta.autocapitalize = "off";
       ta.setAttribute("autocomplete", "off");
       ta.value = values[lang];
-      ta.hidden = i !== 0;
       if (root.dataset.height) ta.style.minHeight = root.dataset.height;
-      editors.append(ta);
+      panel.append(ta);
+      editors.append(panel);
       textareas[lang] = ta;
 
       tab.addEventListener("click", () => select(lang));
@@ -108,7 +111,7 @@
         const on = l === lang;
         tabs[l].setAttribute("aria-selected", String(on));
         tabs[l].tabIndex = on ? 0 : -1;
-        textareas[l].hidden = !on;
+        textareas[l].parentElement.hidden = !on;
       });
     }
 
