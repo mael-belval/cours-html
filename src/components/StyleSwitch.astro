@@ -1,0 +1,79 @@
+---
+// Vitrine : le même HTML, habillé par quatre feuilles de style au choix.
+// Aucun script : les boutons radio sont lus par le CSS via :has() (voir « .showcase » dans styles/style.css).
+const themes = [
+  {
+    id: 'sobre',
+    label: 'Sobre',
+    css: `.page { background: #fff; color: #1d1d1f; border-radius: 10px; }
+.page h3 { font-family: system-ui, sans-serif; }
+.bouton { background: #0b57d0; color: #fff; border-radius: 6px; }`,
+  },
+  {
+    id: 'magazine',
+    label: 'Magazine',
+    css: `.page { background: #f6f1e7; font-family: Georgia, serif; }
+.page h3 { text-transform: uppercase; letter-spacing: .2em; }
+.page p::first-letter { font-size: 3em; float: left; }
+.cartes li { border-top: 3px double; }`,
+  },
+  {
+    id: 'neon',
+    label: 'Néon',
+    css: `.page { background: #0b0b1a; color: #e6e6ff; }
+.cartes li { border: 1px solid #00e5ff;
+             box-shadow: 0 0 14px #00e5ff66; }
+.bouton { background: linear-gradient(90deg, #ff2bd6, #00e5ff); }`,
+  },
+  {
+    id: 'brutal',
+    label: 'Brutaliste',
+    css: `.page { background: #ffe94d; font-family: monospace;
+        border: 3px solid #000; border-radius: 0; }
+.cartes li { border: 3px solid #000;
+             box-shadow: 5px 5px 0 #000; }
+.cartes li:nth-child(odd) { rotate: -1.5deg; }`,
+  },
+];
+---
+<section class="showcase" aria-labelledby="titre-vitrine">
+  <h2 id="titre-vitrine">Un seul HTML, quatre CSS</h2>
+  <p class="showcase__lead">Cette mini-page ne change pas d'une seule balise. Seule la feuille de style change : c'est la séparation entre structure et apparence, et tu sauras le faire dès le module CSS. Aucun JavaScript ici.</p>
+
+  <fieldset class="sw-choices">
+    <legend>Choisis une feuille de style</legend>
+    {themes.map((t, i) => (
+      <>
+        <input type="radio" name="sw-theme" id={`sw-${t.id}`} checked={i === 0} />
+        <label for={`sw-${t.id}`}>{t.label}</label>
+      </>
+    ))}
+  </fieldset>
+
+  <div class="sw-page" role="group" aria-label="Page d'exemple">
+    <header>
+      <h3>Café Lumière</h3>
+      <ul>
+        <li>Carte</li>
+        <li>Atelier</li>
+        <li>Contact</li>
+      </ul>
+    </header>
+    <p>Torréfacteur indépendant depuis 2012. Chaque semaine, un nouveau café de saison, moulu à la demande et expédié le jour même.</p>
+    <p class="sw-btn">Voir la carte</p>
+    <ul class="sw-cards">
+      <li><h4>Éthiopie</h4><p>Floral, thé noir, agrume.</p></li>
+      <li><h4>Colombie</h4><p>Caramel, noisette, fruit rouge.</p></li>
+      <li><h4>Kenya</h4><p>Cassis, tomate, longueur.</p></li>
+    </ul>
+  </div>
+
+  <div class="sw-codes">
+    {themes.map((t) => (
+      <div class="sw-code" data-theme-code={t.id}>
+        <p class="sw-code__title">Extrait du CSS « {t.label} »</p>
+        <pre><code>{t.css}</code></pre>
+      </div>
+    ))}
+  </div>
+</section>

@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Callout from '../components/Callout.astro';
 import Disclosure from '../components/Disclosure.astro';
+import HttpFlow from '../components/HttpFlow.astro';
+import StyleSwitch from '../components/StyleSwitch.astro';
 import { pages, urlOf, exerciseCount } from '../data/site';
 
 const cards = pages.filter((p) => p.card);
@@ -17,13 +19,16 @@ const groups = [
 >
   <div class="page">
     <main id="contenu" class="content content--wide">
-      <section class="hero" aria-labelledby="titre-accueil">
-        <h1 id="titre-accueil">Internet et Web, en pratique</h1>
-        <p>Les supports d'amphi, les TD et le projet de R1.02, avec des exercices corrigés directement dans le navigateur.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="/pages/internet-web.html">Commencer le parcours</a>
+      <section class="hero hero--split" aria-labelledby="titre-accueil">
+        <div class="hero__text">
+          <h1 id="titre-accueil">Internet et Web, en pratique</h1>
+          <p>Les supports d'amphi, les TD et le projet de R1.02, avec des exercices corrigés directement dans le navigateur.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="/pages/internet-web.html">Commencer le parcours</a>
+          </div>
+          <p class="hero-links">Accès direct : <a href="/pages/td.html">TD</a> · <a href="/pages/projet.html">Projet</a> · <a href="/pages/ressources.html">Ressources</a></p>
         </div>
-        <p class="hero-links">Accès direct : <a href="/pages/td.html">TD</a> · <a href="/pages/projet.html">Projet</a> · <a href="/pages/ressources.html">Ressources</a></p>
+        <figure class="hero__art"><HttpFlow /></figure>
       </section>
 
       <section class="resume" data-resume aria-label="Ta progression" hidden>
@@ -68,6 +73,8 @@ const groups = [
           <p>Dans les éditeurs, <kbd>Tab</kbd> insère une indentation. Pour sortir de l'éditeur au clavier, appuie sur <kbd>Échap</kbd> puis <kbd>Tab</kbd>.</p>
         </Callout>
       </Disclosure>
+
+      <StyleSwitch />
     </main>
   </div>
 </Base>
