@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro';
 import Callout from '../../components/Callout.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
+import HttpFlow from '../../components/HttpFlow.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="internet-web" description={"Module 1 : histoire d'Internet et du Web, protocoles, dialogue HTTP client-serveur et composants du web."}>
@@ -53,6 +54,7 @@ import Quiz from '../../components/Quiz.astro';
 
       <h2 id="http">HTTP : le dialogue client / serveur <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>Quand tu tapes une adresse, ton navigateur (le <strong>client</strong>) envoie une <strong>requête</strong> HTTP à un <strong>serveur</strong> (Apache, nginx…). Le serveur renvoie une <strong>réponse</strong> : un code de statut, des en-têtes et le contenu demandé. Une page est faite de plusieurs fichiers (HTML, CSS, images…) : il y a donc une requête par fichier.</p>
+      <figure class="flow-figure"><HttpFlow /></figure>
       <Demo name="http" />
       <h3 id="chargement">Le chargement d'une page, étape par étape</h3>
       <p>Une seule adresse tapée déclenche toute une chaîne : DNS, connexion, <code>GET /</code>, puis une requête par fichier découvert dans le HTML (CSS, image, script…). Avance pas à pas et observe la chronologie.</p>
