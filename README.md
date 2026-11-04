@@ -30,11 +30,11 @@ CSS et JS sont traités par Vite (minifiés, noms avec empreinte dans `dist/_ast
 | `src/data/site.ts` | **registre des pages** : menu, cartes de l'accueil, pager précédent/suivant, titres, couleurs de module |
 | `src/layouts/Base.astro` | `<head>`, en-tête, navigation, pied de page (un seul endroit pour tout changement de design) |
 | `src/layouts/Page.astro` | page de contenu : sommaire, en-tête de module, pager |
-| `src/components/` | `Exercise`, `Playground`, `Disclosure`, `Callout`, `CodeBlock`, `Quiz`, `Demo` |
+| `src/components/` | `Exercise`, `Playground`, `Disclosure`, `Callout`, `CodeBlock`, `Quiz`, `Demo` ; pour l'accueil : `HeroBuild` (page qui se construit à l'ouverture) et `StyleSwitch` |
 | `src/pages/index.astro` | accueil |
 | `src/pages/pages/*.astro` | contenu de chaque module, du TD, du projet… (URL `/pages/<nom>.html`) |
 | `src/styles/style.css` | design system (tokens, thème sombre) et composants, importé par `Base.astro` |
-| `src/scripts/` | `main.js` (thème, menu, sommaire, stockage), `playground.js`, `exercises.js` (moteur et **catalogue des critères** `CHECKS`), `demos.js`, `quiz.js` |
+| `src/scripts/` | `main.js` (thème, menu, sommaire, stockage), `playground.js`, `exercises.js` (moteur et **catalogue des critères** `CHECKS`), `demos.js`, `quiz.js`, `hero-build.js` (animation d'accueil, données dans `HeroBuild.astro`) |
 | `supports/` | PDF originaux du cours (non versionnés) |
 
 ## Ajouter une page

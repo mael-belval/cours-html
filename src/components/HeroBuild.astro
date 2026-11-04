@@ -1,0 +1,148 @@
+---
+// Hero de l'accueil : une page web se construit à l'ouverture du site.
+// L'éditeur tape index.html (chaque balise apparaît dans l'aperçu), puis style.css
+// (chaque déclaration s'applique en direct), puis une media query (la fenêtre se rétrécit).
+// Animation pilotée par scripts/hero-build.js ; sans JavaScript ou avec
+// prefers-reduced-motion, l'état final s'affiche directement.
+// `on` : élément révélé (HTML) ou classe ajoutée à l'aperçu (CSS) quand la ligne est tapée.
+// `at` : élément que pointe le curseur pendant la règle. `act` : action spéciale.
+interface Line { t: string; on?: string; at?: string; act?: string }
+
+const html: Line[] = [
+  { t: '<header>', on: 'header' },
+  { t: '  <h1>Mon portfolio</h1>', on: 'h1' },
+  { t: '  <nav>', on: 'nav' },
+  { t: '    <a href="#projets">Projets</a>', on: 'lien1' },
+  { t: '    <a href="#contact">Contact</a>', on: 'lien2' },
+  { t: '  </nav>' },
+  { t: '</header>' },
+  { t: '<main>', on: 'main' },
+  { t: '  <h2>Projets</h2>', on: 'h2' },
+  { t: '  <section class="cartes">', on: 'cartes' },
+  { t: '    <article><h3>Café</h3><p>HTML</p></article>', on: 'c1' },
+  { t: '    <article><h3>Blog</h3><p>CSS</p></article>', on: 'c2' },
+  { t: '    <article><h3>Quiz</h3><p>JS</p></article>', on: 'c3' },
+  { t: '  </section>' },
+  { t: '  <a class="btn" href="#contact">Me contacter</a>', on: 'btn' },
+  { t: '</main>' },
+];
+
+const css: Line[] = [
+  { t: 'body {', at: 'page' },
+  { t: '  font-family: system-ui;', on: 's-font' },
+  { t: '  color: #1d1d1f;', on: 's-color' },
+  { t: '}' },
+  { t: 'header {', at: 'header' },
+  { t: '  display: flex;', on: 's-flex' },
+  { t: '  justify-content: space-between;', on: 's-justify' },
+  { t: '  align-items: center;', on: 's-align' },
+  { t: '}' },
+  { t: 'nav a {', at: 'lien1' },
+  { t: '  color: inherit;', on: 's-nav-color' },
+  { t: '  text-decoration: none;', on: 's-nav-deco' },
+  { t: '  margin-left: 1rem;', on: 's-nav-gap' },
+  { t: '}' },
+  { t: '.cartes {', at: 'cartes' },
+  { t: '  display: grid;', on: 's-grid' },
+  { t: '  grid-template-columns: repeat(3, 1fr);', on: 's-cols' },
+  { t: '  gap: 1rem;', on: 's-gap' },
+  { t: '}' },
+  { t: 'article {', at: 'c1' },
+  { t: '  padding: 1rem;', on: 's-pad' },
+  { t: '  background: #f2f0ea;', on: 's-bg' },
+  { t: '  border-radius: 10px;', on: 's-radius' },
+  { t: '}' },
+  { t: '.btn {', at: 'btn' },
+  { t: '  display: inline-block;', on: 's-btn-display' },
+  { t: '  padding: .6rem 1.2rem;', on: 's-btn-pad' },
+  { t: '  background: #0b57d0;', on: 's-btn-bg' },
+  { t: '  color: #fff;', on: 's-btn-color' },
+  { t: '  border-radius: 6px;', on: 's-btn-radius' },
+  { t: '  text-decoration: none;', on: 's-btn-deco' },
+  { t: '  margin-top: 1rem;', on: 's-btn-margin' },
+  { t: '}' },
+  { t: '@media (max-width: 540px) {', at: 'page' },
+  { t: '  header {', at: 'header' },
+  { t: '    flex-direction: column;', on: 's-mob-header' },
+  { t: '  }' },
+  { t: '  .cartes {', at: 'cartes' },
+  { t: '    grid-template-columns: 1fr;', on: 's-mob-cols' },
+  { t: '  }' },
+  { t: '}', act: 'resize' },
+];
+
+const allSteps = css.map((l) => l.on).filter(Boolean).join(' ');
+const cursors = [
+  { id: 'html', label: 'HTML', color: 'var(--m2)' },
+  { id: 'css', label: 'CSS', color: 'var(--m3)' },
+  { id: 'resp', label: 'Responsive', color: 'var(--m6)' },
+];
+---
+<figure class="build" data-build>
+  <script is:inline type="application/json" data-build-script set:html={JSON.stringify({ html, css })}></script>
+  <div class="build__stage" inert>
+    <div class="build__editor">
+      <div class="build__tabs">
+        <span class="build__tab is-active" data-tab="html" style="--tab-c: var(--m2)">index.html</span>
+        <span class="build__tab" data-tab="css" style="--tab-c: var(--m3)">style.css</span>
+      </div>
+      <pre class="build__code" data-code="html">{html.map((l) => l.t).join('\n')}</pre>
+      <pre class="build__code" data-code="css" hidden>{css.map((l) => l.t).join('\n')}</pre>
+    </div>
+    <div class="build__browser">
+      <div class="build__bar">
+        <span class="build__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="build__url">localhost:4321/index.html</span>
+        <span class="build__size" data-size></span>
+      </div>
+      <div class="build__viewport">
+        <div class={`bp ${allSteps}`} data-page>
+          <header data-el="header">
+            <h1 data-el="h1" data-flip>Mon portfolio</h1>
+            <nav data-el="nav">
+              <a href="#projets" data-el="lien1" data-flip>Projets</a>{' '}
+              <a href="#contact" data-el="lien2" data-flip>Contact</a>
+            </nav>
+          </header>
+          <main data-el="main">
+            <h2 data-el="h2" data-flip>Projets</h2>
+            <section class="cartes" data-el="cartes">
+              <article data-el="c1" data-flip><h3>Café</h3><p>HTML</p></article>
+              <article data-el="c2" data-flip><h3>Blog</h3><p>CSS</p></article>
+              <article data-el="c3" data-flip><h3>Quiz</h3><p>JS</p></article>
+            </section>
+            <a class="btn" href="#contact" data-el="btn" data-flip>Me contacter</a>
+          </main>
+        </div>
+        <div class="build__inspect" data-inspect><span></span></div>
+        {cursors.map((c) => (
+          <div class="build__cursor" data-cursor={c.id} style={`--c: ${c.color}`}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5 14 7 8 8.5 6 14.5Z" /></svg>
+            <span>{c.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <ol class="build__log" data-log>
+      <li>GET /index.html <b>200 OK</b></li>
+      <li>GET /style.css <b>200 OK</b></li>
+      <li>Rendu terminé : la page est prête.</li>
+    </ol>
+  </div>
+  <figcaption class="build__caption">
+    <span>Une page web se construit : d'abord la structure en HTML, puis l'apparence en CSS, enfin l'adaptation aux petits écrans.</span>
+    <button class="btn-text build__replay" type="button" data-replay hidden>Rejouer l'animation</button>
+  </figcaption>
+</figure>
+<script is:inline>
+  // Avant le chargement du script : masque l'état final pour éviter un flash (filet de sécurité de 4 s)
+  (function (el) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.add("is-pending");
+    setTimeout(function () { el.classList.remove("is-pending"); }, 4000);
+  })(document.currentScript.previousElementSibling);
+</script>
+
+<script>
+  import '../scripts/hero-build.js';
+</script>
