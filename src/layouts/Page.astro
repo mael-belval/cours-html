@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { pageById, titleOf, urlOf } from '../data/site';
+import { pageById, titleOf, urlOf, exerciseCount } from '../data/site';
 
 interface Props {
   /** Identifiant dans le registre (src/data/site.ts) */
@@ -9,11 +9,18 @@ interface Props {
 }
 const { id, description } = Astro.props;
 const page = pageById(id);
+const total = exerciseCount(id);
 ---
 <Base title={page.headTitle} description={description} current={page.nav} currentId={id}>
   <div class="page page--toc">
     <aside class="toc">
       <nav aria-label="Sommaire de la page">
+        {page.progress && total > 0 && (
+          <div class="toc-progress" data-page-progress={page.progress} data-total={total} hidden>
+            <p class="toc-progress__label"><span>Progression</span> <span data-page-progress-count></span></p>
+            <div class="meter" role="progressbar" aria-label="Exercices réussis dans ce module" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          </div>
+        )}
         <details class="toc-details" open>
           <summary>Sur cette page</summary>
           <ol data-toc></ol>

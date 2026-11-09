@@ -265,6 +265,29 @@
     document.addEventListener("r102:progress", update);
   }
 
+  // ---- Sidebar : jauge de progression du module courant ----
+  function initPageProgress() {
+    const box = document.querySelector("[data-page-progress]");
+    if (!box) return;
+    const prefix = box.dataset.pageProgress + "/";
+    const total = Number(box.dataset.total || 0);
+    if (total <= 0) return;
+    const count = box.querySelector("[data-page-progress-count]");
+    const meter = box.querySelector(".meter");
+    const update = () => {
+      const n = Math.min(total, progress.all().filter((id) => id.startsWith(prefix)).length);
+      const pct = Math.round((n / total) * 100);
+      count.textContent = n >= total ? "✓ Terminé" : `${n}/${total}`;
+      meter.setAttribute("aria-valuenow", String(pct));
+      meter.setAttribute("aria-valuetext", `${n} exercice${n > 1 ? "s" : ""} réussi${n > 1 ? "s" : ""} sur ${total}`);
+      meter.firstElementChild.style.width = pct + "%";
+      box.classList.toggle("is-complete", n >= total);
+    };
+    update();
+    box.hidden = false;
+    document.addEventListener("r102:progress", update);
+  }
+
   // ---- Accueil : progression par module ----
   function initModuleProgress() {
     const done = progress.all();
@@ -333,7 +356,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     [
       initThemeToggle, initNav, initToc, initTocDetails, rememberLastPage,
-      initModuleSummary, initModuleProgress, initToggles, initScrollers
+      initModuleSummary, initPageProgress, initModuleProgress, initToggles, initScrollers
     ].forEach((init) => {
       try { init(); } catch (e) { console.error("[R102] " + init.name, e); }
     });
