@@ -1,29 +1,223 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-30T00:00:00Z",
+  "generatedAt": "2026-11-09T12:33:16.906Z",
   "title": "Design System: R1.02 Internet et Web",
   "extensions": {
     "colorMeta": {
-      "accent": { "role": "primary", "displayName": "Bleu Cahier", "canonical": "#0b57d0", "tonalRamp": ["#08306f", "#0b3f95", "#0b57d0", "#3b78dc", "#6c9be6", "#9dbdf0", "#c8dbf7", "#e3ecfb"] },
-      "paper": { "role": "neutral", "displayName": "Papier Crème", "canonical": "#fbfaf7", "tonalRamp": ["#1d1d1f", "#5b5b63", "#8f8c82", "#dedad0", "#f2f0ea", "#f4f2ec", "#fbfaf7", "#ffffff"] },
-      "ok": { "role": "secondary", "displayName": "Vert Validé", "canonical": "#17703a", "tonalRamp": ["#0b3a1e", "#0f5029", "#17703a", "#3f9060", "#74b38c", "#a6d1b7", "#cbe6d4", "#e1f3e7"] }
+      "accent": {
+        "role": "primary",
+        "displayName": "Bleu Cahier",
+        "canonical": "#0b57d0",
+        "tonalRamp": [
+          "#08306f",
+          "#0b3f95",
+          "#0b57d0",
+          "#3b78dc",
+          "#6c9be6",
+          "#9dbdf0",
+          "#c8dbf7",
+          "#e3ecfb"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papier Crème",
+        "canonical": "#fbfaf7",
+        "tonalRamp": [
+          "#1d1d1f",
+          "#5b5b63",
+          "#8f8c82",
+          "#dedad0",
+          "#f2f0ea",
+          "#f4f2ec",
+          "#fbfaf7",
+          "#ffffff"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Vert Validé",
+        "canonical": "#17703a",
+        "tonalRamp": [
+          "#0b3a1e",
+          "#0f5029",
+          "#17703a",
+          "#3f9060",
+          "#74b38c",
+          "#a6d1b7",
+          "#cbe6d4",
+          "#e1f3e7"
+        ]
+      },
+      "ko": {
+        "role": "semantic",
+        "displayName": "Rouge Erreur",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#4a0f0b",
+          "#7a1914",
+          "#b3261e",
+          "#c75a53",
+          "#d98a85",
+          "#ebb9b5",
+          "#f5d6d3",
+          "#fbe5e3"
+        ]
+      },
+      "warn": {
+        "role": "semantic",
+        "displayName": "Ambre Avertissement",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#3d2800",
+          "#5f3f00",
+          "#8a5a00",
+          "#a77c26",
+          "#c4a15f",
+          "#dec58f",
+          "#efdcb2",
+          "#fdf1d6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "#1d1d1f",
+          "#3a3a3f",
+          "#5b5b63",
+          "#7c7c84",
+          "#9d9da4",
+          "#bfbfc4",
+          "#dedad0",
+          "#f2f0ea"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Bleu Cahier clair (thème sombre)",
+        "canonical": "#8ab4f8",
+        "tonalRamp": [
+          "#0b1220",
+          "#1f2a3d",
+          "#3a5c94",
+          "#5f88cf",
+          "#8ab4f8",
+          "#a9c8fa",
+          "#c8dbfc",
+          "#e3ecfb"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Papier de nuit",
+        "canonical": "#141417",
+        "tonalRamp": [
+          "#141417",
+          "#1c1c21",
+          "#222228",
+          "#26262c",
+          "#36363e",
+          "#a6a6b0",
+          "#ececf0",
+          "#ffffff"
+        ]
+      },
+      "modules": {
+        "role": "tertiary",
+        "displayName": "Couleurs de module (clair → sombre)",
+        "canonical": "#077291 #a94e00 #ab3d8d #7e4fbf #816501 #077567 #bd3743 #4b7403",
+        "tonalRamp": [
+          "#29c9fa",
+          "#fe9b61",
+          "#f292d3",
+          "#c4a4fe",
+          "#dab33a",
+          "#0fd4bb",
+          "#ff9595",
+          "#99c965"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Titre de page (serif)", "purpose": "h1 des pages et de l'accueil ; h2 en serif aussi." },
-      "body": { "displayName": "Texte courant", "purpose": "Colonne de lecture de 46rem." },
-      "code": { "displayName": "Code", "purpose": "Code, onglets d'éditeur, valeurs." }
+      "display": {
+        "displayName": "Titre de page (serif)",
+        "purpose": "h1 des pages et de l'accueil ; h2 en serif aussi."
+      },
+      "body": {
+        "displayName": "Texte courant",
+        "purpose": "Colonne de lecture de 46rem."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code, onglets d'éditeur, valeurs."
+      },
+      "headline": {
+        "displayName": "Titre de section (serif)",
+        "purpose": "h2 de module et de page."
+      },
+      "label": {
+        "displayName": "Étiquette",
+        "purpose": "Étiquettes de section en capitales, 0.8rem, +0.06em."
+      }
     },
     "shadows": [
-      { "name": "ambient", "value": "0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05)", "purpose": "Cartes, démos, éditeurs." }
+      {
+        "name": "ambient",
+        "value": "0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05)",
+        "purpose": "Cartes, démos, éditeurs. Jamais sur boutons, encarts ni tags ; supprimée sur l'éditeur d'un exercice."
+      }
     ],
     "motion": [
-      { "name": "meter-fill", "value": "width .3s", "purpose": "Barre de progression." },
-      { "name": "packet", "value": "1s ease-in-out", "purpose": "Paquet HTTP de la démo." }
+      {
+        "name": "focus-and-hover",
+        "value": "150ms",
+        "purpose": "Chevron de menu (rotate .15s), bordure et fond des entrées de frise."
+      },
+      {
+        "name": "meter-fill",
+        "value": "width .3s",
+        "purpose": "Jauge de progression des exercices."
+      },
+      {
+        "name": "packet",
+        "value": "1s ease-in-out",
+        "purpose": "Paquet HTTP de la démo requête / réponse."
+      },
+      {
+        "name": "flow-loop",
+        "value": "8s ease-in-out infinite",
+        "purpose": "Schéma animé du module Internet ; coupé sous prefers-reduced-motion."
+      },
+      {
+        "name": "build-width",
+        "value": "width 1.2s cubic-bezier(.65,0,.25,1)",
+        "purpose": "Démo de construction responsive."
+      },
+      {
+        "name": "page-navigation",
+        "value": "@view-transition navigation: auto",
+        "purpose": "Transition entre pages, en-tête persistant ; désactivée sous prefers-reduced-motion."
+      }
     ],
     "breakpoints": [
-      { "name": "playground-split", "value": "52rem" },
-      { "name": "nav-collapse", "value": "60rem" },
-      { "name": "toc-sidebar", "value": "62rem" }
+      {
+        "name": "flow-slide",
+        "value": "36rem"
+      },
+      {
+        "name": "playground-split",
+        "value": "52rem"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "60rem"
+      },
+      {
+        "name": "toc-sidebar",
+        "value": "62rem"
+      }
     ]
   },
   "components": [
@@ -34,6 +228,14 @@
       "description": "Action principale (Vérifier, Commencer).",
       "html": "<button class=\"ds-btn ds-btn-primary\">Vérifier</button>",
       "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.45rem 1rem;border-radius:6px;border:1px solid #dedad0;background:#fff;color:#1d1d1f;font:600 .95rem system-ui,sans-serif;cursor:pointer}.ds-btn:hover{background:#f2f0ea}.ds-btn-primary{background:#0b57d0;border-color:#0b57d0;color:#fff}.ds-btn-primary:hover{background:color-mix(in srgb,#0b57d0 85%,black)}.ds-btn:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}"
+    },
+    {
+      "name": "Pied d'exercice",
+      "kind": "custom",
+      "refersTo": "exercise",
+      "description": "Bouton Vérifier, message d'état, puis « Voir une solution » séparé de 1.5rem.",
+      "html": "<div class=\"ds-ex\"><div class=\"ds-footer\"><button class=\"ds-btn ds-btn-primary\">Vérifier</button><span class=\"ds-msg\">2 / 3 critères validés.</span></div><details class=\"ds-disc\"><summary>Voir une solution</summary><p>Une solution possible.</p></details></div>",
+      "css": ".ds-ex{font-family:system-ui,sans-serif;color:#1d1d1f;background:#fff;border:1px solid #dedad0;border-left:4px solid #17703a;border-radius:10px;padding:1.25rem}.ds-footer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.ds-msg{font-weight:600}.ds-btn{min-height:2.5rem;padding:.45rem 1rem;border-radius:6px;border:1px solid #dedad0;background:#fff;color:#1d1d1f;font:600 .95rem system-ui,sans-serif;cursor:pointer}.ds-btn-primary{background:#0b57d0;border-color:#0b57d0;color:#fff}.ds-btn-primary:hover{background:color-mix(in srgb,#0b57d0 85%,black)}.ds-btn:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}.ds-disc{margin:1.5rem 0 0;border:1px solid #dedad0;border-radius:6px;background:#fff}.ds-disc summary{cursor:pointer;padding:.7rem 1rem;font-weight:600}.ds-disc p{margin:0 1rem 1rem}"
     },
     {
       "name": "Encart",
@@ -87,22 +289,52 @@
       "Accessibilité intégrée."
     ],
     "rules": [
-      { "name": "The One Voice Rule", "body": "Le bleu Cahier est le seul accent global ; les couleurs de module restent en filet, étiquette ou titre.", "section": "colors" },
-      { "name": "The Paired Soft Rule", "body": "Chaque couleur sémantique a son fond doux ; le texte coloré se pose dessus.", "section": "colors" },
-      { "name": "The Honest Mono Rule", "body": "Le monospace désigne uniquement ce qui se tape.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "Surface plate au repos ; l'ombre ne marque que les conteneurs interactifs.", "section": "elevation" }
+      {
+        "name": "The One Voice Rule",
+        "body": "Le bleu Cahier est le seul accent global ; les couleurs de module restent en filet, étiquette ou titre.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Soft Rule",
+        "body": "Chaque couleur sémantique a son fond doux ; le texte coloré se pose dessus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Mono Rule",
+        "body": "Le monospace désigne uniquement ce qui se tape.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surface plate au repos ; l'ombre ne marque que les conteneurs interactifs.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Les nombres qui changent (compteurs, jauges, ratios) s'affichent en chiffres tabulaires.",
+        "section": "typography"
+      },
+      {
+        "name": "The Serif Heads Rule",
+        "body": "Le serif est réservé aux titres h1 et h2 ; h3, étiquettes et boutons restent en sans-serif.",
+        "section": "typography"
+      }
     ],
     "dos": [
       "Do garder une seule couleur d'accent globale.",
       "Do séparer par des filets 1px plutôt que par des ombres.",
       "Do vérifier le contraste AA en clair et en sombre.",
-      "Do garder un focus visible de 3px."
+      "Do garder un focus visible de 3px.",
+      "Do respecter prefers-reduced-motion pour tout mouvement.",
+      "Do utiliser le monospace uniquement pour le code et les valeurs saisissables."
     ],
     "donts": [
       "Don't utiliser de dégradés ni d'effets de lueur.",
       "Don't mettre d'ombre sur boutons, encarts ou tags.",
       "Don't colorer de grandes surfaces à la couleur d'un module.",
-      "Don't charger de police web ni de dépendance externe."
+      "Don't charger de police web ni de dépendance externe.",
+      "Don't présenter un contenu non cliquable sous forme de carte.",
+      "Don't transmettre une information par la seule couleur."
     ]
   }
 }
