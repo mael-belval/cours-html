@@ -371,6 +371,7 @@ nav a { display: block; padding: 0.75em 1em; }
       </figure>
       <Exercise name="bonus/synthese" id="exo-synthese"><Fragment slot="title">La page de l'atelier <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Page HTML sémantique, un seul <code>h1</code>, un <code>title</code>, un bouton d'appel à l'action coloré, un texte du bandeau lisible, aucun attribut <code>style</code>. Le tout responsive. Utilise l'onglet <em>CSS</em> pour le style.</p>
+        <p>Pour que la vérification retrouve tes éléments, donne ces classes : <code>logo</code> (le nom de l'atelier, dans l'en-tête), <code>bandeau</code> (la zone d'accroche avec le <code>h1</code> et un paragraphe), <code>cta</code> (le bouton d'appel à l'action), <code>cartes</code> (le conteneur) et <code>carte</code> (chacune des trois cartes). En-tête : logo à gauche, menu à droite sur grand écran ; cartes côte à côte sur grand écran, empilées sur téléphone.</p>
         <Playground id="bonus-synthese" html={`<!DOCTYPE html>
 <html lang="fr">
   <head>
@@ -400,6 +401,8 @@ nav a { display: block; padding: 0.75em 1em; }
 </body>
 
 header { display: flex; justify-content: space-between; align-items: center; }
+.bandeau { background: #1e3a8a; color: #fff; padding: 2rem 1rem; }
+.cta { display: inline-block; background: #f59e0b; color: #1f2937; padding: 0.6em 1.2em; border-radius: 6px; }
 .cartes { display: grid; gap: 1rem; }
 @media (min-width: 768px) { .cartes { grid-template-columns: repeat(3, 1fr); } }`} />
         </Disclosure>

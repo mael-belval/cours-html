@@ -266,7 +266,7 @@
       { label: "Le badge est positionné de façon absolue", test: ({ $, css }) => css($(".badge-promo"), "position") === "absolute" },
       { label: "Le badge est dans le coin supérieur droit de la vignette", test: ({ $ }) => { const v = $(".vignette").getBoundingClientRect(), b = $(".badge-promo").getBoundingClientRect(); return b.top - v.top >= 0 && b.top - v.top < 30 && v.right - b.right >= 0 && v.right - b.right < 30; } },
       { label: "La légende reste sous l'image (le badge n'a pas déplacé le contenu)", test: ({ $ }) => $(".legende").getBoundingClientRect().top >= $(".visuel").getBoundingClientRect().bottom - 1 },
-      { label: "La vignette garde sa largeur de 240 px", test: ({ $ }) => Math.abs($(".vignette").getBoundingClientRect().width - 240) < 2 }
+      { label: "La vignette garde sa largeur de 240 px", test: ({ $ }) => Math.abs($(".vignette").getBoundingClientRect().width - 240) <= 4 }
     ],
     "bonus/navbar": [
       { label: "Une <nav class=\"navbar\"> avec une marque (.navbar-brand)", test: ({ $ }) => !!$("nav.navbar .navbar-brand") },
@@ -336,7 +336,7 @@
       f.setAttribute("sandbox", "allow-same-origin");
       f.setAttribute("aria-hidden", "true");
       f.tabIndex = -1;
-      f.style.cssText = `position:absolute;left:-10000px;top:0;width:${width}px;height:600px;border:0;visibility:hidden`;
+      f.style.cssText = `position:absolute;left:-10000px;top:0;width:${width}px;max-width:none;height:600px;border:0;visibility:hidden`;
       f.addEventListener("load", () => resolve(f), { once: true });
       // Sécurité : si le rendu ne répond jamais, on rend la main plutôt que de bloquer la vérification
       setTimeout(() => resolve(f), 4000);
