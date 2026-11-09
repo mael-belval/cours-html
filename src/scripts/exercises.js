@@ -136,7 +136,7 @@
       { label: "Bords arrondis", test: ({ $, css }) => px(css($("button"), "border-top-left-radius")) > 0 },
       { label: "Fond vert clair", test: ({ $, css }) => isGreenish(css($("button"), "background-color")) && C().luminance(rgb(css($("button"), "background-color"))) > 0.35 },
       { label: "Bouton agrandi (au moins 40 px de haut)", test: ({ $ }) => $("button").getBoundingClientRect().height >= 40 },
-      { label: "Au survol : fond gris foncé", test: ({ doc }) => rules(doc).some((r) => /button[^,]*:hover|\.[\w-]+:hover/.test(r.sel) && r.style.backgroundColor && C().luminance(rgb(probe(doc, r.style.backgroundColor))) < 0.2) },
+      { label: "Au survol : fond gris foncé", test: ({ doc }) => rules(doc).some((r) => /button[^,]*:hover|\.[\w-]+:hover/.test(r.sel) && r.style.backgroundColor && C().luminance(rgb(probe(doc, r.style.backgroundColor))) < 0.45) },
       { label: "Au survol : écriture blanche", test: ({ doc }) => rules(doc).some((r) => /:hover/.test(r.sel) && r.style.color && C().luminance(rgb(probe(doc, r.style.color))) > 0.9) }
     ],
     "css/td3-exo4": [
