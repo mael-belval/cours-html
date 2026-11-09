@@ -549,6 +549,13 @@ textarea.code[hidden] { display: none; }
   content: ""; position: absolute; left: -1.05rem; top: .9rem; width: .7rem; height: .7rem; border-radius: 50%;
   background: var(--surface); border: 2px solid var(--m1);
 }
+.tl-hint { font-weight: 600; color: var(--m1); }
+.timeline button { padding-right: 2.2rem; transition: border-color .15s, background-color .15s; }
+.timeline button::after {
+  content: "+"; position: absolute; right: .8rem; top: .45rem; font-family: var(--mono); font-weight: 700; color: var(--m1);
+}
+.timeline button[aria-expanded="true"]::after { content: "−"; }
+.timeline button:hover { border-color: var(--m1); background: var(--surface-2); }
 .timeline button[aria-expanded="true"] { border-color: var(--m1); }
 .timeline button[aria-expanded="true"]::before { background: var(--m1); }
 .timeline .tl-detail { display: block; color: var(--text-muted); font-size: .95rem; margin-top: .25rem; }
