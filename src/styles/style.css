@@ -486,8 +486,7 @@ textarea.code[hidden] { display: none; }
 .exercise__checks li.fail { background: var(--ko-soft); }
 .exercise__checks li.fail::before { content: "✗"; color: var(--ko); font-weight: 700; }
 .exercise__footer { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.exercise__footer + details.disclosure,
-.exercise__footer + * { margin-top: 1.5rem; }
+.exercise__footer ~ details.disclosure { margin-top: 1.5rem; }
 .exercise__msg { font-weight: 600; }
 .exercise__msg.ok { color: var(--ok); }
 
