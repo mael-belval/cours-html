@@ -9,7 +9,7 @@
      data-id       → sauvegarde le brouillon dans le navigateur
      data-head     → HTML injecté dans le <head> de l'aperçu (ex : lien Bootstrap)
      data-stacked  → éditeur au-dessus de l'aperçu
-     data-height   → hauteur minimale (ex : "22rem")
+     data-height   → hauteur minimale, au moins 24rem (ex : "30rem")
    ========================================================================== */
 (function () {
   "use strict";
@@ -98,7 +98,7 @@
       ta.autocapitalize = "off";
       ta.setAttribute("autocomplete", "off");
       ta.value = values[lang];
-      if (root.dataset.height) ta.style.minHeight = root.dataset.height;
+      if (root.dataset.height) ta.style.minHeight = `max(24rem, ${root.dataset.height})`;
       panel.append(ta);
       editors.append(panel);
       textareas[lang] = ta;
@@ -165,7 +165,7 @@
     // allow-same-origin : nécessaire pour que les exercices puissent inspecter l'aperçu.
     // Pas de allow-scripts : le code de l'aperçu n'exécute pas de JavaScript.
     iframe.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-    if (root.dataset.height) iframe.style.minHeight = root.dataset.height;
+    if (root.dataset.height) iframe.style.minHeight = `max(24rem, ${root.dataset.height})`;
     preview.append(label, iframe);
 
     const body = document.createElement("div");

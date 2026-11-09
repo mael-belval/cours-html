@@ -318,6 +318,8 @@
     return out;
   }
 
+  const REF_WIDTH = 1000;
+
   // Rend un document dans une iframe invisible de largeur donnée (pour tester les media queries)
   function renderAt(srcdoc, width) {
     return new Promise((resolve) => {
@@ -389,15 +391,17 @@
       const current = ++runId;
       const ctx = makeCtx(doc, win);
       // Critères à une largeur donnée : rendu dans une iframe hors écran
-      const widths = [...new Set(checks.map((c) => c.width).filter(Boolean))];
+      // Sans largeur précisée, on valide sur une largeur de bureau fixe : l'aperçu visible
+      // peut être étroit (petit écran) et fausser les mesures de mise en page.
+      const widths = [...new Set(checks.map((c) => c.width || REF_WIDTH))];
       const frames = {};
       await Promise.all(widths.map((w) => renderAt(pg.iframe.srcdoc, w).then((f) => (frames[w] = f))));
       if (current !== runId) { Object.values(frames).forEach((f) => f.remove()); return; }
       let passed = 0;
       checks.forEach((c, i) => {
         let ok = false;
-        const f = c.width && frames[c.width];
-        try { ok = !!c.test(f ? makeCtx(f.contentDocument, f.contentWindow) : ctx); } catch (e) { ok = false; }
+        const f = frames[c.width || REF_WIDTH];
+        try { ok = !!c.test(f && f.contentDocument && f.contentDocument.body ? makeCtx(f.contentDocument, f.contentWindow) : ctx); } catch (e) { ok = false; }
         items[i].classList.toggle("pass", ok);
         items[i].classList.toggle("fail", !ok);
         if (ok) passed++;
