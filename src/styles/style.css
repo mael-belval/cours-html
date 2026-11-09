@@ -503,7 +503,9 @@ textarea.code[hidden] { display: none; }
 .quiz label.is-correct { border-color: var(--ok); background: var(--ok-soft); }
 .quiz label.is-wrong { border-color: var(--ko); background: var(--ko-soft); }
 .quiz .explain { font-size: .95rem; color: var(--text-muted); margin: .25rem 0 0; }
-.quiz__score { font-weight: 700; }
+.quiz__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.quiz__score { font-weight: 700; margin: 1rem 0 0; }
+.quiz__score:empty { margin: 0; }
 
 /* Checklist */
 .checklist { list-style: none; padding: 0; }
