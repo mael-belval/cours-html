@@ -20,13 +20,22 @@
   // Parcourt les règles CSS de l'aperçu (pour tester :hover, @media…)
   function rules(doc) {
     const out = [];
-    const walk = (list, media) => {
+    // `parent` : sélecteur de la règle englobante (CSS imbriqué : `button { &:hover {} }` → `button:hover`)
+    const walk = (list, media, parent) => {
       [...list].forEach((r) => {
-        if (r.cssRules && r.media) walk(r.cssRules, r.media.mediaText);
-        else if (r.selectorText) out.push({ sel: r.selectorText, style: r.style, media });
+        if (r.cssRules && r.media) walk(r.cssRules, r.media.mediaText, parent);
+        else if (r.selectorText) {
+          let sel = r.selectorText;
+          if (parent) sel = sel.includes("&") ? sel.replace(/&/g, parent) : parent + " " + sel;
+          out.push({ sel, style: r.style, media });
+          if (r.cssRules && r.cssRules.length) walk(r.cssRules, media, sel);
+        } else if (r.style && parent) {
+          // déclarations nues dans un @media imbriqué : elles s'appliquent au parent
+          out.push({ sel: parent, style: r.style, media });
+        }
       });
     };
-    [...doc.styleSheets].forEach((s) => { try { walk(s.cssRules, null); } catch (e) { /* feuille externe */ } });
+    [...doc.styleSheets].forEach((s) => { try { walk(s.cssRules, null, ""); } catch (e) { /* feuille externe */ } });
     return out;
   }
 
