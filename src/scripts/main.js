@@ -305,6 +305,9 @@
         const open = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!open));
       });
+      // Confort souris : la date placée juste avant le bouton déplie aussi l'entrée (le bouton reste la cible clavier / lecteur d'écran).
+      const date = btn.previousElementSibling;
+      if (date && date.matches("time")) date.addEventListener("click", () => btn.click());
     });
   }
 

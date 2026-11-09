@@ -549,6 +549,9 @@ textarea.code[hidden] { display: none; }
   content: ""; position: absolute; left: -1.05rem; top: .9rem; width: .7rem; height: .7rem; border-radius: 50%;
   background: var(--surface); border: 2px solid var(--m1);
 }
+.timeline time { cursor: pointer; }
+.timeline li:hover time { text-decoration: underline; text-underline-offset: .25em; }
+.timeline li:hover button { border-color: var(--m1); background: var(--surface-2); }
 .tl-hint { font-weight: 600; color: var(--m1); }
 .timeline button { padding-right: 2.2rem; transition: border-color .15s, background-color .15s; }
 .timeline button::after {
