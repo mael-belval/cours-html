@@ -16,6 +16,7 @@ function init(root) {
   const codes = { html: $('[data-code="html"]'), css: $('[data-code="css"]') };
   const tabs = root.querySelectorAll("[data-tab]");
   const viewport = $(".build__viewport");
+  const scroller = $("[data-scroll]");
   const page = $("[data-page]");
   const inspect = $("[data-inspect]");
   const inspectLabel = inspect.querySelector("span");
@@ -49,7 +50,7 @@ function init(root) {
   // ---- Coloration syntaxique (lignes simples, écrites pour cette démo) ----
   function htmlTokens(line) {
     const out = [];
-    const re = /<\/?[a-z0-9]+|\s[a-z-]+(?==)|=|"[^"]*"|\/?>|[^<>="]+/g;
+    const re = /<[\/!]?[a-zA-Z0-9]+|\s[a-z-]+(?==)|=|"[^"]*"|\/?>|[^<>="]+/g;
     for (const [t] of line.matchAll(re)) {
       const cls = t[0] === "<" || t[0] === ">" || t === "/>" ? "tag"
         : t[0] === '"' ? "str"
@@ -118,7 +119,7 @@ function init(root) {
 
   // ---- Mise à l'échelle de l'aperçu ----
   function fit() {
-    const avail = viewport.clientWidth;
+    const avail = scroller.clientWidth;
     if (!avail) return;
     wide = Math.round(Math.min(760, Math.max(560, avail / 0.8)));
     z = avail / wide;
@@ -183,6 +184,15 @@ function init(root) {
     if (c && !keepCursor) c.target = el;
     inspected = el;
     inspect.classList.add("is-on");
+    follow(el);
+  }
+  // Pendant l'animation, la mini-page défile pour garder l'élément en cours visible
+  function follow(el) {
+    if (!playing || el === page) return;
+    const v = scroller.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.bottom > v.bottom - 8) scroller.scrollBy({ top: r.bottom - v.bottom + 16, behavior: reduce.matches ? "auto" : "smooth" });
+    else if (r.top < v.top) scroller.scrollBy({ top: r.top - v.top - 8, behavior: reduce.matches ? "auto" : "smooth" });
   }
 
   // ---- FLIP : les éléments déplacés par un changement glissent vers leur nouvelle place ----
@@ -208,6 +218,7 @@ function init(root) {
     codes.html.textContent = "";
     codes.css.textContent = "";
     log.textContent = "";
+    scroller.scrollTop = 0;
     page.classList.remove(...steps, "is-narrow");
     page.querySelectorAll("[data-el]").forEach((e) => e.classList.remove("is-on"));
     setTab("html");
@@ -256,7 +267,15 @@ function init(root) {
       const pre = codes[lang];
       pre.append(caret);
       for (const line of data[lang]) {
+        // On suit la frappe, sauf si l'étudiant a fait défiler le code vers le haut
+        const stick = pre.scrollHeight - pre.scrollTop - pre.clientHeight < 60;
         if (line.at) point(elOf(line.at));
+        if (line.fixed) {
+          tokenize[lang](line.t).forEach(([cls, text]) => pre.insertBefore(span(cls, text), caret));
+          pre.insertBefore(document.createTextNode("\n"), caret);
+          if (stick) pre.scrollTop = pre.scrollHeight;
+          continue;
+        }
         for (const [cls, text] of tokenize[lang](line.t)) {
           const s = span(cls, "");
           pre.insertBefore(s, caret);
@@ -268,7 +287,7 @@ function init(root) {
         }
         if (line.on || line.act) await apply(line);
         pre.insertBefore(document.createTextNode("\n"), caret);
-        pre.scrollTop = pre.scrollHeight;
+        if (stick) pre.scrollTop = pre.scrollHeight;
         await wait(line.on ? 120 : 40);
       }
       caret.remove();
@@ -325,7 +344,12 @@ function init(root) {
   }
 
   button.addEventListener("click", () => (playing ? finish() : play()));
-  new ResizeObserver(fit).observe(viewport);
+  // Les onglets sont cliquables : choisir un fichier interrompt l'animation et l'affiche en entier
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    if (playing) finish();
+    setTab(t.dataset.tab);
+  }));
+  new ResizeObserver(fit).observe(scroller);
 
   if (reduce.matches) finish();
   else play();

@@ -6,9 +6,22 @@
 // prefers-reduced-motion, l'état final s'affiche directement.
 // `on` : élément révélé (HTML) ou classe ajoutée à l'aperçu (CSS) quand la ligne est tapée.
 // `at` : élément que pointe le curseur pendant la règle. `act` : action spéciale.
-interface Line { t: string; on?: string; at?: string; act?: string }
+// `fixed` : ligne pré-remplie (squelette HTML5, comme le ferait html:5 d'Emmet), affichée sans être tapée.
+interface Line { t: string; on?: string; at?: string; act?: string; fixed?: boolean }
 
-const html: Line[] = [
+const skeleton: Line[] = [
+  { t: '<!DOCTYPE html>', fixed: true },
+  { t: '<html lang="fr">', fixed: true },
+  { t: '<head>', fixed: true },
+  { t: '  <meta charset="UTF-8">', fixed: true },
+  { t: '  <meta name="viewport" content="width=device-width, initial-scale=1.0">', fixed: true },
+  { t: '  <title>Mon portfolio</title>', fixed: true },
+  { t: '  <link rel="stylesheet" href="style.css">', fixed: true },
+  { t: '</head>', fixed: true },
+  { t: '<body>', fixed: true },
+];
+
+const body: Line[] = [
   { t: '<header>', on: 'header' },
   { t: '  <h1>Mon portfolio</h1>', on: 'h1' },
   { t: '  <nav>', on: 'nav' },
@@ -25,6 +38,13 @@ const html: Line[] = [
   { t: '  </section>' },
   { t: '  <a class="btn" href="#contact">Me contacter</a>', on: 'btn' },
   { t: '</main>' },
+];
+
+const html: Line[] = [
+  ...skeleton,
+  ...body.map((l) => ({ ...l, t: '  ' + l.t })),
+  { t: '</body>' },
+  { t: '</html>' },
 ];
 
 const css: Line[] = [
@@ -80,11 +100,11 @@ const cursors = [
 ---
 <figure class="build" data-build>
   <script is:inline type="application/json" data-build-script set:html={JSON.stringify({ html, css })}></script>
-  <div class="build__stage" inert>
+  <div class="build__stage">
     <div class="build__editor">
       <div class="build__tabs">
-        <span class="build__tab is-active" data-tab="html" style="--tab-c: var(--m2)">index.html</span>
-        <span class="build__tab" data-tab="css" style="--tab-c: var(--m3)">style.css</span>
+        <button type="button" class="build__tab is-active" data-tab="html" style="--tab-c: var(--m2)">index.html</button>
+        <button type="button" class="build__tab" data-tab="css" style="--tab-c: var(--m3)">style.css</button>
       </div>
       <pre class="build__code" data-code="html">{html.map((l) => l.t).join('\n')}</pre>
       <pre class="build__code" data-code="css" hidden>{css.map((l) => l.t).join('\n')}</pre>
@@ -96,12 +116,13 @@ const cursors = [
         <span class="build__size" data-size></span>
       </div>
       <div class="build__viewport">
-        <div class={`bp ${allSteps}`} data-page>
+        <div class="build__scroll" data-scroll tabindex="0" role="region" aria-label="Aperçu de la page, défilable">
+        <div class={`bp ${allSteps}`} data-page aria-hidden="true">
           <header data-el="header">
             <h1 data-el="h1" data-flip>Mon portfolio</h1>
             <nav data-el="nav">
-              <a href="#projets" data-el="lien1" data-flip>Projets</a>{' '}
-              <a href="#contact" data-el="lien2" data-flip>Contact</a>
+              <a href="#projets" tabindex="-1" data-el="lien1" data-flip>Projets</a>{' '}
+              <a href="#contact" tabindex="-1" data-el="lien2" data-flip>Contact</a>
             </nav>
           </header>
           <main data-el="main">
@@ -111,8 +132,9 @@ const cursors = [
               <article data-el="c2" data-flip><h3>Blog</h3><p>CSS</p></article>
               <article data-el="c3" data-flip><h3>Quiz</h3><p>JS</p></article>
             </section>
-            <a class="btn" href="#contact" data-el="btn" data-flip>Me contacter</a>
+            <a class="btn" href="#contact" tabindex="-1" data-el="btn" data-flip>Me contacter</a>
           </main>
+        </div>
         </div>
         <div class="build__inspect" data-inspect><span></span></div>
         {cursors.map((c) => (
@@ -123,7 +145,7 @@ const cursors = [
         ))}
       </div>
     </div>
-    <ol class="build__log" data-log>
+    <ol class="build__log" data-log inert>
       <li>GET /index.html <b>200 OK</b></li>
       <li>GET /style.css <b>200 OK</b></li>
       <li>Rendu terminé : la page est prête.</li>

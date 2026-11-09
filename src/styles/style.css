@@ -851,10 +851,11 @@ dd { margin: 0 0 0 1.25rem; color: var(--text-muted); }
   display: flex; align-items: center; flex: none; min-height: 2.4rem;
   border-bottom: 1px solid var(--border); font: .75rem var(--mono); color: var(--text-muted);
 }
-.build__tab { align-self: stretch; display: flex; align-items: center; padding: 0 .9rem; border-right: 1px solid var(--border); }
+.build__tab { align-self: stretch; display: flex; align-items: center; padding: 0 .9rem; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.build__tab:hover { color: var(--text); }
 .build__tab.is-active { background: var(--surface); color: var(--text); box-shadow: inset 0 2px 0 var(--tab-c); }
 .build__code {
-  flex: 1; min-height: 0; margin: 0; padding: .75rem .9rem; overflow: hidden;
+  flex: 1; min-height: 0; margin: 0; padding: .75rem .9rem; overflow: auto;
   background: none; border: 0; border-radius: 0;
   font: .76rem/1.65 var(--mono); color: var(--text); white-space: pre; tab-size: 2;
 }
@@ -882,6 +883,11 @@ dd { margin: 0 0 0 1.25rem; color: var(--text-muted); }
   position: relative; flex: 1; min-height: 0; overflow: hidden;
   background: radial-gradient(circle, var(--border) 1px, transparent 1.4px) 0 0 / 14px 14px, var(--surface-2);
 }
+/* Zone défilante de l'aperçu : les curseurs et l'inspecteur restent dans .build__viewport, qui ne défile pas */
+.build__scroll { position: absolute; inset: 0; overflow: auto; }
+.build__scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* La mini-page est une illustration : ses liens ne mènent nulle part */
+.build .bp a { pointer-events: none; }
 /* La mini-page : rendu « navigateur » brut (styles par défaut), puis les étapes s-* ajoutées une à une */
 .bp {
   box-sizing: border-box; width: var(--vw, 100%); min-height: 100%; margin-inline: auto; padding: 8px;
