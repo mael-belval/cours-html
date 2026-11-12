@@ -50,7 +50,7 @@ const html: Line[] = [
 const css: Line[] = [
   { t: 'body {', at: 'page' },
   { t: '  font-family: system-ui;', on: 's-font' },
-  { t: '  color: #1d1d1f;', on: 's-color' },
+  { t: '  color: #14202b;', on: 's-color' },
   { t: '}' },
   { t: 'header {', at: 'header' },
   { t: '  display: flex;', on: 's-flex' },
@@ -69,13 +69,13 @@ const css: Line[] = [
   { t: '}' },
   { t: 'article {', at: 'c1' },
   { t: '  padding: 1rem;', on: 's-pad' },
-  { t: '  background: #f2f0ea;', on: 's-bg' },
+  { t: '  background: #e8ecf0;', on: 's-bg' },
   { t: '  border-radius: 10px;', on: 's-radius' },
   { t: '}' },
   { t: '.btn {', at: 'btn' },
   { t: '  display: inline-block;', on: 's-btn-display' },
   { t: '  padding: .6rem 1.2rem;', on: 's-btn-pad' },
-  { t: '  background: #0b57d0;', on: 's-btn-bg' },
+  { t: '  background: #0b6278;', on: 's-btn-bg' },
   { t: '  color: #fff;', on: 's-btn-color' },
   { t: '  border-radius: 6px;', on: 's-btn-radius' },
   { t: '  text-decoration: none;', on: 's-btn-deco' },
@@ -93,9 +93,9 @@ const css: Line[] = [
 
 const allSteps = css.map((l) => l.on).filter(Boolean).join(' ');
 const cursors = [
-  { id: 'html', label: 'HTML', color: 'var(--m2)' },
-  { id: 'css', label: 'CSS', color: 'var(--m3)' },
-  { id: 'resp', label: 'Responsive', color: 'var(--m6)' },
+  { id: 'html', label: 'HTML', color: 'var(--accent)' },
+  { id: 'css', label: 'CSS', color: 'var(--note)' },
+  { id: 'resp', label: 'Responsive', color: 'var(--ok)' },
 ];
 ---
 <figure class="build" data-build>
@@ -103,8 +103,8 @@ const cursors = [
   <div class="build__stage">
     <div class="build__editor">
       <div class="build__tabs">
-        <button type="button" class="build__tab is-active" data-tab="html" style="--tab-c: var(--m2)">index.html</button>
-        <button type="button" class="build__tab" data-tab="css" style="--tab-c: var(--m3)">style.css</button>
+        <button type="button" class="build__tab is-active" data-tab="html" style="--tab-c: var(--text)">index.html</button>
+        <button type="button" class="build__tab" data-tab="css" style="--tab-c: var(--text)">style.css</button>
       </div>
       <pre class="build__code" data-code="html">{html.map((l) => l.t).join('\n')}</pre>
       <pre class="build__code" data-code="css" hidden>{css.map((l) => l.t).join('\n')}</pre>

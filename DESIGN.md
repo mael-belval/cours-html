@@ -1,270 +1,346 @@
 ---
 name: R1.02 Internet et Web
-description: Site compagnon de cours BUT1, sobre et studieux, façon cahier de TD.
+description: Site compagnon de cours BUT1 qui se montre lui-même, façon planche annotée.
 colors:
-  paper: "#fbfaf7"
+  bg: "#f3f5f7"
   surface: "#ffffff"
-  surface-2: "#f2f0ea"
-  ink: "#1d1d1f"
-  ink-muted: "#5b5b63"
-  rule: "#dedad0"
-  code-bg: "#f4f2ec"
-  accent: "#0b57d0"
-  accent-soft: "#e3ecfb"
-  ok: "#17703a"
-  ok-soft: "#e1f3e7"
+  surface-2: "#e8ecf0"
+  text: "#14202b"
+  text-muted: "#4d5c6a"
+  border: "#cfd7de"
+  code-bg: "#e9edf1"
+  bx-margin: "#f9cc9d"
+  bx-border: "#fddd9b"
+  bx-padding: "#c3d08b"
+  bx-content: "#8cb6c0"
+  accent: "#0b6278"
+  accent-soft: "#d9e9ee"
+  accent-text: "#ffffff"
+  ok: "#4a6410"
+  ok-soft: "#e7edd0"
+  warn: "#775600"
+  warn-soft: "#fcefc6"
+  note: "#96470a"
+  note-soft: "#fbe6cf"
   ko: "#b3261e"
   ko-soft: "#fbe5e3"
-  warn: "#8a5a00"
-  warn-soft: "#fdf1d6"
-  mod-internet: "#077291"
-  mod-html: "#a94e00"
-  mod-css: "#ab3d8d"
-  mod-layout: "#7e4fbf"
-  mod-bootstrap: "#816501"
-  mod-responsive: "#077567"
-  mod-a11y: "#bd3743"
-  mod-seo: "#4b7403"
-  paper-dark: "#141417"
-  surface-dark: "#1c1c21"
-  surface-2-dark: "#26262c"
-  ink-dark: "#ececf0"
-  ink-muted-dark: "#a6a6b0"
-  rule-dark: "#36363e"
-  accent-dark: "#8ab4f8"
-  accent-soft-dark: "#1f2a3d"
+  m1: "#077291"
+  m2: "#a94e00"
+  m3: "#ab3d8d"
+  m4: "#7e4fbf"
+  m5: "#816501"
+  m6: "#077567"
+  m7: "#bd3743"
+  m8: "#4b7403"
+  bg-dark: "#10171d"
+  surface-dark: "#17212a"
+  surface-2-dark: "#1f2c37"
+  text-dark: "#e6ecf1"
+  text-muted-dark: "#a3b3c1"
+  border-dark: "#2e3d4a"
+  code-bg-dark: "#1a2630"
+  accent-dark: "#84cbdb"
+  accent-soft-dark: "#16323b"
+  accent-text-dark: "#06202a"
+  ok-dark: "#b9cf70"
+  ok-soft-dark: "#263214"
+  warn-dark: "#f0cf72"
+  warn-soft-dark: "#3a3010"
+  note-dark: "#f2b27a"
+  note-soft-dark: "#3a2613"
+  ko-dark: "#f2b8b5"
+  ko-soft-dark: "#3a1c1b"
 typography:
   display:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
-    fontSize: "clamp(2rem, 4vw + 1rem, 2.9rem)"
+    fontFamily: "'Bricolage Grotesque', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(2.2rem, 4.5vw + 1rem, 3.6rem)"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.015em"
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
-    fontSize: "1.7rem"
+    fontFamily: "'Bricolage Grotesque', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "1.8rem"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  title-display:
+    fontFamily: "'Bricolage Grotesque', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
   title:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.2rem"
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "1.15rem"
     fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.2
+  lead:
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.5
   body:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "0.8rem"
     fontWeight: 700
-    letterSpacing: "0.06em"
+    letterSpacing: "0em"
   code:
-    fontFamily: "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace"
+    fontFamily: "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace"
     fontSize: "0.9em"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  xs: "4px"
-  sm: "6px"
-  md: "10px"
-  pill: "99px"
+  sm: "3px"
+  md: "4px"
 spacing:
   xs: "0.25rem"
   sm: "0.5rem"
   md: "1rem"
-  lg: "2rem"
+  lg: "1.5rem"
+  xl: "2.5rem"
+  section: "3rem"
 components:
   button:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
     padding: "0.45rem 1rem"
     height: "2.5rem"
+  button-hover:
+    backgroundColor: "{colors.surface-2}"
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.md}"
     padding: "0.45rem 1rem"
     height: "2.5rem"
+  button-primary-hover:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-text}"
+  inspect-toggle:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: "0 0.65rem"
+    height: "2.5rem"
+  inspect-toggle-pressed:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.bg}"
+  callout:
+    textColor: "{colors.text}"
+    padding: "0.7rem 0 0"
+  exercise:
+    textColor: "{colors.text}"
+    padding: "1.25rem 0 0"
   card:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.text}"
     rounded: "{rounded.md}"
-    padding: "1.25rem"
-  callout:
+    padding: "1.1rem 1.25rem"
+  playground:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "0.9rem 1.1rem"
-  tag:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.pill}"
-    padding: "0.1rem 0.5rem"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
   menu-modules:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.text}"
     rounded: "{rounded.md}"
     padding: "0.35rem"
-  resume-band:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "1rem 1.25rem"
+  sommaire-row:
+    textColor: "{colors.text}"
+    padding: "1rem 0"
+  pager:
+    textColor: "{colors.text}"
+    typography: "{typography.title-display}"
+    padding: "1rem 0 0"
+  inspect-panel:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.text-dark}"
+    padding: "0.6rem 1rem"
 ---
 
 # Design System: R1.02 Internet et Web
 
 ## Overview
 
-**Creative North Star: "Le Cahier de TD"**
+**Creative North Star: "La Planche annotée"**
 
-Une page claire sur papier chaud, où le cours se lit comme un cahier annoté : encarts à filet coloré, étiquettes de section, exercices bordés de vert. Le site est un outil de lecture et de manipulation pour des étudiants de BUT1 ; le contenu et les éditeurs passent avant l'ornement. L'ambiance est sobre et studieuse : un seul bleu d'accent, très peu d'effets, aucune décoration gratuite.
+Le site est son propre spécimen : chaque page montre de quoi elle est faite. Un bouton « Inspecter », présent dans l'en-tête de toutes les pages, dessine la marge, la bordure, le padding et le contenu de l'élément survolé ou focalisé, avec son nom de balise et ses dimensions, comme le fait l'inspecteur du navigateur. Les couleurs de l'interface sont celles de ce schéma : le cours sur le box model se lit dans la page qui l'enseigne.
 
-Chaque module a sa couleur d'intercalaire (bleu, orange, violet, teal…), utilisée en filet ou en étiquette, jamais en aplat de page. Le thème sombre est une déclinaison complète de la même logique, pas une inversion automatique.
+Le reste se tait pour laisser lire : papier froid, encre bleu-noir, filets fins, coins de 4px, aucune ombre hors du menu déroulant. Deux rythmes cohabitent : une colonne de lecture étroite et calme, et des zones d'atelier (exercice, éditeur, démo) plus larges, repérables d'un coup d'œil. Les notes sortent dans la marge droite quand l'écran le permet.
+
+Le système refuse le gabarit « site de documentation » : pas de grille de cartes en accueil, pas de pastilles, pas d'encarts à filet gauche coloré, pas de surtitre au-dessus des titres. Le thème sombre est une déclinaison complète des mêmes rôles, pas une inversion.
 
 **Key Characteristics:**
-- Fond crème (#fbfaf7) et surfaces blanches séparées par des filets 1px.
-- Titres h1/h2 en serif de livre, texte et interface en sans-serif système, code en monospace ; aucune police web.
-- Colonne de lecture étroite (46rem) avec sommaire latéral collant au-delà de 62rem.
-- Ombre ambiante légère réservée aux cartes, démos et éditeurs.
-- Accessibilité intégrée : focus visible 3px, lien d'évitement, `prefers-reduced-motion`.
+- Mode Inspecter sur chaque page : la signature du site.
+- Quatre couleurs du box model, chacune avec un seul travail ; rouge pour l'erreur seulement.
+- Titres et chiffres en Bricolage Grotesque auto-hébergée, texte en pile système, monospace pour le code et les balises.
+- Colonne de 44rem, rail gauche de 13rem, marge droite de 15rem à partir de 84rem.
+- Filets fins au lieu de boîtes ; une seule ombre, sur le menu Modules.
+- Thèmes clair et sombre complets, contrastes de texte au niveau AA, focus visible, `prefers-reduced-motion` respecté.
 
 ## Colors
 
-Palette crème et encre avec un bleu d'accent unique, complétée par des couleurs sémantiques et huit couleurs de module.
+Papier froid et encre bleu-noir, plus les quatre teintes que l'inspecteur du navigateur donne au box model, chacune déclinée en une encre lisible qui porte un rôle.
 
 ### Primary
-- **Bleu Cahier** (#0b57d0, clair / #8ab4f8, sombre) : liens, bouton principal, état actif de la navigation, focus. Seul accent global.
+- **Bleu de contenu** (`accent`, clair / `accent-dark`, sombre) : l'action. Liens, focus, survol du bouton principal et des liens du pager, numéros des étapes, étiquette « Démo », curseur et contrôles de formulaire. Teinte de zone : `bx-content`, aussi utilisée pour la sélection de texte.
 
 ### Secondary
-- **Vert Validé** (#17703a) : exercices, critères réussis, progression.
-- **Rouge Erreur** (#b3261e) : critères échoués, réponses fausses.
-- **Ambre Avertissement** (#8a5a00) : encarts « Pour aller plus loin » et bonus.
+- **Vert de padding** (`ok`, zone `bx-padding`) : l'exercice et le validé. Filet d'ouverture des exercices (`bx-padding`, qui passe à `ok` une fois l'exercice réussi), critères réussis, jauges, progression entamée, étiquette « Exercice ».
+- **Jaune de bordure** (`warn`, zone `bx-border`) : mises en garde et bonus. Notes « attention » et « pour aller plus loin », étiquette « Bonus », bandeau sans JavaScript.
+- **Orange de marge** (`note`, zone `bx-margin`) : ce qui s'écrit en marge. Notes « astuce », annotations de balises et contour de focus en mode Inspecter.
+
+### Tertiary
+- **Rouge d'erreur** (`ko`, fond `ko-soft`) : critères échoués et réponses fausses, rien d'autre.
 
 ### Neutral
-- **Papier Crème** (#fbfaf7) : fond de page.
-- **Blanc Feuille** (#ffffff) : cartes, exercices, éditeurs.
-- **Sable Léger** (#f2f0ea) : fonds secondaires, en-têtes de tableau, barre d'onglets.
-- **Encre** (#1d1d1f) / **Encre Atténuée** (#5b5b63) : texte et métadonnées.
-- **Filet Sable** (#dedad0) : toutes les bordures.
-- **Code Crème** (#f4f2ec) : fond du code.
+- **Papier froid** (`bg`) : fond de page, de l'en-tête et du menu mobile.
+- **Blanc de feuille** (`surface`) : boutons, encadrés, éditeurs, démos, menu Modules.
+- **Gris d'ardoise clair** (`surface-2`) : survols, barre d'onglets, piste des jauges.
+- **Encre bleu-noir** (`text`) : texte, bouton principal, filets forts de 2px, état courant de la navigation.
+- **Encre atténuée** (`text-muted`) : métadonnées, numéros, sommaire inactif.
+- **Filet** (`border`) : tous les filets de 1px.
+- **Fond de code** (`code-bg`) : code en ligne, blocs, zone de saisie des éditeurs.
 
-### Modules
-Huit couleurs d'intercalaire, une par module, de teintes OKLCH espacées d'au moins 35° : Internet **Cyan** (#077291), HTML **Orange brûlé** (#a94e00), CSS **Magenta** (#ab3d8d), Mise en page **Violet** (#7e4fbf), Bootstrap **Or** (#816501), Responsive **Teal** (#077567), Accessibilité **Rouge brique** (#bd3743), SEO **Lime** (#4b7403). Toutes tiennent 4,6:1 au moins sur les fonds du site. Le bleu reste réservé à l'action, aucun module n'a la teinte des liens. Les cartes transversales (Exercices bonus, Bonnes pratiques) prennent l'encre atténuée : l'ambre signifie « avertissement » et n'identifie plus aucun module.
-
-En thème sombre, chaque module passe à une variante claire de même teinte : #29c9fa, #fe9b61, #f292d3, #c4a4fe, #dab33a, #0fd4bb, #ff9595, #99c965 (8,6:1 au moins sur les surfaces sombres).
+### Teintes de série
+Huit teintes `m1` à `m8` (Internet, HTML, CSS, Mise en page, Bootstrap, Responsive, Accessibilité, SEO), avec leurs variantes claires en thème sombre. Elles colorent l'intérieur des démos (boîtes, barres, colonnes, frise) et rien d'autre.
 
 ### Thème sombre
-Déclinaison complète, pas une inversion. **Papier de nuit** (#141417) pour le fond, **Surface de nuit** (#1c1c21) pour cartes et éditeurs, **Sable de nuit** (#26262c) pour les fonds secondaires, **Encre claire** (#ececf0) et **Encre claire atténuée** (#a6a6b0) pour le texte, **Filet de nuit** (#36363e) pour les bordures. L'accent devient un **Bleu Cahier clair** (#8ab4f8) sur fond doux (#1f2a3d) ; les couleurs sémantiques et de module sont éclaircies pour rester au-dessus de 4,5:1 (contrastes mesurés entre 6,8:1 et 15,6:1).
+Mêmes rôles, valeurs propres (clés `-dark`) : fond `bg-dark`, surfaces `surface-dark` et `surface-2-dark`, texte `text-dark` et `text-muted-dark`, filets `border-dark`. Les quatre encres de rôle et le rouge s'éclaircissent, le texte posé sur l'accent devient sombre (`accent-text-dark`), l'interlignage passe de 1.65 à 1.72. Les teintes de zone `bx-*` ne changent pas. Contrastes de texte calculés sur les valeurs du code : 5,4:1 au minimum en clair, 6,6:1 au minimum en sombre.
 
 ### Named Rules
-**The One Voice Rule.** Le bleu Cahier est le seul accent global. Les couleurs de module n'apparaissent qu'en filet, étiquette ou titre de section, jamais en grand aplat.
+**The One Job Rule.** Chaque couleur du box model a un seul travail : bleu de contenu pour l'action, vert de padding pour l'exercice et le validé, jaune de bordure pour la mise en garde et le bonus, orange de marge pour ce qui s'écrit en marge. Le rouge ne sert qu'à l'erreur.
 
-**The Paired Soft Rule.** Chaque couleur sémantique a un fond doux associé (`-soft`). Le texte coloré se pose sur son fond doux, jamais sur un fond arbitraire, pour tenir le contraste AA.
+**The Series Only Rule.** Les huit teintes `m1` à `m8` sont des couleurs de série pour l'intérieur des démos. Elles n'identifient plus un module et n'apparaissent jamais dans l'interface.
+
+**The Paired Soft Rule.** Un fond teinté de rôle porte le texte courant ou l'encre du même rôle : `ok-soft` et `ko-soft` pour les critères et les réponses de quiz, `warn-soft` pour le bandeau sans JavaScript. Jamais une encre de rôle sur le fond doux d'un autre rôle.
 
 ## Typography
 
-**Display Font:** serif de livre déjà installé sur chaque système (Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia).
-**Body Font:** pile système (`system-ui`, Segoe UI, Roboto, Helvetica Neue, Arial).
-**Label/Mono Font:** `ui-monospace` (Cascadia Code, SF Mono, Consolas).
+**Display Font:** Bricolage Grotesque variable (graisses 200 à 800), servie par le site depuis `public/fonts/` sous licence SIL OFL, préchargée, `font-display: swap` ; repli Segoe UI Variable Display, Segoe UI, system-ui.
+**Body Font:** pile système (system-ui, Segoe UI, Roboto, Helvetica Neue, Arial).
+**Label/Mono Font:** ui-monospace (Cascadia Code, SF Mono, Consolas, Liberation Mono).
 
-**Character:** un manuel bien tenu : titres en serif de livre, interface et texte courant neutres. Aucune police web chargée : le site reste léger et fonctionne hors ligne ; le serif change d'un système à l'autre, la hiérarchie ne dépend pas de ses formes.
+**Character:** une grotesque à caractère, serrée et grasse, pour tout ce qui titre ou numérote ; une pile système neutre pour tout ce qui se lit. Une seule police chargée, par le site lui-même.
 
 ### Hierarchy
-- **Display** (serif, 700, clamp(2rem, 4vw + 1rem, 2.9rem), 1.25) : titre de page, interlettrage -0.015em.
-- **Headline** (serif, 700, 1.7rem, 1.25) : titres de section h2.
-- **Title** (700, 1.2rem, 1.25) : sous-sections h3, titres de cartes (1.1rem).
-- **Body** (400, 1.0625rem, 1.65 en clair et 1.72 en sombre) : texte courant, colonne de 46rem soit environ 65-75 caractères, retours à la ligne `pretty`.
-- **Label** (700, 0.8rem, +0.06em, majuscules) : étiquettes de section (`eyebrow`, `section-kind`).
-- **Code** (400, 0.9em, 1.5) : code en ligne, blocs, éditeurs, boutons d'onglet.
-- **Interface** (0.95rem, 0.9rem, 0.85rem) : navigation, boutons, cartes, sommaire, légendes de démo, du plus important au plus discret.
-- **Petit** (0.75rem à 0.8rem) : tags, pastilles, compteurs. En dessous (0.65-0.7rem), seulement du décor masqué aux lecteurs d'écran (règle de démo, étiquette « Aperçu »).
+- **Display** (Bricolage 700, clamp(2.2rem, 4.5vw + 1rem, 3.6rem), 1.05, -0.03em) : h1 de page. Le numéro de module le précède à la même taille, en 800 et en encre atténuée, suivi d'un point. Sur l'accueil : clamp(2.6rem, 6vw + 1rem, 5rem), 14ch au plus.
+- **Headline** (Bricolage 700, 1.8rem, 1.2, -0.02em) : h2 de section.
+- **Title-display** (Bricolage 700, 1.35rem, 1.2, -0.015em) : titres d'exercice et liens du pager. Les lignes du sommaire d'accueil montent à 1.6rem (numéro en 800).
+- **Title** (système 700, 1.15rem, 1.2) : h3 courants.
+- **Lead** (système 400, 1.25rem, 1.5) : chapô sous le h1.
+- **Body** (système 400, 1.0625rem, 1.65 en clair et 1.72 en sombre) : texte courant dans la colonne de 44rem, coupures `pretty`, titres `balance`.
+- **Label** (système 700, 0.8rem, sans capitales ni interlettrage) : nature d'une section, posée après le titre et précédée d'un point médian.
+- **Code** (monospace 400, 0.9em, 1.5) : code en ligne, blocs, éditeurs, onglets d'éditeur.
+- **Interface** (0.95rem, 0.9rem, 0.85rem) : navigation et boutons, rail et pied de page, métadonnées. Notes en marge : 0.875rem, 1.5.
 
 ### Named Rules
-**The Serif Heads Rule.** Le serif est réservé aux titres h1 et h2. Les h3, titres de cartes, étiquettes et boutons restent en sans-serif : c'est l'interface, pas le texte.
+**The One Hosted Font Rule.** Une seule police est chargée, et c'est le site qui la sert : aucune requête externe. Bricolage Grotesque titre et numérote (h1, h2, numéros, sommaire d'accueil, pager, titres d'exercice, marque) ; elle ne compose jamais de texte courant.
 
-**The Tabular Figures Rule.** Les nombres qui changent (compteurs, jauges, ratios, numéros de module) s'affichent en chiffres tabulaires.
+**The Honest Mono Rule.** Le monospace désigne le code et les noms de balises : blocs, éditeurs, onglets de fichier, étiquettes de l'inspecteur, logo `</>`. Jamais une étiquette d'interface.
 
-**The Honest Mono Rule.** Le monospace désigne uniquement ce qui se tape : code, noms de fichiers, valeurs, onglets d'éditeur.
+**The Tabular Figures Rule.** Les nombres qui changent ou s'alignent (compteurs, progression, numéros de module et de sommaire) sont en chiffres tabulaires.
 
 ## Layout
 
-Colonne de lecture centrée (`--content` 46rem) dans un conteneur de 72rem. Au-delà de 62rem, les pages de cours ajoutent un sommaire de 14rem, collant à 5rem du haut. En dessous, le sommaire devient une carte statique. Les grilles de cartes utilisent `repeat(auto-fill, minmax(16rem, 1fr))`. Le rythme vertical repose sur des marges de 1 à 2rem ; les titres h2 de module ajoutent un filet supérieur et 2rem de padding. La navigation passe en menu repliable sous 60rem. Les éditeurs passent de deux colonnes à une colonne sous 52rem.
+Conteneur de 80rem, marges latérales de 1rem. Sous 62rem, tout tient en une colonne : le sommaire de page devient un bloc dépliable entre deux filets, et la navigation un menu ouvert par un bouton « Menu » (cibles de 2.75rem). À partir de 62rem, les pages de cours prennent un rail gauche de 13rem (progression du module puis sommaire, collant à 5rem du haut) séparé de 3rem d'une colonne de lecture de 44rem.
+
+À partir de 84rem, une marge droite de 15rem s'ouvre à 2.5rem de la colonne. Les notes y flottent, en 0.875rem. Les ateliers (exercice, éditeur, démo) s'élargissent jusqu'au bord de cette marge ; dans un exercice, la consigne et les critères restent à 44rem, seul l'éditeur prend la largeur. En dessous de 84rem, les notes restent dans la colonne, sous leur filet.
+
+L'accueil n'a pas de rail : titre, chapô et bouton, puis la page qui se construit, puis le parcours en liste numérotée. Chaque ligne du sommaire passe de deux à quatre colonnes à 56rem (numéro, titre, résumé, progression). Les éditeurs passent d'une à deux colonnes à 52rem. Le libellé du bouton Inspecter disparaît sous 44rem, l'icône reste.
+
+Rythme vertical : 1rem entre paragraphes, 1.5rem sous les notes et les éditeurs, 2.5rem autour des exercices et sous l'en-tête de module, 3rem au-dessus d'un h2, qui porte un filet et 2.25rem de padding.
+
+### Named Rules
+**The Two Rhythms Rule.** La lecture reste étroite, l'atelier s'élargit. Un texte ne dépasse jamais 44rem ; seuls exercices, éditeurs et démos prennent la largeur de la marge.
 
 ## Elevation & Depth
 
-Le système est plat, avec une seule ombre ambiante. La profondeur vient d'abord des filets 1px et des changements de teinte (papier, blanc, sable).
+Le système est plat. La profondeur se lit dans les filets et dans trois valeurs de fond (papier, blanc, gris d'ardoise clair). L'en-tête collant est opaque, sans flou ; le panneau de l'inspecteur est une bande pleine en bas d'écran, bordée d'un filet.
 
 ### Shadow Vocabulary
-- **Ambient** (`box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05)`) : cartes, démos, éditeurs, onglet actif. Jamais sur les boutons ni les encarts.
-- **Header blur** (`backdrop-filter: blur(8px)`, fond à 88 %) : seul usage du flou, pour l'en-tête collant.
+- **Menu** (`box-shadow: 0 2px 4px rgb(20 32 43 / .08), 0 12px 28px rgb(20 32 43 / .12)` ; en sombre `0 2px 4px rgb(0 0 0 / .3), 0 12px 28px rgb(0 0 0 / .4)`) : le panneau flottant du menu Modules sur grand écran, seul élément posé au-dessus de la page. Supprimée quand le menu se déplie dans le flux sous 62rem.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Une surface est plate au repos. L'ombre ne signale que les conteneurs interactifs de premier plan (démo, éditeur) ; un exercice contenant un éditeur supprime l'ombre de celui-ci.
+**The One Shadow Rule.** Une seule ombre, sur le seul élément qui flotte : le menu Modules. Le soulignement de la page courante dans la navigation est un trait de 2px, pas une ombre de profondeur.
 
 ## Shapes
 
-Coins doux et mesurés : 4px (code en ligne, `kbd`, nœuds de démo), 6px (boutons, champs, encarts, onglets), 10px (cartes, éditeurs, démos, exercices), pilule 99px (tags, étiquettes de section, jauges). Les bordures sont toujours des filets de 1px ; l'accent directionnel se fait par un filet de 4px (gauche pour encarts et exercices, haut pour cartes de module). Les zones de manipulation (scène de démo, grille, flex) utilisent des bordures pointillées 2px.
+Coins presque droits : 4px pour les boutons, liens de navigation, blocs de code, encadrés, éditeurs, démos et réponses de quiz ; 3px pour le code en ligne, `kbd`, les onglets d'éditeur, les lignes de critère et l'étiquette de l'inspecteur. Seule forme pleinement arrondie : la jauge de progression. Le contour de focus arrondit à 2px.
+
+Les séparations sont des filets, pas des boîtes : 1px en couleur de filet partout ; 2px en encre pour ouvrir le sommaire d'accueil et le pager et sous les en-têtes de tableau ; 2px dans le ton de la note au-dessus d'une note ; 3px en vert de padding au-dessus d'un exercice. Les filets de rôle sont toujours horizontaux et en haut. Le seul filet vertical est celui du sommaire de page, 1px neutre, qui passe en encre sur l'entrée active. Les tableaux n'ont que des filets horizontaux.
+
+### Named Rules
+**The Rule-Not-Box Rule.** Note, exercice, bloc dépliable, bande de reprise, ligne de sommaire : un filet au-dessus, ou deux filets autour, jamais une boîte. Le cadre fermé est réservé à ce qui contient un outil (éditeur, démo) et à l'encadré court.
 
 ## Components
 
+### Inspecteur (composant signature)
+Bouton à icône et libellé « Inspecter » dans l'en-tête de chaque page (`aria-pressed`), inversé en encre quand le mode est actif. Le mode dessine quatre zones autour de l'élément survolé ou focalisé : marge, bordure et padding en cadres translucides aux teintes `bx-margin`, `bx-border`, `bx-padding`, contenu en aplat `bx-content`. Une étiquette monospace sombre donne la balise (orange de marge), son id et ses deux premières classes (bleu de contenu) et ses dimensions. Une bande fixe en bas d'écran donne le chemin dans le DOM et les quatre valeurs, chacune avec sa pastille de légende et son nom : la couleur n'est jamais seule. En mode actif, chaque h2 et chaque exercice affiche sa balise ouvrante en monospace orange, le curseur devient une croix, le contour de focus passe à l'orange. Un clic de souris épingle l'élément au lieu de l'activer ; le clavier garde son usage normal. Échap quitte et rend le focus au bouton. L'en-tête du site n'est pas inspecté et reste utilisable. Étiquette et bande gardent leur fond d'encre dans les deux thèmes. Le calque est masqué à l'impression et aux lecteurs d'écran.
+
 ### Buttons
-- **Shape:** coins 6px, hauteur minimale 2.5rem (2rem en version petite).
-- **Default:** fond blanc, filet sable, texte encre, graisse 600.
-- **Primary:** fond bleu Cahier, texte blanc ; survol : mélange à 15 % de noir.
-- **Hover / Focus:** survol par teinte sable ; focus par contour de 3px en bleu, décalé de 2px.
+- **Shape:** coins 4px, hauteur minimale 2.5rem (2rem en petit, 3rem pour le bouton du hero), graisse 600.
+- **Default:** fond blanc, filet 1px, texte encre ; survol en gris d'ardoise clair.
+- **Primary:** fond encre, texte papier ; au survol, fond bleu de contenu.
+- **Bouton à icône:** même forme, 2.5rem (2.75rem sous 62rem), icône au trait de 1.75.
+- **Bouton texte:** souligné, encre atténuée, pour les actions secondaires (effacer la progression).
+- **Focus:** contour de 3px en bleu de contenu, décalé de 2px.
 
-### Cards / Containers
-- **Corner Style:** 10px.
-- **Background:** blanc, filet sable, ombre ambiante.
-- **Module card:** filet supérieur de 4px à la couleur du module ; le titre porte un lien étendu à toute la carte, avec contour de focus sur la carte.
-- **Internal Padding:** 1.25rem.
-
-### Callouts
-Fond blanc, filet 1px et filet gauche de 4px : bleu (info), vert (astuce), ambre (attention ; variante « plus » avec fond ambre doux). Seuls cas où l'ambre est employé : il signifie toujours attention ou approfondissement.
+### Notes
+Texte en 0.95rem sous un filet de 2px dans le ton de la note, titre en gras dans le même ton, sans fond ni cadre. Trois tons : bleu de contenu par défaut, orange de marge pour l'astuce, jaune de bordure pour l'attention et le bonus. Dans la marge droite à partir de 84rem, dans la colonne en dessous.
 
 ### Exercise
-Conteneur bordé avec filet gauche vert de 4px. En-tête avec badge « Réussi » masqué par défaut. Liste de critères avec pastille ○, ✓ (fond vert doux) ou ✗ (fond rouge doux).
+Zone d'atelier ouverte par un filet de 3px en vert de padding, sans cadre ni fond. Titre en Bricolage 1.35rem ; mention « Réussi » en vert avec coche, visible une fois l'exercice validé, et le filet passe alors au vert d'encre. Critères en liste : cercle vide au repos, coche sur fond vert doux, croix sur fond rouge doux. La solution est un bloc dépliable.
 
 ### Playground
-Éditeur à onglets monospace, textarea sur fond Code Crème, aperçu dans une iframe blanche avec légende. Onglet actif : fond blanc, gras, ombre.
+Cadre de 1px, coins 4px, fond blanc. Barre d'onglets grise ; onglets en monospace 0.85rem, l'onglet actif sur fond blanc et en gras. Saisie sur fond de code, focus par contour intérieur de 2px. Aperçu dans une iframe toujours blanche, avec sa légende, dans les deux thèmes.
+
+### Cards / Containers
+- **Encadré:** fond blanc, filet 1px, coins 4px, padding 1.1rem 1.25rem, sans ombre. Pour de courts blocs parallèles dans le texte (les quatre principes d'accessibilité), jamais pour une liste de destinations.
+- **Démo:** même cadre, padding 1.25rem ; ses internes relèvent de la section Démos de la feuille de styles.
+- **Bloc dépliable:** une ligne entre deux filets, chevron dessiné en CSS qui pivote à l'ouverture.
 
 ### Navigation
-Barre collante translucide. Liens à 0.95rem, coins 6px ; page courante : fond bleu doux, texte bleu, graisse 600. Le logo mène à l'accueil et porte `aria-current` sur celui-ci. Sous 60rem, menu déroulant plein largeur. Bouton de thème et bouton de menu en `icon-btn` de 2.5rem, portés à 2.75rem (44px) sous 60rem pour le tactile.
+- **En-tête:** collant, opaque, filet bas de 1px. Marque en Bricolage 700 avec logo `</>` en monospace sur carré d'encre.
+- **Liens:** 0.95rem, survol gris ; page courante soulignée d'un trait d'encre de 2px, graisse 600.
+- **Menu Modules:** bouton à chevron ; panneau flottant blanc de 19rem au moins, filet, coins 4px, seule ombre du système ; numéros en Bricolage atténuée ; module courant sur fond gris.
+- **Rail:** progression du module (libellé, compte, jauge verte) puis sommaire de page ; entrée active en encre et en gras.
+- **Pager:** filet d'encre de 2px, deux liens en Bricolage 1.35rem sous leur indication, le suivant aligné à droite ; survol en bleu de contenu.
 
-### Menu Modules
-Premier élément de la navigation : un bouton à chevron qui déplie les 8 modules. Sur grand écran, panneau flottant (blanc, filet 1px, coins 10px, ombre ambiante, 19rem minimum) ; sur mobile, liste dépliée dans le menu. Chaque entrée porte un numéro dans un cercle à filet 1.5px à la couleur du module : l'identification ne repose jamais sur la seule teinte. Le module courant est marqué par `aria-current` ; le bouton prend l'état « courant » (fond bleu doux). Échap referme la liste et rend le focus au bouton.
+### Sommaire d'accueil
+Liste ordonnée sous un filet d'encre de 2px ; une ligne par module, séparée par un filet de 1px : numéro en Bricolage 800 atténuée, titre en Bricolage 1.6rem, résumé, progression à droite (verte une fois entamée). Toute la ligne est cliquable ; au survol le titre se souligne en bleu, au focus la ligne entière prend le contour. La liste « En complément » reprend la forme sans numéros.
 
-### Bande de reprise
-Bloc plat sous le hero de l'accueil (blanc, filet 1px, coins 10px, sans ombre) : nombre d'exercices réussis, jauge (`div` `role="progressbar"`) et bouton « Reprendre : … » vers la dernière page d'exercices visitée. Masquée tant qu'il n'y a ni exercice réussi ni page visitée. En fin de page de module, un bilan « Exercices réussis sur cette page : n/total » précède le pager.
+### Progression
+Jauge de 0.5rem, piste grise, remplissage vert, extrémités arrondies, toujours accompagnée de son compte en texte. Bande de reprise de l'accueil entre deux filets : compte, bouton « Reprendre », jauge, lien d'effacement. Masquée tant qu'il n'y a rien à reprendre.
 
-### Étapes
-Liste ordonnée à pastilles rondes bleu doux (`steps`), pour décrire le parcours d'un module sur l'accueil. Éléments d'aide non cliquables : jamais en carte, ni ombre, ni fond de carte.
-
-### Sommaire de page
-Colonne collante de 14rem au-delà de 62rem ; en dessous, bloc replié « Sur cette page » (`details`), refermé après un clic sur un lien.
-
-### Tags et étiquettes
-Pilules sable à 0.75rem ; `section-kind` en capitales : démo (bleu doux), exercice (vert doux), pour aller plus loin (ambre doux).
+### Étiquette de section
+Nature d'une section (Démo, Exercice, Bonus) en texte gras de 0.8rem après le titre, précédée d'un point médian, dans l'encre de son rôle. Du texte, pas une pastille.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** garder une seule couleur d'accent globale (bleu Cahier) et réserver la couleur de module aux filets, étiquettes et titres.
-- **Do** séparer par des filets 1px de la couleur `rule` plutôt que par des ombres.
-- **Do** définir chaque couleur en clair et en sombre via les variables CSS, et vérifier le contraste AA.
-- **Do** laisser le focus visible : contour 3px en accent, décalé de 2px.
-- **Do** respecter `prefers-reduced-motion` pour tout mouvement.
-- **Do** utiliser le monospace uniquement pour le code et les valeurs saisissables.
+- **Do** donner à chaque couleur du box model son seul travail : bleu pour l'action, vert pour l'exercice et le validé, jaune pour la mise en garde et le bonus, orange pour la marge.
+- **Do** séparer par des filets : 1px neutre, 2px d'encre pour ouvrir une liste ou le pager, 2px dans son ton pour une note, 3px vert pour un exercice.
+- **Do** garder le texte à 44rem et n'élargir que les ateliers (exercice, éditeur, démo).
+- **Do** composer en Bricolage Grotesque ce qui titre ou numérote, et en pile système ce qui se lit.
+- **Do** définir chaque couleur d'interface en clair et en sombre et vérifier le contraste AA.
+- **Do** garder le focus visible (3px, décalé de 2px) et respecter `prefers-reduced-motion` pour tout mouvement.
+- **Do** accompagner toute couleur d'un libellé ou d'une forme : coche, croix, compte, nom de zone.
+- **Do** laisser l'en-tête du site utilisable en mode Inspecter, et Échap pour en sortir.
 
 ### Don't:
-- **Don't** utiliser de dégradés, de texte en dégradé ni d'effets de lueur.
-- **Don't** mettre d'ombre sur les boutons, encarts ou tags.
-- **Don't** colorer de grandes surfaces à la couleur d'un module.
-- **Don't** présenter un contenu non cliquable (aide, légende) sous forme de carte : réserver `card` aux destinations.
-- **Don't** transmettre une information par la seule couleur : un ✓/✗ ou un libellé l'accompagne toujours.
-- **Don't** charger de police web ni de dépendance externe : le site reste statique et autonome. Bootstrap est servi par le site (`public/vendor/`). Seule exception : l'exercice TD3 n°4 charge Roboto depuis Google Fonts, parce que c'est le sujet de l'exercice ; hors ligne, l'aperçu retombe sur une police par défaut.
+- **Don't** placer de surtitre au-dessus d'un titre : la nature d'une section s'écrit après lui.
+- **Don't** mettre de filet coloré à gauche d'une note, d'un encadré ou d'un exercice.
+- **Don't** faire de pastille : pas de fond arrondi derrière une étiquette, un compteur ou un numéro.
+- **Don't** présenter le parcours en grille de cartes : l'accueil est un sommaire numéroté.
+- **Don't** ajouter d'ombre ailleurs que sur le menu Modules.
+- **Don't** employer les teintes de série `m1` à `m8` dans l'interface.
+- **Don't** utiliser le rouge pour autre chose qu'une erreur.
+- **Don't** utiliser le monospace pour une étiquette d'interface.
+- **Don't** faire de requête externe : la police et Bootstrap sont servis par le site. Seule exception : un exercice de la page CSS charge une police depuis Google Fonts, parce que c'est son sujet.

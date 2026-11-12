@@ -3,3 +3,4 @@ supports/*.pdf
 node_modules/
 dist/
 .astro/
+.impeccable/review/

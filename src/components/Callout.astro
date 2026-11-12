@@ -5,7 +5,7 @@ interface Props {
 }
 const { variant, title } = Astro.props;
 ---
-<div class:list={['callout', variant && `callout--${variant}`]}>
+<div role="note" class:list={['callout', variant && `callout--${variant}`]}>
   {title && <strong>{title}</strong>}
   <slot />
 </div>

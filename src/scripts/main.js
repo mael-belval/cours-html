@@ -106,7 +106,7 @@
     if (!btn) return;
     const label = () => {
       const dark = currentTheme() === "dark";
-      btn.textContent = dark ? "☀" : "☾";
+      btn.classList.toggle("is-dark", dark);
       btn.setAttribute("aria-label", dark ? "Passer en thème clair" : "Passer en thème sombre");
     };
     label();
@@ -257,7 +257,7 @@
     const update = () => {
       const n = exercises.filter((ex) => progress.isDone(ex.dataset.exercise)).length;
       p.textContent = n === exercises.length
-        ? `✓ Exercices de cette page : ${n}/${exercises.length}, tous réussis`
+        ? `Exercices de cette page : ${n}/${exercises.length}, tous réussis`
         : `Exercices réussis sur cette page : ${n}/${exercises.length}`;
       p.classList.toggle("is-complete", n === exercises.length);
     };
@@ -277,7 +277,7 @@
     const update = () => {
       const n = Math.min(total, progress.all().filter((id) => id.startsWith(prefix)).length);
       const pct = Math.round((n / total) * 100);
-      count.textContent = n >= total ? "✓ Terminé" : `${n}/${total}`;
+      count.textContent = n >= total ? "Terminé" : `${n}/${total}`;
       meter.setAttribute("aria-valuenow", String(pct));
       meter.setAttribute("aria-valuetext", `${n} exercice${n > 1 ? "s" : ""} réussi${n > 1 ? "s" : ""} sur ${total}`);
       meter.firstElementChild.style.width = pct + "%";
@@ -301,7 +301,8 @@
         totalAll += total;
         doneAll += Math.min(n, total);
         el.textContent = n > 0 ? `${n}/${total} exercice${total > 1 ? "s" : ""} réussi${total > 1 ? "s" : ""}` : `${total} exercice${total > 1 ? "s" : ""}`;
-        if (n >= total) el.textContent = "✓ Module terminé";
+        if (n >= total) el.textContent = "Module terminé";
+        el.classList.toggle("is-started", n > 0);
       }
     });
     showResume(doneAll, totalAll);

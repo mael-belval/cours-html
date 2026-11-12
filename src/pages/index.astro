@@ -43,20 +43,21 @@ const groups = [
       {groups.map((g) => (
         <>
           <h2 id={g.id}>{g.title}</h2>
-          <ul class="cards">
-            {g.items.map((p) => (
-              <li class={`card module-card ${p.cls}`}>
-                <span class="eyebrow">{p.card!.eyebrow}</span>
-                <h3><a href={urlOf(p.id)}>{p.title}</a></h3>
-                <p>{p.card!.summary}</p>
-                <div class="module-card__foot">
-                  {p.progress && <span class="progress-pill" data-module-progress={p.progress} data-total={exerciseCount(p.id)}></span>}
-                  {!p.progress && p.card!.note && <span class="progress-pill progress-pill--static">{p.card!.note}</span>}
-                  <div class="tags">{p.card!.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          <ol class:list={['sommaire', g.id !== 'modules' && 'sommaire--plain']}>
+            {g.items.map((p, i) => (
+              <li class={p.cls}>
+                <div class="sommaire__row">
+                  <span class="sommaire__num" aria-hidden="true">{i + 1}</span>
+                  <h3 class="sommaire__title"><a href={urlOf(p.id)}>{p.title}</a></h3>
+                  <p class="sommaire__summary">{p.card!.summary}</p>
+                  <p class="sommaire__meta">
+                    {p.progress && <span class="progress-pill" data-module-progress={p.progress} data-total={exerciseCount(p.id)}></span>}
+                    {!p.progress && p.card!.note && <span class="progress-pill">{p.card!.note}</span>}
+                  </p>
                 </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </>
       ))}
 

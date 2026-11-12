@@ -1,222 +1,822 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T12:33:16.906Z",
+  "generatedAt": "2026-11-12T22:30:59.062Z",
   "title": "Design System: R1.02 Internet et Web",
   "extensions": {
     "colorMeta": {
-      "accent": {
-        "role": "primary",
-        "displayName": "Bleu Cahier",
-        "canonical": "#0b57d0",
+      "bg": {
+        "role": "neutral",
+        "displayName": "Papier froid",
+        "canonical": "#f3f5f7",
         "tonalRamp": [
-          "#08306f",
-          "#0b3f95",
-          "#0b57d0",
-          "#3b78dc",
-          "#6c9be6",
-          "#9dbdf0",
-          "#c8dbf7",
-          "#e3ecfb"
+          "#0a0b0c",
+          "#252627",
+          "#444546",
+          "#656668",
+          "#88898b",
+          "#adaeaf",
+          "#d0d1d2",
+          "#edeef0"
         ]
       },
-      "paper": {
+      "surface": {
         "role": "neutral",
-        "displayName": "Papier Crème",
-        "canonical": "#fbfaf7",
+        "displayName": "Blanc de feuille",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#1d1d1f",
-          "#5b5b63",
-          "#8f8c82",
-          "#dedad0",
-          "#f2f0ea",
-          "#f4f2ec",
-          "#fbfaf7",
-          "#ffffff"
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Gris d'ardoise clair",
+        "canonical": "#e8ecf0",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#252729",
+          "#434548",
+          "#63666a",
+          "#86898d",
+          "#abaeb1",
+          "#cfd1d4",
+          "#eceff1"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Encre bleu-noir",
+        "canonical": "#14202b",
+        "tonalRamp": [
+          "#060c11",
+          "#1f272f",
+          "#3c4651",
+          "#5a6875",
+          "#7e8b98",
+          "#a4b0bb",
+          "#c8d2dc",
+          "#e7f0f8"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Encre atténuée",
+        "canonical": "#4d5c6a",
+        "tonalRamp": [
+          "#060c12",
+          "#1e2830",
+          "#3b4752",
+          "#596876",
+          "#7c8b99",
+          "#a3b0bc",
+          "#c7d3dd",
+          "#e6f0f9"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "#cfd7de",
+        "tonalRamp": [
+          "#090c0e",
+          "#23272b",
+          "#40464a",
+          "#60676d",
+          "#838a90",
+          "#a9afb4",
+          "#ccd2d6",
+          "#ebeff3"
+        ]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "Fond de code",
+        "canonical": "#e9edf1",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#252729",
+          "#434548",
+          "#63666a",
+          "#86898d",
+          "#abaeb1",
+          "#cfd1d4",
+          "#eceff1"
+        ]
+      },
+      "bx-margin": {
+        "role": "secondary",
+        "displayName": "Zone de marge",
+        "canonical": "#f9cc9d",
+        "tonalRamp": [
+          "#140800",
+          "#382003",
+          "#5c3e1a",
+          "#835d33",
+          "#a78159",
+          "#c9a784",
+          "#e9cbad",
+          "#feebd8"
+        ]
+      },
+      "bx-border": {
+        "role": "secondary",
+        "displayName": "Zone de bordure",
+        "canonical": "#fddd9b",
+        "tonalRamp": [
+          "#110a00",
+          "#332401",
+          "#574109",
+          "#7d6223",
+          "#a0854c",
+          "#c3ab7a",
+          "#e3cfa5",
+          "#feedc9"
+        ]
+      },
+      "bx-padding": {
+        "role": "secondary",
+        "displayName": "Zone de padding",
+        "canonical": "#c3d08b",
+        "tonalRamp": [
+          "#0a0d00",
+          "#252a02",
+          "#424a15",
+          "#626c2d",
+          "#859054",
+          "#aab480",
+          "#ced7aa",
+          "#ebf4cd"
+        ]
+      },
+      "bx-content": {
+        "role": "primary",
+        "displayName": "Zone de contenu",
+        "canonical": "#8cb6c0",
+        "tonalRamp": [
+          "#000e12",
+          "#112b30",
+          "#2b4b52",
+          "#476d76",
+          "#6b9099",
+          "#94b4bc",
+          "#bbd7dd",
+          "#dcf4f9"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Bleu de contenu",
+        "canonical": "#0b6278",
+        "tonalRamp": [
+          "#010d13",
+          "#022c37",
+          "#0b4d5e",
+          "#277085",
+          "#5294a9",
+          "#81b8ca",
+          "#abdaea",
+          "#d7f4ff"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Bleu de contenu doux",
+        "canonical": "#d9e9ee",
+        "tonalRamp": [
+          "#070c0e",
+          "#20282b",
+          "#3c474a",
+          "#5b696d",
+          "#7e8c90",
+          "#a4b0b4",
+          "#c9d3d6",
+          "#e7f0f3"
+        ]
+      },
+      "accent-text": {
+        "role": "neutral",
+        "displayName": "Texte sur accent",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
         ]
       },
       "ok": {
         "role": "secondary",
-        "displayName": "Vert Validé",
-        "canonical": "#17703a",
+        "displayName": "Vert de padding",
+        "canonical": "#4a6410",
         "tonalRamp": [
-          "#0b3a1e",
-          "#0f5029",
-          "#17703a",
-          "#3f9060",
-          "#74b38c",
-          "#a6d1b7",
-          "#cbe6d4",
-          "#e1f3e7"
+          "#070e00",
+          "#1e2c00",
+          "#394d0c",
+          "#577126",
+          "#7a944e",
+          "#a0b87c",
+          "#c5daa6",
+          "#e4f7ca"
         ]
       },
-      "ko": {
-        "role": "semantic",
-        "displayName": "Rouge Erreur",
-        "canonical": "#b3261e",
+      "ok-soft": {
+        "role": "secondary",
+        "displayName": "Vert de padding doux",
+        "canonical": "#e7edd0",
         "tonalRamp": [
-          "#4a0f0b",
-          "#7a1914",
-          "#b3261e",
-          "#c75a53",
-          "#d98a85",
-          "#ebb9b5",
-          "#f5d6d3",
-          "#fbe5e3"
+          "#0b0c03",
+          "#252819",
+          "#444734",
+          "#646951",
+          "#878c74",
+          "#acb19b",
+          "#cfd3c1",
+          "#edf1e0"
         ]
       },
       "warn": {
-        "role": "semantic",
-        "displayName": "Ambre Avertissement",
-        "canonical": "#8a5a00",
+        "role": "secondary",
+        "displayName": "Jaune de bordure",
+        "canonical": "#775600",
         "tonalRamp": [
-          "#3d2800",
-          "#5f3f00",
-          "#8a5a00",
-          "#a77c26",
-          "#c4a15f",
-          "#dec58f",
-          "#efdcb2",
-          "#fdf1d6"
+          "#110a00",
+          "#342300",
+          "#594006",
+          "#80601a",
+          "#a48446",
+          "#c6aa76",
+          "#e6cea1",
+          "#feeccc"
         ]
       },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Encre",
-        "canonical": "#1d1d1f",
+      "warn-soft": {
+        "role": "secondary",
+        "displayName": "Jaune de bordure doux",
+        "canonical": "#fcefc6",
         "tonalRamp": [
-          "#1d1d1f",
-          "#3a3a3f",
-          "#5b5b63",
-          "#7c7c84",
-          "#9d9da4",
-          "#bfbfc4",
-          "#dedad0",
-          "#f2f0ea"
+          "#100b00",
+          "#2d260f",
+          "#4d4428",
+          "#716643",
+          "#948967",
+          "#b7ae90",
+          "#d9d1b7",
+          "#f6eed8"
+        ]
+      },
+      "note": {
+        "role": "secondary",
+        "displayName": "Orange de marge",
+        "canonical": "#96470a",
+        "tonalRamp": [
+          "#170600",
+          "#401a01",
+          "#6e3100",
+          "#9a4e1b",
+          "#bf7346",
+          "#e09c75",
+          "#fec2a1",
+          "#feeae0"
+        ]
+      },
+      "note-soft": {
+        "role": "secondary",
+        "displayName": "Orange de marge doux",
+        "canonical": "#fbe6cf",
+        "tonalRamp": [
+          "#110903",
+          "#2f2418",
+          "#504233",
+          "#746350",
+          "#978673",
+          "#bbab9a",
+          "#dccfc0",
+          "#f8ece0"
+        ]
+      },
+      "ko": {
+        "role": "tertiary",
+        "displayName": "Rouge d'erreur",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#1e0000",
+          "#4f0202",
+          "#82110d",
+          "#b32f25",
+          "#da5b4d",
+          "#f9897a",
+          "#febfb6",
+          "#fee9e5"
+        ]
+      },
+      "ko-soft": {
+        "role": "tertiary",
+        "displayName": "Rouge d'erreur doux",
+        "canonical": "#fbe5e3",
+        "tonalRamp": [
+          "#100908",
+          "#2e2322",
+          "#4f4140",
+          "#736160",
+          "#968483",
+          "#baaaa8",
+          "#dbcdcc",
+          "#f8ebea"
+        ]
+      },
+      "m1": {
+        "role": "series",
+        "displayName": "Série 1 · Internet",
+        "canonical": "#077291",
+        "tonalRamp": [
+          "#010d13",
+          "#012b39",
+          "#074c62",
+          "#13708e",
+          "#4794b1",
+          "#79b8d2",
+          "#a5daf1",
+          "#daf3fe"
+        ]
+      },
+      "m2": {
+        "role": "series",
+        "displayName": "Série 2 · HTML",
+        "canonical": "#a94e00",
+        "tonalRamp": [
+          "#170600",
+          "#401a02",
+          "#6d3205",
+          "#a04a02",
+          "#c5703b",
+          "#e6996d",
+          "#ffc2a0",
+          "#feeadf"
+        ]
+      },
+      "m3": {
+        "role": "series",
+        "displayName": "Série 3 · CSS",
+        "canonical": "#ab3d8d",
+        "tonalRamp": [
+          "#1b0014",
+          "#480038",
+          "#721b5c",
+          "#9f3782",
+          "#c45fa6",
+          "#e58bc8",
+          "#feb8e6",
+          "#fee7f5"
+        ]
+      },
+      "m4": {
+        "role": "series",
+        "displayName": "Série 4 · Mise en page",
+        "canonical": "#7e4fbf",
+        "tonalRamp": [
+          "#110026",
+          "#311056",
+          "#522c83",
+          "#764ab3",
+          "#9870d8",
+          "#bb9af5",
+          "#d9c6fe",
+          "#f1ebff"
+        ]
+      },
+      "m5": {
+        "role": "series",
+        "displayName": "Série 5 · Bootstrap",
+        "canonical": "#816501",
+        "tonalRamp": [
+          "#100a00",
+          "#312502",
+          "#564201",
+          "#7d6209",
+          "#a0863e",
+          "#c3ac70",
+          "#e3d09d",
+          "#feedc2"
+        ]
+      },
+      "m6": {
+        "role": "series",
+        "displayName": "Série 6 · Responsive",
+        "canonical": "#077567",
+        "tonalRamp": [
+          "#000f0c",
+          "#032e27",
+          "#025147",
+          "#177668",
+          "#4a998b",
+          "#7bbdb0",
+          "#a7ded3",
+          "#cbfaf0"
+        ]
+      },
+      "m7": {
+        "role": "series",
+        "displayName": "Série 7 · Accessibilité",
+        "canonical": "#bd3743",
+        "tonalRamp": [
+          "#1e0003",
+          "#4e020f",
+          "#7f1423",
+          "#b0313d",
+          "#d65c61",
+          "#f68a8b",
+          "#fdbfbd",
+          "#fee9e8"
+        ]
+      },
+      "m8": {
+        "role": "series",
+        "displayName": "Série 8 · SEO",
+        "canonical": "#4b7403",
+        "tonalRamp": [
+          "#060e00",
+          "#1b2d02",
+          "#324f02",
+          "#4d7411",
+          "#709842",
+          "#98bc73",
+          "#bedd9f",
+          "#def9c4"
+        ]
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Papier froid (sombre)",
+        "canonical": "#10171d",
+        "tonalRamp": [
+          "#080c0f",
+          "#22272c",
+          "#3f464c",
+          "#5f676e",
+          "#828a92",
+          "#a8afb5",
+          "#cbd2d8",
+          "#eaeff4"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Blanc de feuille (sombre)",
+        "canonical": "#17212a",
+        "tonalRamp": [
+          "#070c10",
+          "#20272e",
+          "#3d464f",
+          "#5c6872",
+          "#7f8b95",
+          "#a5afb9",
+          "#c9d2da",
+          "#e8f0f7"
+        ]
+      },
+      "surface-2-dark": {
+        "role": "neutral",
+        "displayName": "Gris d'ardoise clair (sombre)",
+        "canonical": "#1f2c37",
+        "tonalRamp": [
+          "#060c11",
+          "#1f282f",
+          "#3b4750",
+          "#5a6874",
+          "#7d8b97",
+          "#a3b0bb",
+          "#c8d3dc",
+          "#e6f0f8"
+        ]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Encre bleu-noir (sombre)",
+        "canonical": "#e6ecf1",
+        "tonalRamp": [
+          "#090b0d",
+          "#242729",
+          "#424649",
+          "#62676b",
+          "#858a8e",
+          "#aaafb2",
+          "#ced1d5",
+          "#eceff2"
+        ]
+      },
+      "text-muted-dark": {
+        "role": "neutral",
+        "displayName": "Encre atténuée (sombre)",
+        "canonical": "#a3b3c1",
+        "tonalRamp": [
+          "#060c11",
+          "#1f282f",
+          "#3b4750",
+          "#5a6874",
+          "#7d8b97",
+          "#a3b0bb",
+          "#c8d3dc",
+          "#e6f0f8"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Filet (sombre)",
+        "canonical": "#2e3d4a",
+        "tonalRamp": [
+          "#060c12",
+          "#1e2830",
+          "#3a4752",
+          "#596876",
+          "#7c8b99",
+          "#a2b0bc",
+          "#c7d3dd",
+          "#e6f0f9"
+        ]
+      },
+      "code-bg-dark": {
+        "role": "neutral",
+        "displayName": "Fond de code (sombre)",
+        "canonical": "#1a2630",
+        "tonalRamp": [
+          "#060c11",
+          "#1f282e",
+          "#3c4650",
+          "#5b6873",
+          "#7e8b96",
+          "#a4b0ba",
+          "#c8d2db",
+          "#e7f0f7"
         ]
       },
       "accent-dark": {
         "role": "primary",
-        "displayName": "Bleu Cahier clair (thème sombre)",
-        "canonical": "#8ab4f8",
+        "displayName": "Bleu de contenu (sombre)",
+        "canonical": "#84cbdb",
         "tonalRamp": [
-          "#0b1220",
-          "#1f2a3d",
-          "#3a5c94",
-          "#5f88cf",
-          "#8ab4f8",
-          "#a9c8fa",
-          "#c8dbfc",
-          "#e3ecfb"
+          "#000e12",
+          "#002c34",
+          "#114d59",
+          "#2c717f",
+          "#5594a2",
+          "#83b8c4",
+          "#addae5",
+          "#d3f6fe"
         ]
       },
-      "paper-dark": {
+      "accent-soft-dark": {
+        "role": "primary",
+        "displayName": "Bleu de contenu doux (sombre)",
+        "canonical": "#16323b",
+        "tonalRamp": [
+          "#020d11",
+          "#18292f",
+          "#324951",
+          "#4f6b75",
+          "#738e98",
+          "#9bb3bb",
+          "#c0d5dd",
+          "#e0f2f9"
+        ]
+      },
+      "accent-text-dark": {
         "role": "neutral",
-        "displayName": "Papier de nuit",
-        "canonical": "#141417",
+        "displayName": "Texte sur accent (sombre)",
+        "canonical": "#06202a",
         "tonalRamp": [
-          "#141417",
-          "#1c1c21",
-          "#222228",
-          "#26262c",
-          "#36363e",
-          "#a6a6b0",
-          "#ececf0",
-          "#ffffff"
+          "#030d12",
+          "#192930",
+          "#344952",
+          "#516b76",
+          "#748e99",
+          "#9cb2bc",
+          "#c1d5dd",
+          "#e1f2f9"
         ]
       },
-      "modules": {
-        "role": "tertiary",
-        "displayName": "Couleurs de module (clair → sombre)",
-        "canonical": "#077291 #a94e00 #ab3d8d #7e4fbf #816501 #077567 #bd3743 #4b7403",
+      "ok-dark": {
+        "role": "secondary",
+        "displayName": "Vert de padding (sombre)",
+        "canonical": "#b9cf70",
         "tonalRamp": [
-          "#29c9fa",
-          "#fe9b61",
-          "#f292d3",
-          "#c4a4fe",
-          "#dab33a",
-          "#0fd4bb",
-          "#ff9595",
-          "#99c965"
+          "#090d01",
+          "#232a02",
+          "#3f4b04",
+          "#5e6f08",
+          "#81933e",
+          "#a6b770",
+          "#cad99d",
+          "#e8f6c2"
+        ]
+      },
+      "ok-soft-dark": {
+        "role": "secondary",
+        "displayName": "Vert de padding doux (sombre)",
+        "canonical": "#263214",
+        "tonalRamp": [
+          "#080d02",
+          "#222a16",
+          "#3f4930",
+          "#5e6c4d",
+          "#818f70",
+          "#a7b398",
+          "#cbd6be",
+          "#e9f3de"
+        ]
+      },
+      "warn-dark": {
+        "role": "secondary",
+        "displayName": "Jaune de bordure (sombre)",
+        "canonical": "#f0cf72",
+        "tonalRamp": [
+          "#100a00",
+          "#312501",
+          "#554304",
+          "#7c6309",
+          "#a28630",
+          "#c4ac67",
+          "#e5d096",
+          "#ffeebf"
+        ]
+      },
+      "warn-soft-dark": {
+        "role": "secondary",
+        "displayName": "Jaune de bordure doux (sombre)",
+        "canonical": "#3a3010",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2c2612",
+          "#4d442b",
+          "#706646",
+          "#93896a",
+          "#b7ae93",
+          "#d9d1b9",
+          "#f5eeda"
+        ]
+      },
+      "note-dark": {
+        "role": "secondary",
+        "displayName": "Orange de marge (sombre)",
+        "canonical": "#f2b27a",
+        "tonalRamp": [
+          "#150700",
+          "#3b1e02",
+          "#653907",
+          "#8e5721",
+          "#b27c4a",
+          "#d4a379",
+          "#f3c8a4",
+          "#feebdb"
+        ]
+      },
+      "note-soft-dark": {
+        "role": "secondary",
+        "displayName": "Orange de marge doux (sombre)",
+        "canonical": "#3a2613",
+        "tonalRamp": [
+          "#120903",
+          "#312317",
+          "#534131",
+          "#77614e",
+          "#9b8471",
+          "#beaa99",
+          "#dfcdbe",
+          "#fbebde"
+        ]
+      },
+      "ko-dark": {
+        "role": "tertiary",
+        "displayName": "Rouge d'erreur (sombre)",
+        "canonical": "#f2b8b5",
+        "tonalRamp": [
+          "#180505",
+          "#3a1d1c",
+          "#603937",
+          "#875755",
+          "#ac7b78",
+          "#cea19f",
+          "#edc6c4",
+          "#fde9e8"
+        ]
+      },
+      "ko-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Rouge d'erreur doux (sombre)",
+        "canonical": "#3a1c1b",
+        "tonalRamp": [
+          "#150706",
+          "#35201f",
+          "#583d3b",
+          "#7e5c5a",
+          "#a27f7d",
+          "#c5a5a3",
+          "#e5cac8",
+          "#fee9e7"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Titre de page (serif)",
-        "purpose": "h1 des pages et de l'accueil ; h2 en serif aussi."
+        "displayName": "Titre de page",
+        "purpose": "h1 en Bricolage Grotesque 700 ; numéro de module à la même taille en 800. Accueil : clamp(2.6rem, 6vw + 1rem, 5rem)."
+      },
+      "headline": {
+        "displayName": "Titre de section",
+        "purpose": "h2 en Bricolage Grotesque 700."
+      },
+      "title-display": {
+        "displayName": "Titre d'atelier",
+        "purpose": "Titres d'exercice et liens du pager ; 1.6rem pour les lignes du sommaire d'accueil."
+      },
+      "title": {
+        "displayName": "Sous-titre",
+        "purpose": "h3 courants en pile système."
+      },
+      "lead": {
+        "displayName": "Chapô",
+        "purpose": "Paragraphe d'introduction sous le h1."
       },
       "body": {
         "displayName": "Texte courant",
-        "purpose": "Colonne de lecture de 46rem."
+        "purpose": "Colonne de lecture de 44rem ; interlignage 1.72 en thème sombre."
+      },
+      "label": {
+        "displayName": "Étiquette de section",
+        "purpose": "Nature d'une section après le titre, précédée d'un point médian ; sans capitales."
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Code, onglets d'éditeur, valeurs."
-      },
-      "headline": {
-        "displayName": "Titre de section (serif)",
-        "purpose": "h2 de module et de page."
-      },
-      "label": {
-        "displayName": "Étiquette",
-        "purpose": "Étiquettes de section en capitales, 0.8rem, +0.06em."
+        "purpose": "Code, éditeurs, onglets de fichier, noms de balises de l'inspecteur."
       }
     },
     "shadows": [
       {
-        "name": "ambient",
-        "value": "0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .05)",
-        "purpose": "Cartes, démos, éditeurs. Jamais sur boutons, encarts ni tags ; supprimée sur l'éditeur d'un exercice."
+        "name": "menu",
+        "value": "0 2px 4px rgb(20 32 43 / .08), 0 12px 28px rgb(20 32 43 / .12)",
+        "purpose": "Panneau flottant du menu Modules, seule ombre du système (--shadow)."
+      },
+      {
+        "name": "menu-dark",
+        "value": "0 2px 4px rgb(0 0 0 / .3), 0 12px 28px rgb(0 0 0 / .4)",
+        "purpose": "Même rôle en thème sombre."
       }
     ],
     "motion": [
       {
-        "name": "focus-and-hover",
-        "value": "150ms",
-        "purpose": "Chevron de menu (rotate .15s), bordure et fond des entrées de frise."
+        "name": "chevron",
+        "value": "rotate .15s",
+        "purpose": "Chevron du menu Modules et des blocs dépliables."
       },
       {
         "name": "meter-fill",
         "value": "width .3s",
-        "purpose": "Jauge de progression des exercices."
-      },
-      {
-        "name": "packet",
-        "value": "1s ease-in-out",
-        "purpose": "Paquet HTTP de la démo requête / réponse."
-      },
-      {
-        "name": "flow-loop",
-        "value": "8s ease-in-out infinite",
-        "purpose": "Schéma animé du module Internet ; coupé sous prefers-reduced-motion."
-      },
-      {
-        "name": "build-width",
-        "value": "width 1.2s cubic-bezier(.65,0,.25,1)",
-        "purpose": "Démo de construction responsive."
+        "purpose": "Remplissage des jauges de progression."
       },
       {
         "name": "page-navigation",
-        "value": "@view-transition navigation: auto",
+        "value": "@view-transition { navigation: auto }",
         "purpose": "Transition entre pages, en-tête persistant ; désactivée sous prefers-reduced-motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: .01ms; transition-duration: .01ms",
+        "purpose": "Animations, transitions et défilement doux neutralisés sous prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "flow-slide",
-        "value": "36rem"
+        "name": "inspect-label",
+        "value": "44rem"
       },
       {
         "name": "playground-split",
         "value": "52rem"
       },
       {
-        "name": "nav-collapse",
+        "name": "sommaire-columns",
+        "value": "56rem"
+      },
+      {
+        "name": "inspect-panel-columns",
         "value": "60rem"
       },
       {
-        "name": "toc-sidebar",
+        "name": "rail-and-nav",
         "value": "62rem"
+      },
+      {
+        "name": "margin-notes",
+        "value": "84rem"
       }
     ]
   },
@@ -225,116 +825,153 @@
       "name": "Bouton principal",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Action principale (Vérifier, Commencer).",
+      "description": "Action principale (Commencer le parcours, Vérifier) : encre au repos, bleu de contenu au survol.",
       "html": "<button class=\"ds-btn ds-btn-primary\">Vérifier</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.45rem 1rem;border-radius:6px;border:1px solid #dedad0;background:#fff;color:#1d1d1f;font:600 .95rem system-ui,sans-serif;cursor:pointer}.ds-btn:hover{background:#f2f0ea}.ds-btn-primary{background:#0b57d0;border-color:#0b57d0;color:#fff}.ds-btn-primary:hover{background:color-mix(in srgb,#0b57d0 85%,black)}.ds-btn:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.5rem;padding:.45rem 1rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--font);font-weight:600;font-size:.95rem;cursor:pointer}.ds-btn:hover{background:var(--surface-2)}.ds-btn-primary{background:var(--text);border-color:var(--text);color:var(--bg)}.ds-btn-primary:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}.ds-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}"
     },
     {
-      "name": "Pied d'exercice",
+      "name": "Bouton",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Action secondaire : fond blanc, filet 1px, coins 4px.",
+      "html": "<button class=\"ds-btn2\">Réinitialiser</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.45rem 1rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--font);font-weight:600;font-size:.95rem;cursor:pointer}.ds-btn2:hover{background:var(--surface-2)}.ds-btn2:focus-visible{outline:3px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Bouton Inspecter",
+      "kind": "button",
+      "refersTo": "inspect-toggle",
+      "description": "Présent dans l'en-tête de chaque page ; inversé en encre quand le mode est actif (aria-pressed).",
+      "html": "<button class=\"ds-inspect\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 11V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h6\"/><path d=\"m13 13 7.5 2.8-3.2 1.5-1.5 3.2z\"/></svg><span>Inspecter</span></button>",
+      "css": ".ds-inspect{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:2.5rem;height:2.5rem;padding:0 .65rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font-family:var(--font);font-size:.9rem;font-weight:600;cursor:pointer}.ds-inspect:hover{background:var(--surface-2)}.ds-inspect[aria-pressed=\"true\"]{background:var(--text);border-color:var(--text);color:var(--bg)}.ds-inspect svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-inspect:focus-visible{outline:3px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Inspecteur",
       "kind": "custom",
-      "refersTo": "exercise",
-      "description": "Bouton Vérifier, message d'état, puis « Voir une solution » séparé de 1.5rem.",
-      "html": "<div class=\"ds-ex\"><div class=\"ds-footer\"><button class=\"ds-btn ds-btn-primary\">Vérifier</button><span class=\"ds-msg\">2 / 3 critères validés.</span></div><details class=\"ds-disc\"><summary>Voir une solution</summary><p>Une solution possible.</p></details></div>",
-      "css": ".ds-ex{font-family:system-ui,sans-serif;color:#1d1d1f;background:#fff;border:1px solid #dedad0;border-left:4px solid #17703a;border-radius:10px;padding:1.25rem}.ds-footer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.ds-msg{font-weight:600}.ds-btn{min-height:2.5rem;padding:.45rem 1rem;border-radius:6px;border:1px solid #dedad0;background:#fff;color:#1d1d1f;font:600 .95rem system-ui,sans-serif;cursor:pointer}.ds-btn-primary{background:#0b57d0;border-color:#0b57d0;color:#fff}.ds-btn-primary:hover{background:color-mix(in srgb,#0b57d0 85%,black)}.ds-btn:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}.ds-disc{margin:1.5rem 0 0;border:1px solid #dedad0;border-radius:6px;background:#fff}.ds-disc summary{cursor:pointer;padding:.7rem 1rem;font-weight:600}.ds-disc p{margin:0 1rem 1rem}"
+      "refersTo": "inspect-panel",
+      "description": "Les quatre zones du box model autour d'un élément, son étiquette de balise et la bande de valeurs.",
+      "html": "<div class=\"ds-insp\"><div class=\"ds-insp-tag\"><b>h2</b><i>#selecteurs</i><span>704 × 71.6</span></div><div class=\"ds-insp-m\"><div class=\"ds-insp-b\"><div class=\"ds-insp-p\"><div class=\"ds-insp-c\">Les sélecteurs</div></div></div></div><ul class=\"ds-insp-dims\"><li style=\"--c:#f9cc9d\">marge 48 0 12 0</li><li style=\"--c:#fddd9b\">bordure 1 0 0 0</li><li style=\"--c:#c3d08b\">padding 36 0 0 0</li><li style=\"--c:#8cb6c0\">contenu 704 × 34.6</li></ul></div>",
+      "css": ".ds-insp{font-family:var(--font);color:var(--text)}.ds-insp-tag{display:inline-block;margin-bottom:4px;padding:.2rem .5rem;border-radius:var(--radius-sm);background:#14202b;color:#e6ecf1;border:1px solid #2e3d4a;font:.75rem/1.5 var(--mono)}.ds-insp-tag b{color:#f9cc9d}.ds-insp-tag i{color:#8cb6c0;font-style:normal}.ds-insp-tag span{color:#a3b3c1;margin-left:.6rem}.ds-insp-m{border:solid color-mix(in srgb,var(--bx-margin) 70%,transparent);border-width:24px 0 8px}.ds-insp-b{border-top:2px solid color-mix(in srgb,var(--bx-border) 85%,transparent)}.ds-insp-p{border-top:18px solid color-mix(in srgb,var(--bx-padding) 70%,transparent)}.ds-insp-c{background:color-mix(in srgb,var(--bx-content) 55%,transparent);font-family:var(--font-display);font-weight:700;font-size:1.8rem;letter-spacing:-.02em;line-height:1.2}.ds-insp-dims{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.75rem 0 0;padding:.6rem 1rem;list-style:none;background:#14202b;color:#e6ecf1;border-top:1px solid #2e3d4a;font-size:.8rem;font-family:var(--mono)}.ds-insp-dims li{display:flex;align-items:center;gap:.4rem}.ds-insp-dims li::before{content:\"\";width:.7rem;height:.7rem;border-radius:2px;background:var(--c)}"
     },
     {
-      "name": "Encart",
+      "name": "Note",
       "kind": "custom",
       "refersTo": "callout",
-      "description": "Info, astuce ou attention avec filet gauche coloré.",
-      "html": "<div class=\"ds-callout\"><strong>À retenir</strong><p>Une idée clé du cours.</p></div>",
-      "css": ".ds-callout{border:1px solid #dedad0;border-left:4px solid #0b57d0;background:#fff;border-radius:6px;padding:.9rem 1.1rem;font:1rem/1.65 system-ui,sans-serif;color:#1d1d1f}.ds-callout strong{display:block;margin-bottom:.25rem}.ds-callout p{margin:0}"
+      "description": "Note sous un filet de 2px dans son ton : bleu par défaut, orange pour l'astuce, jaune pour l'attention. En marge à partir de 84rem.",
+      "html": "<div class=\"ds-notes\"><div class=\"ds-note\"><strong>À retenir</strong><p>Une idée clé du cours.</p></div><div class=\"ds-note ds-note-tip\"><strong>Astuce</strong><p>Un raccourci utile.</p></div><div class=\"ds-note ds-note-warn\"><strong>Attention</strong><p>Un piège fréquent.</p></div></div>",
+      "css": ".ds-notes{display:grid;gap:1.5rem;max-width:15rem}.ds-note{--tone:var(--accent);border-top:2px solid var(--tone);padding:.7rem 0 0;font-family:var(--font);font-size:.95rem;line-height:1.5;color:var(--text)}.ds-note strong{display:block;margin-bottom:.2rem;color:var(--tone)}.ds-note p{margin:0}.ds-note-tip{--tone:var(--note)}.ds-note-warn{--tone:var(--warn)}"
     },
     {
-      "name": "Carte de module",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Entrée de module avec filet supérieur à la couleur du module.",
-      "html": "<div class=\"ds-card\"><h3>HTML &amp; DOM</h3><p>Balises, structure, arbre DOM.</p><span class=\"ds-tag\">Amphi 1</span></div>",
-      "css": ".ds-card{background:#fff;border:1px solid #dedad0;border-top:4px solid #a94e00;border-radius:10px;padding:1.25rem;box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);font-family:system-ui,sans-serif;color:#1d1d1f}.ds-card h3{margin:0 0 .5rem;font-size:1.1rem}.ds-card p{margin:0 0 .5rem;color:#5b5b63;font-size:.95rem}.ds-tag{font-size:.75rem;padding:.1rem .5rem;border-radius:99px;background:#f2f0ea;color:#5b5b63}"
-    },
-    {
-      "name": "Critère d'exercice",
+      "name": "Exercice",
       "kind": "custom",
       "refersTo": "exercise",
-      "description": "Ligne de vérification réussie.",
-      "html": "<ul class=\"ds-checks\"><li class=\"pass\">Le titre est un h1</li></ul>",
-      "css": ".ds-checks{list-style:none;padding:0;margin:0;font-family:system-ui,sans-serif}.ds-checks li{position:relative;padding:.35rem .6rem .35rem 2rem;border-radius:6px;background:#e1f3e7}.ds-checks li::before{content:\"✓\";position:absolute;left:.6rem;color:#17703a;font-weight:700}"
+      "description": "Zone d'atelier ouverte par un filet vert de 3px ; critères avec cercle, coche ou croix.",
+      "html": "<article class=\"ds-ex\"><header><h3>Imbriquer les balises</h3><span class=\"ds-ex-done\">Réussi</span></header><ul class=\"ds-ex-checks\"><li class=\"pass\">Le titre principal est unique</li><li class=\"fail\">La liste contient trois éléments</li><li>Le lien mène à une autre page</li></ul><button class=\"ds-ex-btn\">Vérifier</button></article>",
+      "css": ".ds-ex{border-top:3px solid var(--bx-padding);padding:1.25rem 0 0;font-family:var(--font);color:var(--text)}.ds-ex header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:.75rem}.ds-ex h3{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:-.015em;line-height:1.2}.ds-ex-done{color:var(--ok);font-weight:700;font-size:.9rem}.ds-ex-checks{list-style:none;padding:0;margin:0 0 1rem}.ds-ex-checks li{position:relative;padding:.35rem .6rem .35rem 2rem;border-radius:var(--radius-sm);margin:0 0 .25rem}.ds-ex-checks li::before{content:\"\";position:absolute;left:.6rem;top:.7rem;width:.9rem;height:.9rem;border:1.5px solid var(--text-muted);border-radius:50%;box-sizing:border-box}.ds-ex-checks li.pass{background:var(--ok-soft)}.ds-ex-checks li.pass::before{border:0;border-radius:0;background:var(--ok);mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/contain no-repeat}.ds-ex-checks li.fail{background:var(--ko-soft)}.ds-ex-checks li.fail::before{border:0;border-radius:0;background:var(--ko);mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat}.ds-ex-btn{min-height:2.5rem;padding:.45rem 1rem;border-radius:var(--radius);border:1px solid var(--text);background:var(--text);color:var(--bg);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}.ds-ex-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}.ds-ex-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Sommaire d'accueil",
+      "kind": "custom",
+      "refersTo": "sommaire-row",
+      "description": "Le parcours en liste numérotée : numéro, titre, résumé, progression. Remplace la grille de cartes.",
+      "html": "<ol class=\"ds-som\"><li><span class=\"ds-som-num\">1</span><h3><a href=\"#\">Internet &amp; Web</a></h3><p class=\"ds-som-sum\">Du réseau à la page affichée.</p><p class=\"ds-som-meta ds-started\">2 / 4 exercices</p></li><li><span class=\"ds-som-num\">2</span><h3><a href=\"#\">HTML &amp; DOM</a></h3><p class=\"ds-som-sum\">Balises, structure, arbre DOM.</p><p class=\"ds-som-meta\">0 / 6 exercices</p></li></ol>",
+      "css": ".ds-som{list-style:none;margin:0;padding:0;border-top:2px solid var(--text);font-family:var(--font);color:var(--text)}.ds-som li{position:relative;display:grid;align-items:baseline;gap:.15rem 1.5rem;grid-template-columns:2.25rem minmax(10rem,18rem) minmax(0,1fr) 9rem;padding:1rem 0;border-bottom:1px solid var(--border)}.ds-som-num{font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1.1;color:var(--text-muted);font-variant-numeric:tabular-nums}.ds-som h3{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}.ds-som a{color:var(--text);text-decoration:none}.ds-som a::after{content:\"\";position:absolute;inset:0}.ds-som li:hover a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent)}.ds-som li:focus-within{outline:3px solid var(--accent);outline-offset:2px}.ds-som a:focus-visible{outline:none}.ds-som-sum{margin:0;color:var(--text-muted);font-size:.95rem}.ds-som-meta{margin:0;font-size:.85rem;font-weight:600;color:var(--text-muted);text-align:right;font-variant-numeric:tabular-nums}.ds-started{color:var(--ok)}"
     },
     {
       "name": "Menu Modules",
       "kind": "nav",
       "refersTo": "menu-modules",
-      "description": "Liste dépliable des 8 modules, numéro dans un cercle à la couleur du module.",
-      "html": "<ul class=\"ds-menu\"><li><a href=\"#\"><span class=\"ds-num\">1</span>Internet &amp; Web</a></li><li><a href=\"#\"><span class=\"ds-num\" style=\"--c:#c2410c\">2</span>HTML &amp; DOM</a></li></ul>",
-      "css": ".ds-menu{list-style:none;margin:0;padding:.35rem;min-width:19rem;background:#fff;border:1px solid #dedad0;border-radius:10px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 4px 16px rgb(0 0 0/.05);font-family:system-ui,sans-serif}.ds-menu a{display:flex;align-items:center;gap:.7rem;padding:.4rem .7rem;border-radius:6px;color:#1d1d1f;text-decoration:none;font-size:.95rem}.ds-menu a:hover{background:#f2f0ea}.ds-menu a:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}.ds-num{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1.5px solid var(--c,#0b57d0);color:var(--c,#0b57d0);font-size:.8rem;font-weight:700}"
+      "description": "Panneau flottant des huit modules, seul élément ombré ; numéros en Bricolage atténuée, module courant sur fond gris.",
+      "html": "<ul class=\"ds-menu\"><li><a href=\"#\"><span>1</span>Internet &amp; Web</a></li><li><a href=\"#\" aria-current=\"page\"><span>2</span>HTML &amp; DOM</a></li><li><a href=\"#\"><span>3</span>CSS : les bases</a></li></ul>",
+      "css": ".ds-menu{list-style:none;margin:0;padding:.35rem;min-width:19rem;max-width:22rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);font-family:var(--font)}.ds-menu a{display:flex;align-items:baseline;gap:.7rem;padding:.4rem .65rem;border-radius:var(--radius);color:var(--text);text-decoration:none;font-size:.95rem}.ds-menu a:hover,.ds-menu a[aria-current=\"page\"]{background:var(--surface-2)}.ds-menu a[aria-current=\"page\"]{font-weight:600}.ds-menu span{flex-shrink:0;width:1.1rem;text-align:right;font-family:var(--font-display);font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}.ds-menu a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}"
     },
     {
-      "name": "Bande de reprise",
-      "kind": "custom",
-      "refersTo": "resume-band",
-      "description": "Progression globale et lien pour reprendre la dernière page d'exercices.",
-      "html": "<div class=\"ds-resume\"><p>4 exercices réussis sur 28</p><a class=\"ds-btn\" href=\"#\">Reprendre : CSS</a><div class=\"ds-meter\"><span></span></div></div>",
-      "css": ".ds-resume{display:grid;gap:.6rem;padding:1rem 1.25rem;background:#fff;border:1px solid #dedad0;border-radius:10px;font-family:system-ui,sans-serif;color:#1d1d1f}.ds-resume p{margin:0;font-weight:600}.ds-btn{justify-self:start;min-height:2rem;padding:.25rem .7rem;border:1px solid #dedad0;border-radius:6px;background:#fff;font-size:.85rem;font-weight:600;color:#1d1d1f;text-decoration:none}.ds-meter{height:.6rem;background:#f2f0ea;border-radius:99px;overflow:hidden}.ds-meter span{display:block;width:14%;height:100%;background:#17703a}"
+      "name": "Pager",
+      "kind": "nav",
+      "refersTo": "pager",
+      "description": "Fin de page : filet d'encre de 2px, liens précédent et suivant en Bricolage.",
+      "html": "<nav class=\"ds-pager\"><a href=\"#\"><small>Module précédent</small>Internet &amp; Web</a><a href=\"#\" class=\"ds-next\"><small>Module suivant</small>CSS : les bases</a></nav>",
+      "css": ".ds-pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 2rem;border-top:2px solid var(--text)}.ds-pager a{padding:1rem 0 0;text-decoration:none;color:var(--text);font-family:var(--font-display);font-weight:700;font-size:1.35rem;letter-spacing:-.015em;line-height:1.2}.ds-pager a:hover{color:var(--accent)}.ds-pager small{display:block;font-family:var(--font);font-weight:400;font-size:.85rem;letter-spacing:0;color:var(--text-muted);margin-bottom:.2rem}.ds-next{text-align:right}.ds-pager a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}"
     }
   ],
   "narrative": {
-    "northStar": "Le Cahier de TD",
-    "overview": "Une page claire sur papier chaud, où le cours se lit comme un cahier annoté. Sobre et studieux : un seul bleu d'accent, très peu d'effets, le contenu et les éditeurs d'abord.",
+    "northStar": "La Planche annotée",
+    "overview": "Le site est son propre spécimen : chaque page montre de quoi elle est faite. Un bouton « Inspecter », présent dans l'en-tête de toutes les pages, dessine la marge, la bordure, le padding et le contenu de l'élément survolé ou focalisé, avec son nom de balise et ses dimensions, comme le fait l'inspecteur du navigateur. Les couleurs de l'interface sont celles de ce schéma : le cours sur le box model se lit dans la page qui l'enseigne.\n\nLe reste se tait pour laisser lire : papier froid, encre bleu-noir, filets fins, coins de 4px, aucune ombre hors du menu déroulant. Deux rythmes cohabitent : une colonne de lecture étroite et calme, et des zones d'atelier (exercice, éditeur, démo) plus larges, repérables d'un coup d'œil. Les notes sortent dans la marge droite quand l'écran le permet.\n\nLe système refuse le gabarit « site de documentation » : pas de grille de cartes en accueil, pas de pastilles, pas d'encarts à filet gauche coloré, pas de surtitre au-dessus des titres. Le thème sombre est une déclinaison complète des mêmes rôles, pas une inversion.",
     "keyCharacteristics": [
-      "Fond crème et surfaces blanches séparées par des filets 1px.",
-      "Titres h1/h2 en serif de livre, texte système, code en monospace.",
-      "Colonne de lecture de 46rem avec sommaire latéral.",
-      "Ombre ambiante réservée aux démos, cartes et éditeurs.",
-      "Accessibilité intégrée."
+      "Mode Inspecter sur chaque page : la signature du site.",
+      "Quatre couleurs du box model, chacune avec un seul travail ; rouge pour l'erreur seulement.",
+      "Titres et chiffres en Bricolage Grotesque auto-hébergée, texte en pile système, monospace pour le code et les balises.",
+      "Colonne de 44rem, rail gauche de 13rem, marge droite de 15rem à partir de 84rem.",
+      "Filets fins au lieu de boîtes ; une seule ombre, sur le menu Modules.",
+      "Thèmes clair et sombre complets, contrastes de texte au niveau AA, focus visible, `prefers-reduced-motion` respecté."
     ],
     "rules": [
       {
-        "name": "The One Voice Rule",
-        "body": "Le bleu Cahier est le seul accent global ; les couleurs de module restent en filet, étiquette ou titre.",
+        "name": "The One Job Rule",
+        "body": "Chaque couleur du box model a un seul travail : bleu de contenu pour l'action, vert de padding pour l'exercice et le validé, jaune de bordure pour la mise en garde et le bonus, orange de marge pour ce qui s'écrit en marge. Le rouge ne sert qu'à l'erreur.",
+        "section": "colors"
+      },
+      {
+        "name": "The Series Only Rule",
+        "body": "Les huit teintes `m1` à `m8` sont des couleurs de série pour l'intérieur des démos. Elles n'identifient plus un module et n'apparaissent jamais dans l'interface.",
         "section": "colors"
       },
       {
         "name": "The Paired Soft Rule",
-        "body": "Chaque couleur sémantique a son fond doux ; le texte coloré se pose dessus.",
+        "body": "Un fond teinté de rôle porte le texte courant ou l'encre du même rôle : `ok-soft` et `ko-soft` pour les critères et les réponses de quiz, `warn-soft` pour le bandeau sans JavaScript. Jamais une encre de rôle sur le fond doux d'un autre rôle.",
         "section": "colors"
       },
       {
-        "name": "The Honest Mono Rule",
-        "body": "Le monospace désigne uniquement ce qui se tape.",
+        "name": "The One Hosted Font Rule",
+        "body": "Une seule police est chargée, et c'est le site qui la sert : aucune requête externe. Bricolage Grotesque titre et numérote (h1, h2, numéros, sommaire d'accueil, pager, titres d'exercice, marque) ; elle ne compose jamais de texte courant.",
         "section": "typography"
       },
       {
-        "name": "The Flat-By-Default Rule",
-        "body": "Surface plate au repos ; l'ombre ne marque que les conteneurs interactifs.",
-        "section": "elevation"
+        "name": "The Honest Mono Rule",
+        "body": "Le monospace désigne le code et les noms de balises : blocs, éditeurs, onglets de fichier, étiquettes de l'inspecteur, logo `</>`. Jamais une étiquette d'interface.",
+        "section": "typography"
       },
       {
         "name": "The Tabular Figures Rule",
-        "body": "Les nombres qui changent (compteurs, jauges, ratios) s'affichent en chiffres tabulaires.",
+        "body": "Les nombres qui changent ou s'alignent (compteurs, progression, numéros de module et de sommaire) sont en chiffres tabulaires.",
         "section": "typography"
       },
       {
-        "name": "The Serif Heads Rule",
-        "body": "Le serif est réservé aux titres h1 et h2 ; h3, étiquettes et boutons restent en sans-serif.",
-        "section": "typography"
+        "name": "The Two Rhythms Rule",
+        "body": "La lecture reste étroite, l'atelier s'élargit. Un texte ne dépasse jamais 44rem ; seuls exercices, éditeurs et démos prennent la largeur de la marge.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Une seule ombre, sur le seul élément qui flotte : le menu Modules. Le soulignement de la page courante dans la navigation est un trait de 2px, pas une ombre de profondeur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rule-Not-Box Rule",
+        "body": "Note, exercice, bloc dépliable, bande de reprise, ligne de sommaire : un filet au-dessus, ou deux filets autour, jamais une boîte. Le cadre fermé est réservé à ce qui contient un outil (éditeur, démo) et à l'encadré court.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do garder une seule couleur d'accent globale.",
-      "Do séparer par des filets 1px plutôt que par des ombres.",
-      "Do vérifier le contraste AA en clair et en sombre.",
-      "Do garder un focus visible de 3px.",
-      "Do respecter prefers-reduced-motion pour tout mouvement.",
-      "Do utiliser le monospace uniquement pour le code et les valeurs saisissables."
+      "Do donner à chaque couleur du box model son seul travail : bleu pour l'action, vert pour l'exercice et le validé, jaune pour la mise en garde et le bonus, orange pour la marge.",
+      "Do séparer par des filets : 1px neutre, 2px d'encre pour ouvrir une liste ou le pager, 2px dans son ton pour une note, 3px vert pour un exercice.",
+      "Do garder le texte à 44rem et n'élargir que les ateliers (exercice, éditeur, démo).",
+      "Do composer en Bricolage Grotesque ce qui titre ou numérote, et en pile système ce qui se lit.",
+      "Do définir chaque couleur d'interface en clair et en sombre et vérifier le contraste AA.",
+      "Do garder le focus visible (3px, décalé de 2px) et respecter `prefers-reduced-motion` pour tout mouvement.",
+      "Do accompagner toute couleur d'un libellé ou d'une forme : coche, croix, compte, nom de zone.",
+      "Do laisser l'en-tête du site utilisable en mode Inspecter, et Échap pour en sortir."
     ],
     "donts": [
-      "Don't utiliser de dégradés ni d'effets de lueur.",
-      "Don't mettre d'ombre sur boutons, encarts ou tags.",
-      "Don't colorer de grandes surfaces à la couleur d'un module.",
-      "Don't charger de police web ni de dépendance externe.",
-      "Don't présenter un contenu non cliquable sous forme de carte.",
-      "Don't transmettre une information par la seule couleur."
+      "Don't placer de surtitre au-dessus d'un titre : la nature d'une section s'écrit après lui.",
+      "Don't mettre de filet coloré à gauche d'une note, d'un encadré ou d'un exercice.",
+      "Don't faire de pastille : pas de fond arrondi derrière une étiquette, un compteur ou un numéro.",
+      "Don't présenter le parcours en grille de cartes : l'accueil est un sommaire numéroté.",
+      "Don't ajouter d'ombre ailleurs que sur le menu Modules.",
+      "Don't employer les teintes de série `m1` à `m8` dans l'interface.",
+      "Don't utiliser le rouge pour autre chose qu'une erreur.",
+      "Don't utiliser le monospace pour une étiquette d'interface.",
+      "Don't faire de requête externe : la police et Bootstrap sont servis par le site. Seule exception : un exercice de la page CSS charge une police depuis Google Fonts, parce que c'est son sujet."
     ]
   }
 }
