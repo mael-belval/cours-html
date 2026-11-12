@@ -59,7 +59,7 @@ const { title, description, current, currentId } = Astro.props;
               <button class="nav-modules__btn" type="button" aria-expanded="false" aria-controls="menu-modules">{item.label}</button>
               <ul id="menu-modules" class="nav-modules__list" hidden>
                 {moduleLinks.map((m) => (
-                  <li class={m.cls}><a href={urlOf(m.id)} aria-current={m.id === currentId ? 'page' : undefined}><span class="nav-num" aria-hidden="true">{m.num}</span>{m.title}</a></li>
+                  <li><a href={urlOf(m.id)} aria-current={m.id === currentId ? 'page' : undefined}><span class="nav-num" aria-hidden="true">{m.num}</span>{m.title}</a></li>
                 ))}
               </ul>
             </li>

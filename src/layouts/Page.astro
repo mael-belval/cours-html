@@ -10,8 +10,7 @@ interface Props {
 const { id, description } = Astro.props;
 const page = pageById(id);
 const total = exerciseCount(id);
-// Numéro de module (mod-1 … mod-8) : affiché à côté du titre
-const num = page.cls.match(/^mod-(\d)$/)?.[1];
+const num = page.module;
 ---
 <Base title={page.headTitle} description={description} current={page.nav} currentId={id}>
   <div class="page page--toc">
@@ -30,7 +29,7 @@ const num = page.cls.match(/^mod-(\d)$/)?.[1];
       </nav>
     </aside>
 
-    <main id="contenu" class={['content', page.cls].filter(Boolean).join(' ')}>
+    <main id="contenu" class="content">
       <header class="module-head">
         <div class="module-head__title">
           {num && <p class="module-no"><span class="visually-hidden">Module </span>{num}</p>}

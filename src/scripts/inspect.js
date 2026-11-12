@@ -8,7 +8,6 @@
 (function () {
   "use strict";
 
-  const COLORS = { margin: "#f9cc9d", border: "#fddd9b", padding: "#c3d08b", content: "#8cb6c0" };
   const PARTS = [
     ["margin", "marge"],
     ["border", "bordure"],
@@ -138,7 +137,7 @@
     dims.textContent = "";
     PARTS.forEach(([key, label]) => {
       const li = el("li");
-      li.style.setProperty("--c", COLORS[key]);
+      li.style.setProperty("--c", "var(--bx-" + key + ")");
       li.textContent = label + " " + values[key];
       dims.append(li);
     });

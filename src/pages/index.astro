@@ -8,8 +8,8 @@ import { pages, urlOf, exerciseCount } from '../data/site';
 
 const cards = pages.filter((p) => p.card);
 const groups = [
-  { id: 'modules', title: 'Le parcours', items: cards.filter((p) => p.cls !== 'mod-bonus') },
-  { id: 'complements', title: 'En complément', items: cards.filter((p) => p.cls === 'mod-bonus') },
+  { id: 'modules', title: 'Le parcours', items: cards.filter((p) => !p.complement) },
+  { id: 'complements', title: 'En complément', items: cards.filter((p) => p.complement) },
 ];
 ---
 <Base
@@ -45,14 +45,14 @@ const groups = [
           <h2 id={g.id}>{g.title}</h2>
           <ol class:list={['sommaire', g.id !== 'modules' && 'sommaire--plain']}>
             {g.items.map((p, i) => (
-              <li class={p.cls}>
+              <li>
                 <div class="sommaire__row">
                   <span class="sommaire__num" aria-hidden="true">{i + 1}</span>
                   <h3 class="sommaire__title"><a href={urlOf(p.id)}>{p.title}</a></h3>
                   <p class="sommaire__summary">{p.card!.summary}</p>
                   <p class="sommaire__meta">
-                    {p.progress && <span class="progress-pill" data-module-progress={p.progress} data-total={exerciseCount(p.id)}></span>}
-                    {!p.progress && p.card!.note && <span class="progress-pill">{p.card!.note}</span>}
+                    {p.progress && <span class="progress-label" data-module-progress={p.progress} data-total={exerciseCount(p.id)}></span>}
+                    {!p.progress && p.card!.note && <span class="progress-label">{p.card!.note}</span>}
                   </p>
                 </div>
               </li>

@@ -391,8 +391,8 @@
         control("box-sizing", sizing)
       ),
       h("p", { class: "bm-legend", "aria-hidden": "true" },
-        h("span", { style: "--c:#f9cc9d", text: "margin" }), h("span", { style: "--c:#fddd9b", text: "border" }),
-        h("span", { style: "--c:#c3d08b", text: "padding" }), h("span", { style: "--c:#8cb6c0", text: "contenu" })),
+        h("span", { style: "--c:var(--bx-margin)", text: "margin" }), h("span", { style: "--c:var(--bx-border)", text: "border" }),
+        h("span", { style: "--c:var(--bx-padding)", text: "padding" }), h("span", { style: "--c:var(--bx-content)", text: "contenu" })),
       h("div", { class: "stage bm-stage" }, margin),
       result, code
     );

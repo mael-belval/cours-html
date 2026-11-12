@@ -21,7 +21,6 @@ colors:
   warn: "#775600"
   warn-soft: "#fcefc6"
   note: "#96470a"
-  note-soft: "#fbe6cf"
   ko: "#b3261e"
   ko-soft: "#fbe5e3"
   m1: "#077291"
@@ -47,7 +46,6 @@ colors:
   warn-dark: "#f0cf72"
   warn-soft-dark: "#3a3010"
   note-dark: "#f2b27a"
-  note-soft-dark: "#3a2613"
   ko-dark: "#f2b8b5"
   ko-soft-dark: "#3a1c1b"
 typography:

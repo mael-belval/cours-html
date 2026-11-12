@@ -11,33 +11,10 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "side-tab",
-        "value": "*",
-        "files": [
-          "css/style.css",
-          "index.html",
-          "pages/*.html"
-        ],
-        "createdAt": "2026-10-29T22:47:00.890Z",
-        "reason": "User confirmed: coloured left rules are the Cahier de TD signature (callouts, exercises)"
-      },
-      {
         "rule": "overused-font",
         "value": "arial",
         "createdAt": "2026-10-29T22:51:13.145Z",
         "reason": "Agent: .serp reproduces Google's results page (Arial) for the SEO preview demo; the face is the subject, not the site's own voice"
-      },
-      {
-        "rule": "side-tab",
-        "value": "*",
-        "files": [
-          "src/components/*.astro",
-          "src/layouts/*.astro",
-          "src/pages/**/*.astro",
-          "src/styles/style.css"
-        ],
-        "createdAt": "2026-10-29T23:05:52.026Z",
-        "reason": "User confirmed: coloured left rules are the Cahier de TD signature (callouts, exercises); paths updated after the Astro migration"
       },
       {
         "rule": "design-system-font",

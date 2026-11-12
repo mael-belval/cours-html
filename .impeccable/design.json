@@ -289,21 +289,6 @@
           "#feeae0"
         ]
       },
-      "note-soft": {
-        "role": "secondary",
-        "displayName": "Orange de marge doux",
-        "canonical": "#fbe6cf",
-        "tonalRamp": [
-          "#110903",
-          "#2f2418",
-          "#504233",
-          "#746350",
-          "#978673",
-          "#bbab9a",
-          "#dccfc0",
-          "#f8ece0"
-        ]
-      },
       "ko": {
         "role": "tertiary",
         "displayName": "Rouge d'erreur",
@@ -677,21 +662,6 @@
           "#d4a379",
           "#f3c8a4",
           "#feebdb"
-        ]
-      },
-      "note-soft-dark": {
-        "role": "secondary",
-        "displayName": "Orange de marge doux (sombre)",
-        "canonical": "#3a2613",
-        "tonalRamp": [
-          "#120903",
-          "#312317",
-          "#534131",
-          "#77614e",
-          "#9b8471",
-          "#beaa99",
-          "#dfcdbe",
-          "#fbebde"
         ]
       },
       "ko-dark": {
