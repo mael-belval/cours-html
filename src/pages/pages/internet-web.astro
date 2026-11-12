@@ -57,7 +57,7 @@ import Quiz from '../../components/Quiz.astro';
       <figure class="flow-figure"><HttpFlow /></figure>
       <Demo name="http" />
       <h3 id="chargement">Le chargement d'une page, étape par étape</h3>
-      <p>Une seule adresse tapée déclenche toute une chaîne : DNS, connexion, <code>GET /</code>, puis une requête par fichier découvert dans le HTML (CSS, image, script…). Avance pas à pas et observe la chronologie.</p>
+      <p>Avance pas à pas : DNS, connexion, <code>GET /</code>, puis une requête par fichier découvert dans le HTML.</p>
       <Demo name="page-load" />
       <Callout title="Les familles de codes de statut">
         <p><code>2xx</code> succès (200 OK) · <code>3xx</code> redirection (301, 304) · <code>4xx</code> erreur du client (404 introuvable, 403 interdit) · <code>5xx</code> erreur du serveur (500, 503).</p>
@@ -115,21 +115,12 @@ import Quiz from '../../components/Quiz.astro';
         </div>
         <p>Le port est souvent implicite (443 pour HTTPS, 80 pour HTTP). L'ancre (<code>#…</code>) n'est jamais envoyée au serveur : elle sert au navigateur à faire défiler la page.</p>
       </Disclosure>
-      <Disclosure summary="Que se passe-t-il quand je tape une adresse ?">
-        <ol>
-          <li>Le navigateur demande au <strong>DNS</strong> l'adresse IP correspondant au nom de domaine.</li>
-          <li>Il ouvre une connexion avec le serveur (et la chiffre avec TLS si HTTPS).</li>
-          <li>Il envoie la requête <code>GET</code> et reçoit le HTML.</li>
-          <li>En lisant le HTML, il découvre les CSS, images, scripts… et les demande à leur tour.</li>
-          <li>Il construit le DOM, applique le CSS, calcule la mise en page puis affiche les pixels.</li>
-        </ol>
-      </Disclosure>
       <Disclosure summary="HTTP vs HTTPS">
         <p>HTTPS, c'est HTTP dans un tunnel chiffré (TLS). Personne entre toi et le serveur ne peut lire ni modifier les échanges : indispensable dès qu'il y a des mots de passe ou des données personnelles. Aujourd'hui, les navigateurs signalent les sites en HTTP comme « non sécurisés ».</p>
       </Disclosure>
 
       <Callout variant="tip" title="Pour s'entraîner davantage">
-        <p>Des <a href="exos-bonus.html#lire-requete">exercices bonus</a> te laissent chercher par toi-même : un exercice « lire une vraie requête » dans les DevTools.</p>
+        <p><a href="exos-bonus.html#lire-requete">Exercice bonus</a> : lire une vraie requête dans les DevTools.</p>
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[

@@ -23,7 +23,7 @@ import Quiz from '../../components/Quiz.astro';
       <Demo name="box-model" />
 
       <Exercise name="layout/box" id="exo-box" title="Exercice — 300 pixels pile">
-        <p>La boîte doit avoir 20 px de padding, une bordure de 5 px, et occuper <strong>exactement 300 px</strong> de large au total. Centre-la horizontalement. Deux solutions possibles : calculer <code>width</code>, ou utiliser <code>box-sizing</code>.</p>
+        <p>La boîte doit avoir 20 px de padding, une bordure de 5 px, et occuper <strong>exactement 300 px</strong> de large au total. Centre-la horizontalement.</p>
         <Playground id="layout-box" height="12rem" tabs={["css", "html"]} html={`<div class="boite">Je dois faire 300 px de large, bordure comprise.</div>`} css={`.boite {
   background: #e9d5ff;
   width: 300px;
@@ -100,7 +100,7 @@ import Quiz from '../../components/Quiz.astro';
         <CodeBlock code={`.parent { display: flex; justify-content: center; align-items: center; }`} />
       </Callout>
 
-      <Exercise name="layout/flex-header" id="exo-td3-5"><Fragment slot="title">TD3 · Exercice 5 — Header et cartes en Flexbox <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="layout/flex-header" id="exo-td3-5" title="TD3 · Exercice 5 — Header et cartes en Flexbox">
         <p>Avec Flexbox uniquement : logo à gauche et menu à droite, centrés verticalement ; puis trois cartes côte à côte, de même largeur et de même hauteur (même si leur texte n'a pas la même longueur).</p>
         <Playground id="layout-flex" height="16rem" tabs={["css", "html"]} html={`<header>
   <div class="logo">Logo</div>
@@ -233,7 +233,7 @@ footer { grid-area: pied; }`} />
       </Disclosure>
 
       <Callout variant="tip" title="Pour s'entraîner davantage">
-        <p>Des <a href="exos-bonus.html#mise-en-page">exercices bonus</a> te laissent chercher par toi-même : centrer, une galerie en Grid, un badge en position absolue.</p>
+        <p><a href="exos-bonus.html#mise-en-page">Exercices bonus</a> : centrer, une galerie en Grid, un badge en position absolue.</p>
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[

@@ -223,7 +223,7 @@ li:nth-child(even) { background: #eef; }`} />
   background-color: #dbeafe;
 }`} />
         <Disclosure summary="Un indice">
-          <p>Les marges blanches viennent du <code>body</code> (8px par défaut). Pour aligner les <code>li</code>, essaie <code>display: inline-block</code>… ou <code>display: flex</code> sur le <code>ul</code> (on le verra au module suivant).</p>
+          <p>Les marges blanches ne viennent pas du header : inspecte le <code>body</code>. Pour mettre les <code>li</code> sur une ligne, regarde du côté de la propriété <code>display</code>.</p>
         </Disclosure>
         <Disclosure summary="Voir une solution">
           <CodeBlock code={`body {
@@ -272,7 +272,7 @@ button:hover {
       </Exercise>
 
       <Exercise name="css/td3-exo4" id="exo-td3-4" title="TD3 · Exercice 4 — Les articles">
-        <p>Les articles doivent être écartés du bord de la page et entourés d'une bordure. Le titre des articles est écrit avec la police <strong>Roboto</strong> (déjà chargée depuis Google Fonts dans cet exercice : hors ligne, l'aperçu affiche une police de remplacement, mais ton code reste évalué). L'auteur est écrit plus petit et en italique.</p>
+        <p>Les articles doivent être écartés du bord de la page et entourés d'une bordure. Le titre des articles est écrit avec la police <strong>Roboto</strong> (déjà chargée dans cet exercice ; hors ligne, l'aperçu la remplace mais ton code reste évalué). L'auteur est écrit plus petit et en italique.</p>
         <Playground id="css-td3-4" head={"<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap\">"} tabs={["css", "html"]} html={`<section>
   <h2>Actualités</h2>
   <article>
@@ -449,7 +449,7 @@ body   { background: var(--couleur-fond); }`} />
       </Disclosure>
 
       <Callout variant="tip" title="Pour s'entraîner davantage">
-        <p>Des <a href="exos-bonus.html#predire">exercices bonus</a> te laissent chercher par toi-même : prédire qui gagne dans la cascade et déboguer avec les DevTools.</p>
+        <p><a href="exos-bonus.html#predire">Exercices bonus</a> : prédire qui gagne dans la cascade et déboguer avec les DevTools.</p>
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[

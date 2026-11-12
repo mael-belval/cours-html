@@ -10,7 +10,7 @@ import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="bootstrap" description={"Module 5 : le framework CSS Bootstrap, containers, grille à 12 colonnes, breakpoints, navbar, formulaires et composants."}>
   <Fragment slot="lead">Un framework CSS fournit des styles prêts à l'emploi : on compose sa page avec des classes plutôt que d'écrire tout le CSS soi-même. Bootstrap est le plus répandu, et il est demandé dans le projet.</Fragment>
-  <Fragment slot="sources">D'après l'Amphi 3. Les exemples nécessitent une connexion Internet (Bootstrap est chargé depuis un CDN).</Fragment>
+  <Fragment slot="sources">D'après l'Amphi 3.</Fragment>
       <h2 id="installation">Installation</h2>
       <p>Le plus simple : lier la feuille de styles depuis un CDN, dans le <code>&lt;head&gt;</code>, <strong>avant</strong> ta propre feuille (pour pouvoir surcharger ses styles).</p>
       <CodeBlock code={`<head>
@@ -181,7 +181,7 @@ import Quiz from '../../components/Quiz.astro';
       </Disclosure>
 
       <Callout variant="tip" title="Pour s'entraîner davantage">
-        <p>Des <a href="exos-bonus.html#bootstrap-responsive">exercices bonus</a> te laissent chercher par toi-même : une navbar Bootstrap et réinventer la grille.</p>
+        <p><a href="exos-bonus.html#bootstrap-responsive">Exercices bonus</a> : une navbar Bootstrap et réinventer la grille.</p>
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
