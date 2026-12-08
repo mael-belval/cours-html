@@ -149,7 +149,25 @@
       { label: "Le formulaire s'envoie en POST avec un bouton d'envoi", test: ({ $ }) => !!$("form") && $("form").method === "post" && !!$("button[type=submit], button:not([type]), input[type=submit]") }
     ],
 
-    /* ===== M3 — CSS : sélecteurs & apparence ===== */
+    /* ===== M4 — CSS : sélecteurs & apparence ===== */
+    "css/autonome-carte": (() => {
+      // La « carte » est le plus petit élément qui regroupe une image, un titre, un paragraphe et un bouton ou un lien
+      const card = ($$) => $$("body *").filter((e) => e.querySelector("img") && e.querySelector("h1, h2, h3, h4") && e.querySelector("p") && e.querySelector("button, a")).pop();
+      const btn = ($$) => { const c = card($$); return c && c.querySelector("button, a"); };
+      return [
+        { label: "Une carte regroupe une photo, un titre, un paragraphe et un bouton", test: ({ $$ }) => !!card($$) },
+        { label: "La carte a une largeur modeste (entre 200 et 400 px)", test: ({ $$ }) => { const c = card($$); const w = c && c.getBoundingClientRect().width; return w >= 200 && w <= 400; } },
+        { label: "La carte est centrée dans la page", test: ({ $$, win }) => { const c = card($$); if (!c) return false; const r = c.getBoundingClientRect(); return Math.abs(r.left - (win.innerWidth - r.right)) < 6; } },
+        { label: "Coins arrondis et ombre sur la carte", test: ({ $$, css }) => { const c = card($$); return !!c && px(css(c, "border-top-left-radius")) > 0 && css(c, "box-shadow") !== "none"; } },
+        { label: "La photo est ronde", test: ({ $$, css }) => { const i = card($$) && card($$).querySelector("img"); if (!i) return false; const w = i.getBoundingClientRect().width; const r = css(i, "border-top-left-radius"); return w > 0 && (r.includes("%") ? px(r) >= 50 : px(r) >= w / 2 - 1); } },
+        { label: "La photo est de taille modeste (entre 60 et 180 px)", test: ({ $$ }) => { const i = card($$) && card($$).querySelector("img"); const w = i && i.getBoundingClientRect().width; return w >= 60 && w <= 180; } },
+        { label: "Le texte de la carte est centré", test: ({ $$, css }) => { const c = card($$); const p = c && c.querySelector("p"); return !!p && css(p, "text-align") === "center"; } },
+        { label: "Le bouton a un fond coloré et des coins arrondis", test: ({ $$, css }) => { const b = btn($$); return !!b && !C().isTransparent(css(b, "background-color")) && px(css(b, "border-top-left-radius")) > 0; } },
+        { label: "Le texte du bouton respecte le contraste AA (4,5:1 minimum)", test: ({ $$, css, win }) => { const b = btn($$); return !!b && C().contrast(rgb(css(b, "color")), effectiveBg(win, b)) >= 4.5; } },
+        { label: "Une règle :hover change le fond du bouton", test: ({ doc }) => rules(doc).some((r) => /:hover/.test(r.sel) && (r.style.backgroundColor || r.style.background)) },
+        { label: "Aucun style écrit dans le HTML (attribut style)", test: ({ $ }) => !$("body [style]") }
+      ];
+    })(),
     "css/td3-exo1": [
       { label: "#titre est centré", test: ({ $, css }) => css($("#titre"), "text-align") === "center" },
       { label: "#titre est en gras", test: ({ $, css }) => px(css($("#titre"), "font-weight")) >= 700 },

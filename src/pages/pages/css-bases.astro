@@ -83,13 +83,27 @@ import Quiz from '../../components/Quiz.astro';
             <tr><td><code>h1</code></td><td>toutes les balises <code>h1</code></td></tr>
             <tr><td><code>.titre</code></td><td>tous les éléments de classe <code>titre</code></td></tr>
             <tr><td><code>h1.titre</code></td><td>les <code>h1</code> de classe <code>titre</code></td></tr>
-            <tr><td><code>#contenu</code></td><td>l'élément d'id <code>contenu</code> (un id est <strong>unique</strong> dans la page)</td></tr>
+            <tr><td><code>#contenu</code></td><td>l'élément d'id <code>contenu</code> (un id est <strong>unique</strong> dans la page, voir l'encadré ci-dessous)</td></tr>
             <tr><td><code>h1, h2, h3</code></td><td>les <code>h1</code>, les <code>h2</code> et les <code>h3</code></td></tr>
             <tr><td><code>#page a</code></td><td>les liens <strong>descendants</strong> de <code>#page</code>, à n'importe quelle profondeur</td></tr>
             <tr><td><code>#page &gt; a</code></td><td>les liens <strong>enfants directs</strong> de <code>#page</code></td></tr>
             <tr><td><code>p + a</code></td><td>un lien qui suit <strong>immédiatement</strong> un paragraphe</td></tr>
             <tr><td><code>img[title]</code></td><td>les images qui ont un attribut <code>title</code></td></tr>
             <tr><td><code>a[lang='fr']</code></td><td>les liens dont l'attribut <code>lang</code> vaut <code>fr</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="regles-conventions">Règle du standard ou convention ?</h3>
+      <p>À propos des identifiants et des sélecteurs, il faut distinguer ce que le <strong>langage impose</strong> de ce qui est une <strong>bonne pratique</strong> :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Règles de validité et conventions pour les identifiants et classes</caption>
+          <thead><tr><th scope="col">Sujet</th><th scope="col">Exigé par le standard (validité)</th><th scope="col">Recommandation ou convention</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Valeur unique dans le document, non vide, sans espace (HTML). <code>#id</code> est un sélecteur CSS parfaitement valide.</td><td>Pour le style, préférer les <strong>classes</strong> : réutilisables et moins spécifiques. Dans ce cours : classes pour le CSS, <code>id</code> pour les ancres, les liens <code>label for</code> et le JavaScript.</td></tr>
+            <tr><td>Noms de classes</td><td>La casse compte : <code>.Menu</code> et <code>.menu</code> sont deux classes différentes.</td><td>Minuscules séparées par des tirets (<code>carte-produit</code>), noms qui décrivent le rôle plutôt que l'apparence (<code>alerte</code> plutôt que <code>rouge</code>).</td></tr>
+            <tr><td><code>!important</code></td><td>Syntaxe valide.</td><td>À éviter : il complique la cascade (voir plus bas).</td></tr>
           </tbody>
         </table>
       </div>
@@ -128,7 +142,7 @@ li:nth-child(even) { background: #eef; }`} />
           <h3>Texte</h3>
           <ul>
             <li><code>font-family</code> : <code>Arial, sans-serif</code> (toujours finir par une famille générique)</li>
-            <li><code>font-size</code> : <code>16px</code>, <code>1.2rem</code>, <code>120%</code></li>
+            <li><code>font-size</code> : <code>16px</code>, <code>1.2rem</code>, <code>120%</code> (voir les unités dans le module <a href="responsive.html#unites">Responsive</a>)</li>
             <li><code>font-weight</code> : <code>normal</code>, <code>bold</code>, <code>100</code> à <code>900</code></li>
             <li><code>font-style</code> : <code>normal</code>, <code>italic</code></li>
             <li><code>color</code> : couleur du texte</li>
@@ -172,6 +186,86 @@ li:nth-child(even) { background: #eef; }`} />
       <h2 id="ombres">Les ombres <span class="section-kind section-kind--demo">Démo</span></h2>
       <p><code>box-shadow</code> (ombre d'une boîte) et <code>text-shadow</code> (ombre d'un texte) prennent : décalage horizontal, décalage vertical, flou, (étendue pour box-shadow) et couleur.</p>
       <Demo name="shadow" />
+
+      <h2 id="cascade">Cascade, spécificité et héritage</h2>
+      <p>Trois mécanismes différents décident de la valeur finale d'une propriété. On les confond souvent : voici un exemple pour chacun.</p>
+
+      <h3 id="heritage">1. L'héritage : quand aucune règle ne vise l'élément</h3>
+      <p>Si aucune règle ne donne de valeur à une propriété pour un élément, certaines propriétés sont <strong>héritées</strong> du parent (surtout celles du texte : <code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>…). Les autres (<code>border</code>, <code>margin</code>, <code>padding</code>, <code>background</code>…) ne s'héritent pas.</p>
+      <Playground height="9rem" tabs={["css", "html"]} html={`<div class="boite">
+  <p>Ce paragraphe n'a aucune règle propre.</p>
+</div>`} css={`.boite {
+  color: #1d4ed8;          /* hérité par le paragraphe */
+  border: 2px solid black; /* non hérité */
+}`} />
+      <p>Le paragraphe est bleu (héritage) mais n'a pas de bordure. C'est pourquoi un <code>body &#123; font-family: … &#125;</code> suffit pour toute la page. Une règle qui vise directement l'élément l'emporte toujours sur l'héritage.</p>
+
+      <h3 id="specificite">2. La spécificité : quand deux sélecteurs visent le même élément</h3>
+      <p>Si deux règles donnent une valeur différente à la même propriété du même élément, le navigateur compare la <strong>spécificité</strong> de leurs sélecteurs. Elle se note par trois nombres, comparés de gauche à droite : (identifiants, classes + attributs + pseudo-classes, balises).</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Calcul de la spécificité</caption>
+          <thead><tr><th scope="col">Sélecteur</th><th scope="col">Spécificité</th></tr></thead>
+          <tbody>
+            <tr><td><code>p</code></td><td>(0, 0, 1)</td></tr>
+            <tr><td><code>.intro</code></td><td>(0, 1, 0)</td></tr>
+            <tr><td><code>p.intro</code></td><td>(0, 1, 1)</td></tr>
+            <tr><td><code>#contenu p</code></td><td>(1, 0, 1)</td></tr>
+            <tr><td><code>#contenu .intro:hover</code></td><td>(1, 2, 0)</td></tr>
+            <tr><td>attribut <code>style="…"</code> dans le HTML</td><td>plus fort que n'importe quel sélecteur</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On compare le premier nombre, puis seulement en cas d'égalité le deuxième, etc. : (1, 0, 0) l'emporte sur (0, 12, 0), car les nombres ne s'additionnent pas.</p>
+      <Demo name="specificity" />
+      <Playground height="9rem" hidePreview tabs={["css", "html"]} html={`<h1 id="principal" class="titre">De quelle couleur suis-je ?</h1>`} css={`/* Fais ton pronostic, puis affiche l'aperçu. */
+#principal { color: green; }
+.titre { color: red; }
+h1 { color: blue; }`} />
+
+      <h3 id="cascade-ordre">3. La cascade : le départage en dernier recours</h3>
+      <p>La <strong>cascade</strong> est l'algorithme complet qui trie toutes les déclarations d'un élément. Quand des sélecteurs ont <em>exactement la même spécificité</em>, c'est la règle <strong>écrite en dernier</strong> qui gagne :</p>
+      <CodeBlock code={`.titre { color: red; }
+.titre { color: green; }   /* même spécificité, écrite après : gagne → vert */`} />
+      <p>Il en va de même entre deux fichiers : si <code>base.css</code> et <code>theme.css</code> définissent la même règle, celui qui est lié <em>après</em> dans le <code>&lt;head&gt;</code> l'emporte.</p>
+
+      <h2 id="conflits">Résoudre un conflit : quelle déclaration s'applique ?</h2>
+      <p>Pour savoir quelle valeur reçoit un élément, applique cette méthode dans l'ordre :</p>
+      <ol class="steps">
+        <li>Liste les règles dont le sélecteur <strong>cible bien l'élément</strong> et qui définissent la propriété.</li>
+        <li>Une déclaration marquée <code>!important</code> passe devant les autres.</li>
+        <li>Sinon, un attribut <code>style</code> passe devant les sélecteurs.</li>
+        <li>Sinon, calcule la <strong>spécificité</strong> de chaque sélecteur : la plus forte gagne.</li>
+        <li>À spécificité égale, la règle <strong>écrite en dernier</strong> gagne.</li>
+        <li>Aucune règle ne s'applique ? La propriété est <strong>héritée</strong> du parent, ou prend sa valeur par défaut.</li>
+      </ol>
+      <p>Exemple : de quelle couleur est le texte du paragraphe ?</p>
+      <CodeBlock code={`<div id="contenu">
+  <p class="alerte intro">Texte</p>
+</div>`} />
+      <CodeBlock code={`p          { color: black; }   /* (0, 0, 1) */
+.intro     { color: green; }   /* (0, 1, 0) */
+#contenu p { color: grey; }    /* (1, 0, 1) */
+.alerte    { color: red; }     /* (0, 1, 0) */`} />
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Résolution du conflit</caption>
+          <thead><tr><th scope="col">Règle</th><th scope="col">Cible le paragraphe ?</th><th scope="col">Spécificité</th></tr></thead>
+          <tbody>
+            <tr><td><code>p</code></td><td>oui</td><td>(0, 0, 1)</td></tr>
+            <tr><td><code>.intro</code></td><td>oui</td><td>(0, 1, 0)</td></tr>
+            <tr><td><code>#contenu p</code></td><td>oui</td><td><strong>(1, 0, 1)</strong> : la plus forte</td></tr>
+            <tr><td><code>.alerte</code></td><td>oui</td><td>(0, 1, 0)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Le texte est <strong>gris</strong> : la présence d'un identifiant donne l'avantage, peu importe l'ordre d'écriture. Si on supprime la règle <code>#contenu p</code>, <code>.intro</code> et <code>.alerte</code> sont à égalité (0, 1, 0) : la dernière écrite, <code>.alerte</code>, l'emporte et le texte devient <strong>rouge</strong>.</p>
+      <Callout variant="warn" title="Et !important ?">
+        <p><code>!important</code> fait passer une déclaration devant les autres. Il <strong>complexifie la cascade</strong> : pour en venir à bout, il faut un autre <code>!important</code> plus spécifique ou écrit plus tard, et le débogage devient pénible. Les conflits ne deviennent pas insolubles pour autant : entre déclarations <code>!important</code>, les mêmes règles de départage s'appliquent. On le réserve aux cas rares (surcharger une bibliothèque) et on préfère un sélecteur plus précis.</p>
+      </Callout>
+      <Callout variant="tip" title="Dans les DevTools">
+        <p>Le panneau <em>Styles</em> classe les règles d'un élément et barre celles qui ont perdu. C'est le meilleur moyen de vérifier ton raisonnement.</p>
+      </Callout>
 
       <h2 id="exercices">Exercices du TD3</h2>
       <p>On reprend la page du TD2. Le HTML est fourni : <strong>écris uniquement dans l'onglet <code>styles.css</code></strong> (sauf mention contraire).</p>
@@ -327,14 +421,46 @@ img[title] { border: 3px solid black; }`} />
         </Disclosure>
       </Exercise>
 
+      <h2 id="autonome">Exercice autonome</h2>
+      <Exercise name="css/autonome-carte" id="exo-autonome-carte" kind="autonomous" title="Exercice autonome — Une carte de profil"
+        hints={[
+          `Écris d'abord le HTML : quel élément regroupe la photo, le nom, le texte et le bouton ?`,
+          `Pour centrer un bloc dont la largeur est limitée, cherche comment répartir automatiquement les marges gauche et droite.`,
+          `Pour un effet au survol, cherche « pseudo-classe hover » sur MDN. Pour une photo ronde, cherche une propriété liée aux coins.`,
+          `Vérifie le contraste de ton bouton avec un outil comme celui de la démo du module Accessibilité.`
+        ]}>
+        <p><strong>Énoncé.</strong> Réalise de zéro la carte de présentation d'une personne, sans écrire de style dans le HTML.</p>
+        <p><strong>Résultat attendu.</strong> Une carte contenant une photo, un nom (titre), une courte description et un bouton. La carte est centrée dans la page, de largeur modeste (environ 20 rem), avec des coins arrondis et une ombre légère. La photo est ronde et de taille modeste. Le texte est centré. Le bouton a un fond coloré, des coins arrondis et un texte lisible (contraste conforme au niveau AA) ; son fond change au survol.</p>
+        <p>Aucun code de départ. Plusieurs solutions valides sont acceptées.</p>
+        <Playground id="css-autonome-carte" html={``} css={``} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<article class="carte">
+  <img src="https://picsum.photos/id/64/200/200" alt="Portrait de Camille" width="120" height="120">
+  <h2>Camille Durand</h2>
+  <p>Développeuse web, passionnée d'accessibilité.</p>
+  <button type="button">Me contacter</button>
+</article>`} />
+          <CodeBlock code={`.carte {
+  max-width: 20rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .2);
+}
+.carte img { border-radius: 50%; width: 120px; height: 120px; }
+.carte button {
+  background: #1d4ed8;
+  color: #fff;
+  border: 0;
+  border-radius: .5rem;
+  padding: .6rem 1.2rem;
+}
+.carte button:hover { background: #1e3a8a; }`} />
+        </Fragment>
+      </Exercise>
+
       <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
-      <h3>La cascade et la spécificité</h3>
-      <p>Quand plusieurs règles ciblent le même élément, laquelle gagne ? Le navigateur compare leur <strong>spécificité</strong> : (id, classes, balises). La plus forte l'emporte ; à égalité, c'est la <strong>dernière écrite</strong> qui gagne (c'est la « cascade »).</p>
-      <Demo name="specificity" />
-      <Playground height="9rem" hidePreview tabs={["css", "html"]} html={`<h1 id="principal" class="titre">De quelle couleur suis-je ?</h1>`} css={`/* Quelle couleur pour le titre ? Fais ton pronostic, puis affiche le résultat. */
-#principal { color: green; }
-.titre { color: red; }
-h1 { color: blue; }`} />
       <Disclosure summary="L'ordre complet de la cascade">
         <p>La spécificité ne départage que des règles de même <strong>origine</strong>. Avant de la comparer, le navigateur classe les déclarations selon leur origine et leur type. Du plus prioritaire au moins prioritaire :</p>
         <div class="table-wrap">
@@ -358,7 +484,7 @@ h1 { color: blue; }`} />
           <li><code>!important</code> <strong>inverse</strong> l'ordre des origines : un <code>!important</code> du navigateur ou de l'utilisateur l'emporte sur celui de l'auteur. C'est ce qui garantit à l'utilisateur d'avoir le dernier mot, par exemple pour l'accessibilité.</li>
           <li>Ce n'est qu'à origine et importance égales que la <strong>spécificité</strong> puis l'<strong>ordre d'écriture</strong> décident. C'est aussi pourquoi les styles par défaut du navigateur (rang 8) cèdent toujours devant les tiens, même avec un sélecteur très peu spécifique.</li>
         </ul>
-        <p>En pratique, évite <code>!important</code> : il rend le débogage difficile et ne se contourne qu'avec un autre <code>!important</code> plus spécifique.</p>
+        <p>Pour <code>!important</code> : voir l'encadré de la section <a href="#conflits">Résoudre un conflit</a>.</p>
       </Disclosure>
       <Disclosure><Fragment slot="summary">Aller plus loin : les couches <code>@layer</code></Fragment>
         <p>Les <strong>couches de cascade</strong> ajoutent un niveau de tri entre l'origine/importance et la spécificité. Elles permettent de décider de l'ordre de priorité de blocs de CSS entiers, sans se battre avec la spécificité des sélecteurs.</p>
@@ -384,9 +510,6 @@ h1 { color: blue; }`} />
 /* Ces règles, hors couche, passent toujours devant Bootstrap */
 .btn { border-radius: 0; }`} />
         <p>À noter : <code>@import</code> doit figurer tout en haut de la feuille. Les couches sont prises en charge par tous les navigateurs récents.</p>
-      </Disclosure>
-      <Disclosure summary="L'héritage">
-        <p>Certaines propriétés (surtout celles du texte : <code>color</code>, <code>font-family</code>, <code>font-size</code>…) se transmettent aux enfants. C'est pour ça qu'un <code>body &#123; font-family: … &#125;</code> suffit pour toute la page. Les propriétés de boîte (<code>margin</code>, <code>border</code>, <code>background</code>…) ne s'héritent pas.</p>
       </Disclosure>
       <Disclosure summary="Les variables CSS (propriétés personnalisées)">
         <p>Idéal pour la charte graphique du projet : on définit les couleurs une fois, on les réutilise partout.</p>
@@ -445,7 +568,7 @@ body   { background: var(--couleur-fond); }`} />
         <p>À noter : la spécificité d'une règle imbriquée est celle du sélecteur complet (<code>.carte h3</code> vaut (0,1,1)). L'imbrication native est prise en charge par tous les navigateurs récents ; elle ne nécessite aucun outil de compilation.</p>
       </Disclosure>
       <Disclosure summary="Déboguer avec les DevTools">
-        <p>Inspecte un élément (clic droit → <em>Inspecter</em>) : le panneau <em>Styles</em> liste toutes les règles qui le ciblent, les déclarations barrées sont celles qui ont perdu la cascade. Tu peux y modifier les valeurs en direct.</p>
+        <p>Inspecte un élément (clic droit → <em>Inspecter</em>) : le panneau <em>Styles</em> liste toutes les règles qui le ciblent, les déclarations barrées sont celles qui ont perdu la cascade. Tu peux y modifier les valeurs en direct. La page <a href="debogage.html#elements">Débogage et DevTools</a> détaille la méthode.</p>
       </Disclosure>
 
       <Callout variant="tip" title="Pour s'entraîner davantage">
@@ -457,6 +580,45 @@ body   { background: var(--couleur-fond); }`} />
   { question: `<code>nav &gt; a</code> cible…`, options: [`tous les liens situés dans nav, à n'importe quelle profondeur`, `le lien placé juste après nav`, `les liens enfants directs de nav`], answer: "c", explain: `&gt; = enfant direct. Un simple espace (nav a) = descendant à n'importe quelle profondeur. + = frère immédiatement suivant.` },
   { question: `<code>#C3C</code> équivaut à…`, options: [`<code>#CC33CC</code>`, `<code>#C3C000</code>`, `<code>#C3CC3C</code>`], answer: "a", explain: `En notation courte, chaque chiffre est doublé : C→CC, 3→33, C→CC.` },
   { question: `Quelle est la méthode recommandée pour lier du CSS ?`, options: [`L'attribut style sur chaque balise`, `Un fichier .css lié par &lt;link&gt; dans le &lt;head&gt;`, `Une balise &lt;style&gt; dans le &lt;body&gt;`], answer: "b", explain: `Un fichier séparé est partagé par toutes les pages et mis en cache par le navigateur.` },
+  { kind: "predict", question: `De quelle couleur est le texte du paragraphe, et a-t-il une bordure ?`, code: `<div class="boite"><p>Bonjour</p></div>
+
+.boite { color: red; border: 1px solid black; }`,
+    options: [
+      { text: `Texte rouge, avec une bordure`, why: `La bordure n'est pas héritée : seule la <code>div</code> en a une.` },
+      { text: `Texte rouge, sans bordure`, why: `Correct : <code>color</code> est héritée, <code>border</code> ne l'est pas.` },
+      { text: `Texte par défaut (noir), sans bordure`, why: `Le texte hérite de la couleur du parent tant qu'aucune règle ne la change.` }
+    ], answer: "b", explain: `Les propriétés du texte (couleur, police…) sont héritées ; les propriétés de boîte (bordure, marges, fond…) ne le sont pas.` },
+  { kind: "predict", question: `Quelle sera la couleur du texte ?`, code: `<p id="intro" class="note">Texte</p>
+
+.note  { color: green; }
+p      { color: blue; }
+#intro { color: red; }`,
+    options: [
+      { text: `Vert, car <code>.note</code> vise précisément le paragraphe`, why: `Une classe (0, 1, 0) est moins spécifique qu'un identifiant (1, 0, 0).` },
+      { text: `Bleu, car <code>p</code> est écrit au milieu`, why: `L'ordre n'intervient qu'à spécificité égale : ici les trois règles ont des spécificités différentes.` },
+      { text: `Rouge, car l'identifiant a la plus forte spécificité`, why: `Correct : (1, 0, 0) l'emporte sur (0, 1, 0) et (0, 0, 1).` }
+    ], answer: "c", explain: `On compare d'abord les identifiants, puis les classes, puis les balises. L'ordre d'écriture ne départage que les égalités.` },
+  { kind: "debug", question: `Le paragraphe devrait être rouge grâce à <code>.alerte</code>, mais il reste gris. Pourquoi ?`, code: `<div id="contenu"><p class="alerte">Attention</p></div>
+
+#contenu p { color: grey; }
+.alerte    { color: red; }`,
+    options: [
+      { text: `<code>.alerte</code> est écrite après : elle devrait gagner`, why: `L'ordre ne départage que des spécificités égales ; ici (1, 0, 1) contre (0, 1, 0).` },
+      { text: `<code>#contenu p</code> est plus spécifique que <code>.alerte</code>`, why: `Correct : il contient un identifiant, qui pèse plus qu'une classe.` },
+      { text: `Une classe ne peut pas modifier la couleur d'un paragraphe`, why: `Une classe peut cibler n'importe quel élément et n'importe quelle propriété.` }
+    ], answer: "b", explain: `Pour corriger : rendre le sélecteur de la classe plus spécifique (<code>#contenu .alerte</code>) ou, mieux, abandonner l'identifiant dans la première règle.` },
+  { kind: "choose", question: `Une règle d'une bibliothèque colore tes boutons en bleu, et tu veux un bouton rouge dans le pied de page uniquement. Quelle solution est la plus saine ?`,
+    options: [
+      { text: `Ajouter <code>!important</code> à ta déclaration`, why: `Cela marche, mais complique la cascade : la prochaine surcharge demandera encore plus de force.` },
+      { text: `Écrire un sélecteur plus précis, comme <code>footer .btn</code>`, why: `Correct : on gagne par la spécificité, sans toucher au reste.` },
+      { text: `Modifier directement le fichier de la bibliothèque`, why: `Ta modification serait perdue à la prochaine mise à jour de la bibliothèque.` }
+    ], answer: "b", explain: `On surcharge une règle en la rendant plus spécifique (ou en l'écrivant plus tard). <code>!important</code> reste un dernier recours.` },
+  { kind: "choose", question: `Un camarade affirme : « Le sélecteur <code>#menu</code> est interdit en CSS. » Que lui réponds-tu ?`,
+    options: [
+      { text: `Il est valide ; on lui préfère les classes par convention, pour la réutilisation et la faible spécificité`, why: `Correct : le standard l'autorise, c'est une bonne pratique qui recommande autre chose.` },
+      { text: `Il est invalide : seuls les sélecteurs de classe sont autorisés`, why: `Les sélecteurs d'identifiant font partie du langage CSS depuis ses débuts.` },
+      { text: `Il est valide, mais seulement une fois par feuille de styles`, why: `C'est l'<em>id</em> dans le HTML qui doit être unique, pas l'usage du sélecteur dans le CSS.` }
+    ], answer: "a", explain: `Il faut distinguer validité (ce que le standard impose) et convention (ce que l'équipe recommande).` },
 ]} />
 
       
