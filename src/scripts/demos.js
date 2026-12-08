@@ -576,7 +576,7 @@
       stage.textContent = "";
       items.forEach((it, i) => {
         const b = h("button", { type: "button", class: "grid-item" + (i === selected ? " is-selected" : ""), text: names[i], "aria-pressed": String(i === selected) });
-        b.style.background = `hsl(${270 + i * 25} 55% 45%)`;
+        b.style.background = `hsl(${270 + i * 25} 55% 34%)`;
         b.addEventListener("click", () => { selected = i; build(); });
         stage.append(b);
       });

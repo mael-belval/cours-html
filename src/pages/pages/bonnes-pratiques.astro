@@ -6,6 +6,9 @@ import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="bonnes-pratiques" description={"Les bonnes pratiques générales du développement web : organisation des fichiers, HTML, CSS, accessibilité, performance et outils."}>
   <Fragment slot="lead">Les habitudes à prendre dès maintenant pour écrire un site propre, lisible, accessible et facile à maintenir. Elles valent pour le projet comme pour la suite.</Fragment>
+      <Callout title="Obligation, recommandation ou convention ?">
+        <p>Dans le cours, trois niveaux se distinguent : une <strong>obligation du standard</strong> (le navigateur ou le validateur la fait respecter : par exemple <code>alt</code> sur <code>&lt;img&gt;</code> ou l'unicité d'un <code>id</code>), une <strong>recommandation générale</strong> (largement admise mais qui admet des exceptions : par exemple un seul <code>h1</code> par page) et une <strong>convention du cours</strong> (un choix d'équipe qui rend le code homogène : par exemple l'indentation ou les noms de fichiers en minuscules). Les pages précisent le niveau quand il compte.</p>
+      </Callout>
       <Callout title="Pourquoi des « bonnes pratiques » ?">
         <p>Un site qui s'affiche correctement n'est pas forcément un site bien fait. Le code est lu bien plus souvent qu'il n'est écrit : par toi dans trois semaines, par ton binôme, par un enseignant, par un moteur de recherche, par un lecteur d'écran. Ces règles rendent ce code prévisible pour tous.</p>
       </Callout>
@@ -55,7 +58,7 @@ import Quiz from '../../components/Quiz.astro';
       <h3>Lisibilité du code</h3>
       <ul>
         <li><strong>Indente</strong> à chaque niveau (2 ou 4 espaces, toujours le même choix) : on doit voir l'arbre DOM en lisant le code.</li>
-        <li>Balises et attributs en minuscules, valeurs d'attributs entre guillemets, balises toujours fermées.</li>
+        <li>Balises et attributs en minuscules, valeurs d'attributs entre guillemets, balises fermées (sauf les éléments vides comme <code>&lt;img&gt;</code> ou <code>&lt;br&gt;</code>) : ce sont des conventions du cours, pas des obligations du standard.</li>
         <li>Commente le <em>pourquoi</em> et découpe les grandes sections (<code>&lt;!-- Menu principal --&gt;</code>), mais ne commente pas l'évident.</li>
         <li>Valide chaque page avec le <a href="https://validator.w3.org/">validateur W3C</a> avant de rendre le projet, et corrige les erreurs en commençant par la première : les suivantes en découlent souvent.</li>
       </ul>
@@ -65,7 +68,7 @@ import Quiz from '../../components/Quiz.astro';
         <li><strong>Une feuille externe</strong>, liée dans toutes les pages. Pas d'attribut <code>style="…"</code> dans le HTML. Voir <a href="css-bases.html#ou-ecrire">où écrire le CSS</a>.</li>
         <li><strong>Des classes plutôt que des identifiants</strong> pour le style : un <code>id</code> est trop spécifique et ne se réutilise pas.</li>
         <li><strong>Des noms de classes qui disent le rôle</strong> (<code>.carte-produit</code>, <code>.bouton-principal</code>), pas l'apparence (<code>.rouge-gras</code>) : demain le bouton sera peut-être bleu.</li>
-        <li>Évite <code>!important</code> : il rend les conflits impossibles à déboguer. Si tu en as besoin, c'est souvent que la structure des sélecteurs est à revoir (voir <a href="css-bases.html#plus-loin">la cascade</a>).</li>
+        <li>Évite <code>!important</code> : il rend les conflits de styles très difficiles à déboguer (il a toutefois des usages légitimes, voir le module CSS). Si tu en as besoin, c'est souvent que la structure des sélecteurs est à revoir (voir <a href="css-bases.html#plus-loin">la cascade</a>).</li>
         <li><strong>Ne te répète pas.</strong> Une valeur utilisée plusieurs fois (couleur, espacement) devient une <a href="css-bases.html#plus-loin">variable CSS</a>. Un même bloc de déclarations commun à plusieurs règles devient une classe.</li>
         <li>Prévois une <strong>charte cohérente</strong> : deux polices au plus, une palette réduite, une échelle d'espacements régulière.</li>
         <li>Préfère les <strong>unités relatives</strong> (<code>rem</code>, <code>%</code>, <code>fr</code>) aux pixels pour les tailles de texte et de conteneurs, et conçois d'abord pour mobile (<a href="responsive.html">responsive</a>).</li>

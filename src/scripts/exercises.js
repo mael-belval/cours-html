@@ -542,7 +542,10 @@
     list.setAttribute("aria-label", "Critères de réussite");
     const items = checks.map((c) => {
       const li = document.createElement("li");
-      li.textContent = c.label;
+      // Le résultat est aussi écrit en texte (masqué à l'écran) : il ne repose pas sur la couleur ni sur l'icône
+      const state = document.createElement("span");
+      state.className = "visually-hidden";
+      li.append(state, c.label);
       list.append(li);
       return li;
     });
@@ -596,6 +599,7 @@
         try { ok = !!c.test(f && f.contentDocument && f.contentDocument.body ? makeCtx(f.contentDocument, f.contentWindow) : ctx); } catch (e) { ok = false; }
         items[i].classList.toggle("pass", ok);
         items[i].classList.toggle("fail", !ok);
+        items[i].firstChild.textContent = ok ? "Validé : " : "Non validé : ";
         if (ok) passed++;
       });
       Object.values(frames).forEach((f) => f.remove());

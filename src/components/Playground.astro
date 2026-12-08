@@ -32,7 +32,7 @@ const code = { html, css };
   data-hide-preview={hidePreview ? '' : undefined}
   data-head={bootstrap ? BOOTSTRAP : head}
 >
-  {tabs.map((lang) => code[lang] !== undefined && <script is:inline type="text/plain" data-lang={lang} set:html={code[lang]}></script>)}
+  {tabs.map((lang) => code[lang] !== undefined && <script is:inline type="text/plain" data-lang={lang} set:html={code[lang].replace(/<\/script/gi, '<\\/script')}></script>)}
 </div>
 
 <script>

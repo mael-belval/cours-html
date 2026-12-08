@@ -574,7 +574,7 @@ textarea.code[hidden] { display: none; }
 
 /* Quiz */
 .quiz { margin-bottom: 2rem; }
-.quiz fieldset { border: 0; padding: 0; margin: 0 0 1.75rem; }
+.quiz fieldset { border: 0; padding: 0; margin: 0 0 1.75rem; min-width: 0; }
 .quiz legend { font-weight: 700; margin-bottom: .6rem; padding: 0; }
 .quiz label {
   display: flex; gap: .6rem; align-items: flex-start; padding: .5rem .75rem; margin-bottom: .35rem;
@@ -744,7 +744,7 @@ html[data-inspect] :focus-visible { outline-color: var(--note); }
 .dom-node--el { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .dom-node--text { color: var(--text-muted); font-style: italic; }
 .dom-node--comment { color: var(--text-muted); border: 1px dashed var(--text-muted); }
-.dom-node .attr { color: var(--m2); font-weight: 400; }
+.dom-node .attr { color: var(--text); font-weight: 400; }
 
 /* Selector tester */
 .sel-sample { font-family: var(--mono); font-size: .85rem; line-height: 1.6; margin: 0; white-space: pre; overflow-x: auto; }
@@ -769,7 +769,7 @@ html[data-inspect] :focus-visible { outline-color: var(--note); }
 .flex-item:nth-child(2n) { padding-block: 1.4rem; }
 .flex-item:nth-child(3n) { padding-inline: 1.6rem; }
 .flex-item.is-selected, .grid-item.is-selected { border-color: var(--text); box-shadow: 0 0 0 3px var(--surface); }
-.grid-item { padding: .6rem; display: grid; place-items: center; min-height: 3rem; }
+.grid-item { padding: .6rem; display: grid; place-items: center; min-height: 3rem; color: #fff; }
 
 /* Position */
 .pos-stage { position: relative; height: 16rem; overflow: auto; background: var(--surface-2); border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1rem; }
@@ -1250,3 +1250,16 @@ dd { margin: 0 0 0 1.25rem; color: var(--text-muted); }
 
 /* Mention à compléter : bien visible tant qu'elle n'est pas renseignée */
 .todo { background: #fef3c7; color: #78350f; border: 1px dashed #b45309; border-radius: .25rem; padding: 0 .35rem; font-weight: 600; }
+
+/* Très petits écrans (320 px) : l'en-tête ne doit pas dépasser de la fenêtre */
+@media (max-width: 24rem) {
+  .site-header__inner { gap: .4rem; padding-inline: .6rem; }
+  .brand { font-size: .95rem; gap: .4rem; min-width: 0; }
+  .brand small { display: none; }
+  .nav-toggle, .icon-btn { padding-inline: .5rem; }
+}
+
+/* Une URL longue dans un lien se coupe au lieu de déborder de la page */
+.content a { overflow-wrap: anywhere; }
+
+.playground__hint { margin: 0; padding: .3rem .75rem; font-size: .8rem; color: var(--text-muted); border-top: 1px solid var(--border); }

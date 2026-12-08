@@ -12,7 +12,7 @@ import Quiz from '../../components/Quiz.astro';
   <Fragment slot="lead">Un framework CSS fournit des styles prêts à l'emploi : on compose sa page avec des classes plutôt que d'écrire tout le CSS soi-même. Bootstrap est le plus répandu, et il est demandé dans le projet.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 3.</Fragment>
       <h2 id="role">À quoi sert un framework CSS ?</h2>
-      <p>Écrire tout le CSS d'un site à la main est possible, mais on retombe toujours sur les mêmes problèmes. Un framework CSS en propose une solution déjà testée :</p>
+      <p>Écrire tout le CSS d'un site à la main est possible, mais on retombe souvent sur les mêmes problèmes. Un framework CSS en propose une solution déjà testée :</p>
       <ul>
         <li><strong>Une base cohérente</strong> : typographie, espacements, couleurs et boutons identiques sur toutes les pages.</li>
         <li><strong>Le responsive</strong> : une grille et des breakpoints prêts à l'emploi (voir le module <a href="responsive.html">Responsive</a>).</li>
@@ -25,7 +25,7 @@ import Quiz from '../../components/Quiz.astro';
       </Callout>
 
       <h2 id="installation">Installation</h2>
-      <p>Le plus simple : lier la feuille de styles depuis un CDN, dans le <code>&lt;head&gt;</code>, <strong>avant</strong> ta propre feuille (pour pouvoir surcharger ses styles).</p>
+      <p>Le plus simple : lier la feuille de styles depuis un CDN (<em>Content Delivery Network</em>, un réseau de serveurs qui distribue des fichiers), dans le <code>&lt;head&gt;</code>, <strong>avant</strong> ta propre feuille (pour pouvoir surcharger ses styles).</p>
       <CodeBlock code={`<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -80,7 +80,7 @@ import Quiz from '../../components/Quiz.astro';
       <p>Une classe avec un infixe s'applique <strong>à partir de</strong> ce breakpoint et au-delà (approche <em>mobile-first</em>).</p>
 
       <h2 id="grille">Containers et grille <span class="section-kind section-kind--demo">Démo</span></h2>
-      <p>Trois niveaux s'emboîtent toujours : <code>.container</code> → <code>.row</code> → <code>.col-*</code>.</p>
+      <p>Dans la structure standard, trois niveaux s'emboîtent : <code>.container</code> → <code>.row</code> → <code>.col-*</code>.</p>
       <ul>
         <li><code>.container</code> centre le contenu et limite sa largeur selon le breakpoint ; <code>.container-fluid</code> occupe toujours 100 %.</li>
         <li><code>.row</code> est une ligne de la grille (basée sur Flexbox).</li>

@@ -45,7 +45,8 @@
     const id = root.dataset.id || null;
     const sources = {};
     root.querySelectorAll('script[type="text/plain"][data-lang]').forEach((s) => {
-      sources[s.dataset.lang] = dedent(s.textContent);
+      // Un « </script » dans le code est écrit « <\/script » dans la page pour ne pas fermer la balise
+      sources[s.dataset.lang] = dedent(s.textContent.replace(/<\\\/script/gi, "</script"));
       s.remove();
     });
     const langs = Object.keys(sources);
@@ -105,6 +106,14 @@
 
       tab.addEventListener("click", () => select(lang));
     });
+
+    // Aide au clavier : visible, et lue avec chaque éditeur (pas de piège au clavier)
+    const kbdHint = document.createElement("p");
+    kbdHint.className = "playground__hint";
+    kbdHint.id = `${uid}-hint`;
+    kbdHint.textContent = "Clavier : Tab insère une indentation ; Échap puis Tab (ou Maj + Tab) quitte l'éditeur.";
+    editors.append(kbdHint);
+    Object.values(textareas).forEach((t) => t.setAttribute("aria-describedby", kbdHint.id));
 
     function select(lang) {
       Object.keys(tabs).forEach((l) => {
@@ -226,6 +235,7 @@
 
       // Tab insère une indentation ; Échap puis Tab permet de sortir de l'éditeur
       let escaped = false;
+      ta.addEventListener("focus", () => { escaped = false; });
       ta.addEventListener("keydown", (e) => {
         if (e.key === "Escape") { escaped = true; return; }
         if (e.key === "Tab" && !escaped && !e.shiftKey) {
