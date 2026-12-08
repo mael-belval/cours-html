@@ -674,7 +674,7 @@ html[data-inspect] :focus-visible { outline-color: var(--note); }
 .control { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
 .control > span:first-child { font-weight: 600; }
 .control output { font-family: var(--mono); color: var(--text-muted); }
-.control select, .control input[type="text"], .control input[type="number"], .demo input[type="text"], .demo textarea {
+.control select, .control input[type="text"], .control input[type="number"], .control input[type="email"], .demo input[type="text"], .demo textarea {
   border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);
   padding: .45rem .6rem; width: 100%;
 }
@@ -1191,6 +1191,10 @@ dd { margin: 0 0 0 1.25rem; color: var(--text-muted); }
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+.form-demo { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-bottom: 1rem; }
+.form-demo > p, .form-demo > .quiz__actions { grid-column: 1 / -1; margin: 0; }
+.request { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ---------- Pédagogie : prérequis, objectifs, synthèse, type d'exercice, indices, quiz ---------- */
 .module-intro {

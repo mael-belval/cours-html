@@ -125,6 +125,30 @@
       { label: "Balises correctement imbriquées, sans <font>, <center> ni attribut style", test: ({ $, pg }) => nestingErrors(pg.code().html) === 0 && !$("font, center, [style]") }
     ],
 
+    /* ===== M3 — Formulaires ===== */
+    "forms/contact-guide": [
+      { label: "Chaque champ (input, textarea) est relié à un label", test: ({ $$ }) => { const f = $$("input:not([type=hidden]):not([type=submit]), textarea, select"); return f.length >= 3 && f.every((e) => e.labels && e.labels.length > 0); } },
+      { label: "Chaque champ a un attribut name non vide", test: ({ $$ }) => { const f = $$("input:not([type=submit]), textarea, select"); return f.length >= 3 && f.every((e) => (e.getAttribute("name") || "").trim() !== ""); } },
+      { label: "L'adresse e-mail utilise le type de champ adapté", test: ({ $$ }) => $$('input[type="email"]').length >= 1 },
+      { label: "Le prénom et l'adresse e-mail sont obligatoires", test: ({ $$ }) => $$("input[required]").length >= 2 },
+      { label: "Le formulaire s'envoie en POST", test: ({ $ }) => !!$("form") && $("form").method === "post" },
+      { label: "Le formulaire envoie vers /contact", test: ({ $ }) => !!$("form") && (($("form").getAttribute("action") || "").trim() === "/contact") },
+      { label: "Un bouton d'envoi est présent", test: ({ $ }) => !!$("button[type=submit], button:not([type]), input[type=submit]") }
+    ],
+    "forms/inscription": [
+      { label: "Chaque champ de saisie est relié à un label (for/id ou label englobant)", test: ({ $$ }) => { const f = $$("input:not([type=hidden]):not([type=submit]), textarea, select"); return f.length >= 8 && f.every((e) => e.labels && e.labels.length > 0 && text(e.labels[0]).length > 0); } },
+      { label: "Chaque champ envoyé a un attribut name", test: ({ $$ }) => { const f = $$("input:not([type=submit]), textarea, select"); return f.length >= 8 && f.every((e) => (e.getAttribute("name") || "").trim() !== ""); } },
+      { label: "Un champ e-mail (type email) et un champ date (type date)", test: ({ $ }) => !!$('input[type="email"]') && !!$('input[type="date"]') },
+      { label: "Un champ numérique borné de 1 à 5 (min et max)", test: ({ $$ }) => $$('input[type="number"]').some((n) => n.min !== "" && n.max !== "" && Number(n.min) >= 1 && Number(n.max) <= 5 && Number(n.min) < Number(n.max)) },
+      { label: "Au moins 3 boutons radio qui partagent un même name", test: ({ $$ }) => { const g = {}; $$('input[type="radio"]').forEach((r) => { g[r.name] = (g[r.name] || 0) + 1; }); return Object.keys(g).some((k) => k && g[k] >= 3); } },
+      { label: "Les boutons radio sont dans un fieldset avec une legend", test: ({ $$ }) => { const r = $$('input[type="radio"]'); return r.length >= 3 && r.every((e) => { const fs = e.closest("fieldset"); return fs && fs.querySelector("legend") && text(fs.querySelector("legend")).length > 0; }); } },
+      { label: "Au moins 2 cases à cocher de centres d'intérêt, plus la case du règlement", test: ({ $$ }) => $$('input[type="checkbox"]').length >= 3 },
+      { label: "Le règlement est une case à cocher obligatoire", test: ({ $$ }) => $$('input[type="checkbox"][required]').length >= 1 },
+      { label: "Un champ de message (textarea)", test: ({ $ }) => !!$("textarea") },
+      { label: "Au moins 3 champs obligatoires (required)", test: ({ $$ }) => $$("[required]").length >= 3 },
+      { label: "Le formulaire s'envoie en POST avec un bouton d'envoi", test: ({ $ }) => !!$("form") && $("form").method === "post" && !!$("button[type=submit], button:not([type]), input[type=submit]") }
+    ],
+
     /* ===== M3 — CSS : sélecteurs & apparence ===== */
     "css/td3-exo1": [
       { label: "#titre est centré", test: ({ $, css }) => css($("#titre"), "text-align") === "center" },

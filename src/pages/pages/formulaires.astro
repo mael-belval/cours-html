@@ -1,0 +1,318 @@
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="formulaires" description={"Module 3 : formulaires HTML, champs, labels, fieldset, GET et POST, validation native et accessibilité, sans JavaScript ni langage serveur."}>
+  <Fragment slot="lead">Un formulaire permet à l'utilisateur d'envoyer des données au serveur : inscription, recherche, message. Aucun JavaScript ni langage serveur n'est nécessaire pour comprendre comment il est construit.</Fragment>
+  <Fragment slot="sources">Prolonge l'Amphi 1 et le TD2 (balises de formulaire).</Fragment>
+
+      <h2 id="anatomie">Anatomie d'un formulaire</h2>
+      <p>La balise <code>&lt;form&gt;</code> regroupe des <strong>contrôles</strong> (champs, boutons). Quand l'utilisateur valide, le navigateur rassemble leurs valeurs et envoie une requête HTTP à l'adresse indiquée.</p>
+      <CodeBlock code={`<form action="/inscription" method="post">
+  <label for="prenom">Prénom</label>
+  <input type="text" id="prenom" name="prenom" required>
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="4"></textarea>
+
+  <button type="submit">Envoyer</button>
+</form>`} />
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Les balises d'un formulaire</caption>
+          <thead><tr><th scope="col">Balise</th><th scope="col">Rôle</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;form&gt;</code></td><td>Regroupe les champs et définit où et comment envoyer les données (<code>action</code>, <code>method</code>)</td></tr>
+            <tr><td><code>&lt;input&gt;</code></td><td>Champ de saisie sur une ligne ; le <code>type</code> en change le comportement. Balise orpheline.</td></tr>
+            <tr><td><code>&lt;label&gt;</code></td><td>Texte qui décrit un champ et lui est associé</td></tr>
+            <tr><td><code>&lt;textarea&gt;</code></td><td>Zone de texte sur plusieurs lignes</td></tr>
+            <tr><td><code>&lt;select&gt;</code> et <code>&lt;option&gt;</code></td><td>Liste déroulante et ses choix</td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td>Bouton ; <code>type="submit"</code> (valeur par défaut) envoie le formulaire</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Exemple de liste déroulante :</p>
+      <CodeBlock code={`<label for="niveau">Niveau</label>
+<select id="niveau" name="niveau">
+  <option value="debutant">Débutant</option>
+  <option value="confirme">Confirmé</option>
+</select>`} />
+      <p>Le texte affiché (« Débutant ») peut différer de la <code>value</code> envoyée au serveur (<code>debutant</code>).</p>
+
+      <h2 id="champs">Les champs et leurs attributs</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Les attributs principaux d'un champ</caption>
+          <thead><tr><th scope="col">Attribut</th><th scope="col">Rôle</th></tr></thead>
+          <tbody>
+            <tr><td><code>name</code></td><td>Nom sous lequel la donnée est envoyée. <strong>Sans <code>name</code>, le champ n'est pas envoyé.</strong></td></tr>
+            <tr><td><code>value</code></td><td>Valeur initiale du champ ; pour un bouton radio ou une case à cocher, valeur envoyée quand il est coché</td></tr>
+            <tr><td><code>type</code></td><td>Nature de la donnée attendue : détermine le clavier, le widget et la validation</td></tr>
+            <tr><td><code>placeholder</code></td><td>Exemple de saisie affiché tant que le champ est vide ; il disparaît à la frappe</td></tr>
+            <tr><td><code>required</code></td><td>Champ obligatoire : l'envoi est bloqué s'il est vide</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="types">Choisir le bon type</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Principaux types de champs</caption>
+          <thead><tr><th scope="col"><code>type</code></th><th scope="col">Usage</th><th scope="col">Ce que le navigateur apporte</th></tr></thead>
+          <tbody>
+            <tr><td><code>text</code></td><td>Texte court (par défaut)</td><td>Rien de particulier</td></tr>
+            <tr><td><code>email</code></td><td>Adresse e-mail</td><td>Vérifie la forme <code>x@y</code> ; clavier mobile avec @</td></tr>
+            <tr><td><code>password</code></td><td>Mot de passe</td><td>Masque les caractères saisis (sans rien chiffrer)</td></tr>
+            <tr><td><code>number</code></td><td>Une quantité (nombre de places, âge)</td><td>Refuse les lettres ; accepte <code>min</code>, <code>max</code>, <code>step</code></td></tr>
+            <tr><td><code>date</code></td><td>Une date</td><td>Sélecteur de date natif</td></tr>
+            <tr><td><code>checkbox</code></td><td>Un choix oui/non, ou plusieurs choix cumulables</td><td>Case à cocher</td></tr>
+            <tr><td><code>radio</code></td><td>Un seul choix parmi plusieurs</td><td>Boutons exclusifs entre eux s'ils partagent le même <code>name</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <Callout variant="warn" title="Number n'est pas pour tous les nombres">
+        <p>Un code postal, un numéro de téléphone ou un numéro de sécurité sociale sont des <em>identifiants</em>, pas des quantités : on n'additionne pas deux codes postaux et un zéro initial (<code>06000</code>) serait perdu. On les saisit avec <code>type="text"</code> (ou <code>tel</code>) et, si besoin, un attribut <code>pattern</code> (voir plus bas).</p>
+      </Callout>
+
+      <h2 id="labels">Le label : relier un texte à son champ</h2>
+      <p>Chaque champ doit avoir un <code>&lt;label&gt;</code>. Il est <strong>cliquable</strong> (cliquer sur le texte active le champ, très utile pour les petites cases à cocher) et c'est lui que lit un <strong>lecteur d'écran</strong> quand le champ prend le focus. Deux écritures valent l'association :</p>
+      <div class="two-col">
+        <CodeBlock code={`<!-- 1. Avec for et id -->
+<label for="mail">E-mail</label>
+<input type="email" id="mail" name="mail">`} />
+        <CodeBlock code={`<!-- 2. Le label englobe le champ -->
+<label>
+  E-mail
+  <input type="email" name="mail">
+</label>`} />
+      </div>
+      <p>Avec la première écriture, la valeur de <code>for</code> doit être <strong>identique à l'<code>id</code></strong> du champ (et non à son <code>name</code>). L'<code>id</code> doit être unique dans la page.</p>
+      <Callout variant="warn" title="Le placeholder n'est pas un label">
+        <p>Le <code>placeholder</code> disparaît dès qu'on tape, son contraste est souvent faible et beaucoup de lecteurs d'écran ne l'annoncent pas de façon fiable. Il peut compléter le label (un exemple de saisie), jamais le remplacer.</p>
+      </Callout>
+
+      <h2 id="groupes">Regrouper des champs : fieldset et legend</h2>
+      <p>Pour un groupe de choix liés (boutons radio, cases à cocher), on utilise <code>&lt;fieldset&gt;</code> et <code>&lt;legend&gt;</code> : la légende est lue avant chaque choix, ce qui donne le contexte (« Niveau : débutant »).</p>
+      <CodeBlock code={`<fieldset>
+  <legend>Votre niveau</legend>
+  <label><input type="radio" name="niveau" value="debutant"> Débutant</label>
+  <label><input type="radio" name="niveau" value="confirme"> Confirmé</label>
+</fieldset>`} />
+      <ul>
+        <li>Les boutons radio d'un même groupe partagent le <strong>même <code>name</code></strong> : c'est ce qui les rend exclusifs.</li>
+        <li>Les cases à cocher d'un groupe peuvent aussi partager un <code>name</code> ; le serveur reçoit alors une valeur par case cochée.</li>
+      </ul>
+
+      <h2 id="envoi">Envoyer les données : <code>action</code> et <code>method</code> <span class="section-kind section-kind--demo">Démo</span></h2>
+      <ul>
+        <li><code>action</code> : l'URL qui recevra la requête. Sans <code>action</code>, le formulaire est envoyé à la page courante.</li>
+        <li><code>method</code> : <code>get</code> (par défaut) ou <code>post</code>, les deux méthodes vues dans <a href="internet-web.html#get-post">le module Internet &amp; Web</a>.</li>
+      </ul>
+      <p>Avec <code>get</code>, les couples <code>name=value</code> sont ajoutés à l'URL (<code>/recherche?q=chaise</code>) : on peut mettre le résultat en favori, ce qui convient à une <strong>recherche</strong>. Avec <code>post</code>, ils sont placés dans le corps de la requête : adapté à une <strong>inscription</strong>, un message ou tout ce qui modifie des données.</p>
+      <p>Remplis le formulaire ci-dessous et observe la requête construite. Change la méthode, décoche la newsletter, et repère le champ qui n'apparaît jamais :</p>
+      <Demo name="form-request" />
+      <ul>
+        <li>Un champ <strong>sans <code>name</code></strong> n'est jamais envoyé.</li>
+        <li>Une case <strong>non cochée</strong> n'est pas envoyée du tout.</li>
+        <li>Pour une liste déroulante, c'est la <code>value</code> de l'option qui part, pas son texte.</li>
+      </ul>
+
+      <h2 id="validation">La validation native</h2>
+      <p>Le navigateur peut contrôler les champs <strong>avant</strong> d'envoyer le formulaire, sans une ligne de JavaScript, grâce à des attributs :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Attributs de validation</caption>
+          <thead><tr><th scope="col">Attribut</th><th scope="col">Contrainte</th><th scope="col">Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><code>required</code></td><td>Champ non vide</td><td><code>&lt;input required&gt;</code></td></tr>
+            <tr><td><code>type</code></td><td>Format attendu (e-mail, nombre, date…)</td><td><code>type="email"</code></td></tr>
+            <tr><td><code>min</code>, <code>max</code></td><td>Bornes d'un nombre ou d'une date</td><td><code>min="18" max="120"</code></td></tr>
+            <tr><td><code>minlength</code>, <code>maxlength</code></td><td>Longueur du texte</td><td><code>minlength="8"</code></td></tr>
+            <tr><td><code>pattern</code></td><td>Expression régulière que le texte doit respecter en entier</td><td><code>pattern="[0-9]&#123;5&#125;"</code> (5 chiffres)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Si une contrainte n'est pas respectée, le navigateur bloque l'envoi et affiche un message près du champ. L'attribut <code>title</code> sert à expliquer le format attendu d'un <code>pattern</code>. L'attribut <code>novalidate</code> sur <code>&lt;form&gt;</code> désactive ces contrôles.</p>
+      <Callout variant="warn" title="La validation côté client ne remplace jamais la validation côté serveur">
+        <p>Les attributs HTML améliorent le confort de l'utilisateur honnête, mais n'importe qui peut les contourner : désactiver la validation, modifier le HTML dans les outils de développement ou envoyer la requête sans formulaire. Le <strong>serveur</strong> doit donc revérifier chaque donnée reçue. Essaie :</p>
+      </Callout>
+      <Demo name="form-validation" />
+
+      <h2 id="exercices">Exercices</h2>
+      <Exercise name="forms/contact-guide" id="exo-contact" title="Exercice guidé — Réparer un formulaire de contact"
+        hints={[
+          `Regarde ce que lit un lecteur d'écran sur le champ : aucun texte n'est relié à lui.`,
+          `Un label relié par <code>for</code> ne fonctionne que si le champ a un <code>id</code> égal à la valeur de <code>for</code>.`,
+          `Il manque aussi l'attribut qui donne un nom à la donnée envoyée, et celui qui fixe la méthode d'envoi.`
+        ]}>
+        <p>Ce formulaire s'affiche, mais il est inutilisable : les textes ne sont reliés à aucun champ, rien ne serait envoyé au serveur et l'adresse e-mail n'est pas vérifiée. Corrige-le en suivant les étapes :</p>
+        <ol class="steps">
+          <li>Associe chaque champ à un vrai <code>&lt;label&gt;</code>.</li>
+          <li>Donne un nom à chaque champ pour qu'il soit envoyé.</li>
+          <li>Utilise le type de champ adapté à une adresse e-mail.</li>
+          <li>Rends obligatoires le prénom et l'e-mail.</li>
+          <li>Envoie les données en POST à l'adresse <code>/contact</code>.</li>
+        </ol>
+        <Playground id="forms-contact" html={`<form>
+  Prénom <input>
+  <br>
+  Adresse e-mail <input>
+  <br>
+  Message <textarea></textarea>
+  <br>
+  <button>Envoyer</button>
+</form>`} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<form action="/contact" method="post">
+  <p>
+    <label for="prenom">Prénom</label>
+    <input type="text" id="prenom" name="prenom" required>
+  </p>
+  <p>
+    <label for="email">Adresse e-mail</label>
+    <input type="email" id="email" name="email" required>
+  </p>
+  <p>
+    <label for="message">Message</label>
+    <textarea id="message" name="message"></textarea>
+  </p>
+  <button type="submit">Envoyer</button>
+</form>`} />
+        </Fragment>
+      </Exercise>
+
+      <Exercise name="forms/inscription" id="exo-inscription" kind="autonomous" title="Exercice autonome — Un formulaire d'inscription accessible"
+        hints={[
+          `Liste d'abord chaque donnée à recueillir, puis cherche pour chacune le type de champ le plus adapté (MDN : « input »).`,
+          `Un groupe de choix exclusifs a besoin d'un nom partagé et d'une balise qui regroupe les choix avec une légende.`,
+          `Pour borner le nombre de participants, cherche les attributs de contrainte d'un champ numérique.`,
+          `Chaque champ doit être « annoncé » par un texte relié : vérifie en cliquant sur le texte, le curseur doit entrer dans le champ.`
+        ]}>
+        <p><strong>Énoncé.</strong> Crée le formulaire d'inscription à un atelier d'initiation au web.</p>
+        <p><strong>Résultat attendu.</strong> Le formulaire recueille : le nom, l'adresse e-mail, la date de naissance, le nombre de participants (de 1 à 5), le niveau (débutant, intermédiaire ou confirmé, un seul choix), les centres d'intérêt (au moins deux cases à cocher, plusieurs choix possibles), un message libre et l'acceptation obligatoire du règlement. Il s'envoie en POST. Tous les champs sont utilisables avec un lecteur d'écran et au clavier.</p>
+        <p>Pas de code de départ. Plusieurs écritures valides sont acceptées (label englobant ou relié par <code>for</code>, par exemple).</p>
+        <Playground id="forms-inscription" html={``} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<form action="/inscription" method="post">
+  <p>
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" name="nom" required>
+  </p>
+  <p>
+    <label for="email">Adresse e-mail</label>
+    <input type="email" id="email" name="email" required>
+  </p>
+  <p>
+    <label for="naissance">Date de naissance</label>
+    <input type="date" id="naissance" name="naissance" required>
+  </p>
+  <p>
+    <label for="nb">Nombre de participants (1 à 5)</label>
+    <input type="number" id="nb" name="nb" min="1" max="5" value="1" required>
+  </p>
+  <fieldset>
+    <legend>Niveau</legend>
+    <label><input type="radio" name="niveau" value="debutant" required> Débutant</label>
+    <label><input type="radio" name="niveau" value="intermediaire"> Intermédiaire</label>
+    <label><input type="radio" name="niveau" value="confirme"> Confirmé</label>
+  </fieldset>
+  <fieldset>
+    <legend>Centres d'intérêt</legend>
+    <label><input type="checkbox" name="interets" value="html"> HTML</label>
+    <label><input type="checkbox" name="interets" value="css"> CSS</label>
+    <label><input type="checkbox" name="interets" value="accessibilite"> Accessibilité</label>
+  </fieldset>
+  <p>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+  </p>
+  <p>
+    <label><input type="checkbox" name="reglement" value="oui" required> J'accepte le règlement</label>
+  </p>
+  <button type="submit">S'inscrire</button>
+</form>`} />
+        </Fragment>
+      </Exercise>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <Disclosure summary="L'attribut autocomplete">
+        <p>Avec <code>autocomplete="email"</code>, <code>"given-name"</code>, <code>"postal-code"</code>…, le navigateur propose de remplir le champ à la place de l'utilisateur. C'est une aide à l'accessibilité (WCAG 1.3.5) et un gain de temps sur mobile.</p>
+      </Disclosure>
+      <Disclosure summary="Aider l'utilisateur à corriger : aria-describedby">
+        <p>Un texte d'aide (« 8 caractères minimum ») peut être relié au champ par <code>aria-describedby="id-de-l-aide"</code> : le lecteur d'écran le lit après le label.</p>
+      </Disclosure>
+      <Disclosure summary="Envoyer un fichier">
+        <p>Un champ <code>type="file"</code> exige <code>method="post"</code> et <code>enctype="multipart/form-data"</code> sur le formulaire.</p>
+      </Disclosure>
+
+      <Callout variant="tip" title="Pour s'entraîner davantage">
+        <p><a href="exos-bonus.html#html">Exercices bonus</a> : un formulaire de contact complet, à écrire seul·e.</p>
+      </Callout>
+
+      <h2 id="quiz">Quiz</h2>
+      <Quiz questions={[
+  { question: `Quel attribut du <code>&lt;label&gt;</code> le relie à un champ ?`, options: [`<code>for</code>, dont la valeur est l'<code>id</code> du champ`, `<code>for</code>, dont la valeur est le <code>name</code> du champ`, `<code>name</code>, identique à celui du champ`], answer: "a", explain: `Le label et le champ sont reliés par <code>for</code> = <code>id</code>. Le <code>name</code> ne sert qu'à nommer la donnée envoyée au serveur.` },
+  { question: `Pourquoi des boutons radio exclusifs entre eux doivent-ils avoir le même <code>name</code> ?`, options: [`Le même <code>name</code> les place dans un même groupe : cocher l'un décoche les autres`, `Pour que le <code>label</code> fonctionne`, `Pour qu'ils aient tous la même valeur envoyée`], answer: "a", explain: `Le navigateur utilise <code>name</code> pour former le groupe. Chaque bouton garde sa propre <code>value</code>.` },
+  { kind: "predict", question: `Voici le formulaire. L'utilisateur saisit « chaise » et choisit « Note » dans la liste. Quelle URL est demandée ?`, code: `<form action="/recherche" method="get">
+  <input type="search" name="q">
+  <select name="tri">
+    <option value="prix">Prix</option>
+    <option value="note">Note</option>
+  </select>
+  <button>OK</button>
+</form>`,
+    options: [
+      { text: `<code>/recherche?q=chaise&amp;tri=note</code>`, why: `Correct : les noms des champs, et la <code>value</code> de l'option.` },
+      { text: `<code>/recherche?q=chaise&amp;tri=Note</code>`, why: `Le navigateur envoie la <code>value</code> de l'option (<code>note</code>), pas le texte affiché dans la liste (« Note »).` },
+      { text: `<code>/recherche?search=chaise&amp;tri=note</code>`, why: `Le nom du paramètre vient de l'attribut <code>name</code> (<code>q</code>), pas du <code>type</code>.` }
+    ], answer: "a", explain: `La méthode <code>get</code> ajoute <code>name=value</code> à l'URL pour chaque champ nommé.` },
+  { kind: "predict", question: `Quelles données ce formulaire envoie-t-il si la case est cochée et le code postal rempli (« 80000 ») ?`, code: `<form method="post">
+  <input type="text" name="cp" value="80000">
+  <input type="text" id="ville" value="Amiens">
+  <label><input type="checkbox" name="news" value="oui"> Newsletter</label>
+</form>`,
+    options: [
+      { text: `<code>cp=80000&amp;news=oui</code>`, why: `Correct : le champ sans <code>name</code> est ignoré, la case cochée est envoyée avec sa <code>value</code>.` },
+      { text: `<code>cp=80000&amp;ville=Amiens&amp;news=oui</code>`, why: `L'<code>id</code> ne remplace pas le <code>name</code> : sans <code>name</code>, le champ n'est pas envoyé.` },
+      { text: `<code>cp=80000&amp;news=on</code>`, why: `<code>on</code> est la valeur par défaut d'une case sans attribut <code>value</code> ; ici <code>value="oui"</code> est précisée.` }
+    ], answer: "a", explain: `Seuls les champs qui ont un <code>name</code> sont envoyés, et une case n'est envoyée que si elle est cochée.` },
+  { kind: "debug", question: `L'utilisateur clique sur « E-mail » mais le champ ne reçoit pas le focus. Pourquoi ?`, code: `<label for="mail">E-mail</label>
+<input type="email" name="mail">`,
+    options: [
+      { text: `Le champ n'a pas d'attribut <code>id="mail"</code>`, why: `Correct : <code>for</code> désigne un <code>id</code>, et aucun champ n'en possède ici.` },
+      { text: `Un <code>type="email"</code> ne peut pas avoir de label`, why: `Tous les types de champs peuvent et doivent avoir un label.` },
+      { text: `Le <code>label</code> doit être placé après le champ`, why: `Sa position n'a pas d'importance quand <code>for</code> est correct.` }
+    ], answer: "a", explain: `Sans <code>id</code> correspondant, le label n'est relié à rien. Ajouter <code>id="mail"</code> règle le problème.` },
+  { kind: "debug", question: `Dans ce groupe de niveaux, on peut cocher les trois boutons en même temps. Quelle est l'erreur ?`, code: `<label><input type="radio" name="n1" value="a"> Débutant</label>
+<label><input type="radio" name="n2" value="b"> Confirmé</label>
+<label><input type="radio" name="n3" value="c"> Expert</label>`,
+    options: [
+      { text: `Les trois boutons ont des <code>name</code> différents : ils ne forment pas un groupe`, why: `Correct : c'est le <code>name</code> commun qui rend les boutons exclusifs.` },
+      { text: `Il manque l'attribut <code>checked</code> sur chacun`, why: `<code>checked</code> sert à pré-sélectionner, pas à rendre les choix exclusifs.` },
+      { text: `Les <code>value</code> doivent être des nombres`, why: `Une <code>value</code> peut être n'importe quel texte.` }
+    ], answer: "a", explain: `Les boutons radio d'un même groupe partagent le même <code>name</code>, et un <code>fieldset</code> avec une <code>legend</code> donne le contexte.` },
+  { kind: "choose", question: `Quel champ pour saisir un code postal français de 5 chiffres (par exemple <code>06000</code>) ?`,
+    options: [
+      { text: `<code>&lt;input type="number"&gt;</code>`, why: `Un code postal est un identifiant, pas une quantité : le zéro initial pourrait être perdu.` },
+      { text: `<code>&lt;input type="text" pattern="[0-9]&#123;5&#125;"&gt;</code>`, why: `Correct : texte (le zéro est conservé) et contrainte de format.` },
+      { text: `<code>&lt;input type="text"&gt;</code> sans autre attribut`, why: `Valide, mais n'aide pas l'utilisateur : aucune erreur n'est signalée à la saisie.` }
+    ], answer: "b", explain: `Le type <code>number</code> est réservé aux valeurs numériques manipulables ; <code>pattern</code> exprime la contrainte de format.` },
+  { kind: "choose", question: `Un site vérifie l'âge minimum avec <code>min="18"</code> sur le champ. Est-ce suffisant pour refuser les mineurs ?`,
+    options: [
+      { text: `Oui : le navigateur bloque l'envoi`, why: `Il ne bloque que ceux qui passent par le formulaire du navigateur.` },
+      { text: `Oui, si on ajoute aussi <code>required</code>`, why: `Cela rend le champ obligatoire mais ne change rien au contournement possible.` },
+      { text: `Non : le serveur doit revérifier la valeur reçue`, why: `Correct : la validation HTML est une aide, pas une protection.` }
+    ], answer: "c", explain: `La requête peut être modifiée ou envoyée sans le formulaire. La validation côté client améliore l'expérience ; seule la validation côté serveur garantit les données.` },
+  { kind: "choose", question: `Pour chacun de ces cas, quelle méthode est la plus adaptée ? Un moteur de recherche interne ; un formulaire de commande.`,
+    options: [
+      { text: `Recherche en <code>get</code>, commande en <code>post</code>`, why: `Correct : une recherche se partage par son URL ; une commande modifie des données.` },
+      { text: `Recherche en <code>post</code>, commande en <code>get</code>`, why: `Inversé : une commande en GET pourrait être rejouée par simple rechargement ou lien.` },
+      { text: `<code>post</code> pour les deux, car <code>get</code> est dépassé`, why: `GET reste la méthode normale pour lire et chercher.` }
+    ], answer: "a", explain: `GET pour consulter (URL partageable, mise en favori), POST pour envoyer des données qui provoquent une action.` },
+]} />
+</Page>
