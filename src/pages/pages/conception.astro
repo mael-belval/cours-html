@@ -1,0 +1,283 @@
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="conception" description={"Conception d'interfaces centrée utilisateur : besoin, persona, scénario, parcours, wireframe, maquette, prototype, hiérarchie visuelle, test utilisateur et exercices."}>
+  <Fragment slot="lead">Avant d'écrire une ligne de HTML, on se demande pour qui l'on construit et ce que ces personnes veulent faire. C'est le point de départ du maquettage du TD1 et de ton projet.</Fragment>
+  <Fragment slot="sources">Complète le TD1 (observation de sites et maquettage).</Fragment>
+
+      <h2 id="besoin">Besoin utilisateur et solution technique</h2>
+      <p>Un <strong>besoin utilisateur</strong> décrit ce que la personne cherche à accomplir et pourquoi, sans dire comment. Une <strong>solution technique</strong> est une façon d'y répondre. Les confondre est l'erreur la plus fréquente : on code une réponse sans avoir vérifié la question.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Besoins et solutions techniques</caption>
+          <thead><tr><th scope="col">Formulé comme une solution</th><th scope="col">Le vrai besoin</th></tr></thead>
+          <tbody>
+            <tr><td>« Il faut un carrousel en page d'accueil. »</td><td>Les visiteurs veulent repérer rapidement les nouveautés.</td></tr>
+            <tr><td>« Mettons un menu burger. »</td><td>Sur petit écran, l'utilisateur veut atteindre les rubriques principales sans encombrer l'écran.</td></tr>
+            <tr><td>« Ajoutons un formulaire de contact. »</td><td>Une personne veut poser une question et recevoir une réponse sans chercher un numéro.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un besoin se formule souvent ainsi : <em>« En tant que [qui], je veux [faire quoi] afin de [pourquoi]. »</em> Plusieurs solutions techniques peuvent y répondre : c'est ensuite que l'on choisit, avec les contraintes du projet.</p>
+
+      <h2 id="personas">Personas et scénarios</h2>
+      <p>Un <strong>persona</strong> est un utilisateur type, fictif mais réaliste, construit à partir d'observations (entretiens, statistiques). Il rend les besoins concrets et évite de concevoir « pour tout le monde ». Un <strong>scénario d'utilisation</strong> raconte comment ce persona utilise le site dans une situation précise.</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Persona : Lucas, 19 ans</h3>
+          <ul>
+            <li>Étudiant, se déplace à vélo.</li>
+            <li>Utilise surtout son téléphone, souvent d'une seule main.</li>
+            <li><strong>Objectif</strong> : faire réparer son vélo vite et à petit prix.</li>
+            <li><strong>Frustration</strong> : devoir chercher les horaires et le prix sur des pages encombrées.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scénario</h3>
+          <p>Lucas a crevé en rentrant des cours. Devant la boutique de l'atelier, il sort son téléphone pour savoir si c'est ouvert, ce que coûte une crevaison, et réserver un créneau. Il veut le faire en quelques secondes, avant de perdre le signal.</p>
+        </div>
+      </div>
+      <p>Le scénario révèle des exigences que le persona seul ne donne pas : horaires immédiatement visibles, gros bouton de réservation, page rapide et lisible sur mobile.</p>
+
+      <h2 id="parcours">Le parcours utilisateur</h2>
+      <p>Le <strong>parcours utilisateur</strong> décrit, étape par étape, ce que fait la personne pour atteindre son objectif, ce qu'elle pense et où elle est bloquée. Il montre où l'interface doit aider.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Parcours de Lucas : réserver une réparation</caption>
+          <thead><tr><th scope="col">Étape</th><th scope="col">Action</th><th scope="col">Ce qu'il pense</th><th scope="col">Obstacle possible</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Arriver</th><td>Ouvre le site sur mobile</td><td>« C'est ouvert ? »</td><td>Horaires cachés dans une page secondaire</td></tr>
+            <tr><th scope="row">2. Choisir</th><td>Consulte les tarifs</td><td>« Combien pour une crevaison ? »</td><td>Tarifs dans un PDF</td></tr>
+            <tr><th scope="row">3. Réserver</th><td>Remplit un formulaire</td><td>« Pourvu que ce soit rapide »</td><td>Trop de champs, boutons trop petits</td></tr>
+            <tr><th scope="row">4. Confirmer</th><td>Lit la confirmation</td><td>« C'est bon ? »</td><td>Message absent ou ambigu</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="maquettage">Wireframe, maquette, prototype</h2>
+      <p>Trois étapes de plus en plus précises permettent de décider de l'interface <em>avant</em> de la coder :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Wireframe, maquette et prototype</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Wireframe</th><th scope="col">Maquette</th><th scope="col">Prototype</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ce que c'est</th><td>Un schéma de la structure : zones, blocs, emplacement des éléments</td><td>Le rendu visuel fidèle : couleurs, typographie, images, vrais textes</td><td>Une maquette <em>cliquable</em> qui simule la navigation</td></tr>
+            <tr><th scope="row">Fidélité</th><td>Faible : gris, formes simples</td><td>Élevée</td><td>Élevée, avec interactions</td></tr>
+            <tr><th scope="row">Sert à</th><td>Se mettre d'accord sur la structure et la priorité des contenus</td><td>Valider l'apparence et la charte graphique</td><td>Tester les parcours avec de vrais utilisateurs</td></tr>
+            <tr><th scope="row">Outils</th><td>Papier, Figma, Moqups</td><td>Figma, Canva</td><td>Figma, Pencil Project</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On commence par le wireframe : il est rapide à changer, et il évite de discuter de couleurs avant d'avoir décidé où placer l'information.</p>
+
+      <h2 id="principes">Quelques principes de mise en forme</h2>
+      <div class="two-col">
+        <div class="card"><h3>Hiérarchie visuelle</h3><p>Ce qui est important se voit en premier : taille, graisse, contraste, position. Un seul titre dominant par écran, des niveaux clairement distincts.</p></div>
+        <div class="card"><h3>Espacement</h3><p>L'espace regroupe et sépare : des éléments liés sont proches, des groupes distincts sont séparés. Un espace généreux rend la page respirable.</p></div>
+        <div class="card"><h3>Alignement</h3><p>Aligner les éléments sur les mêmes bords crée de l'ordre. Une rupture d'alignement doit être voulue.</p></div>
+        <div class="card"><h3>Cohérence graphique</h3><p>Un même type d'élément a toujours le même aspect (tous les boutons principaux se ressemblent) : l'utilisateur comprend sans réapprendre.</p></div>
+      </div>
+      <p>Compare ces deux rendus du même contenu : le second applique les quatre principes.</p>
+      <Playground height="14rem" stacked tabs={["css", "html"]} html={`<div class="avant">
+  <p>Atelier vélo</p>
+  <p>Horaires</p>
+  <p>Lundi au samedi 9h-18h</p>
+  <button>Réserver</button>
+</div>
+
+<div class="apres">
+  <h2>Atelier vélo</h2>
+  <p class="etiquette">Horaires</p>
+  <p>Lundi au samedi, 9 h – 18 h</p>
+  <button>Réserver</button>
+</div>`} css={`.avant, .apres { max-width: 18rem; margin-bottom: 1rem; }
+.avant p { margin: 0; font-size: 14px; }
+.avant button { font-size: 12px; }
+
+.apres { padding: 1rem; border: 1px solid #cbd5e1; border-radius: .5rem; }
+.apres h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+.apres .etiquette { margin: 0 0 .25rem; font-size: .85rem; font-weight: bold; text-transform: uppercase; color: #475569; }
+.apres p { margin: 0 0 1rem; }
+.apres button { background: #1d4ed8; color: white; border: 0; border-radius: .375rem; padding: .75rem 1.25rem; font-size: 1rem; }`} />
+
+      <h2 id="test">Tester avec de vraies personnes</h2>
+      <p>Un test utilisateur simple, que tu peux faire sur ton projet avec trois à cinq personnes :</p>
+      <ol class="steps">
+        <li><strong>Choisir 2 ou 3 tâches</strong> tirées des scénarios (« trouve le prix d'une crevaison », « réserve un créneau »).</li>
+        <li><strong>Donner la consigne sans guider</strong> : on explique l'objectif, pas où cliquer.</li>
+        <li><strong>Observer sans aider</strong> : on note où la personne hésite, se trompe ou abandonne. Elle peut réfléchir à voix haute.</li>
+        <li><strong>Relever</strong> : tâche réussie ou non, temps, remarques, blocages.</li>
+        <li><strong>Corriger les problèmes les plus graves</strong>, puis recommencer avec d'autres personnes.</li>
+      </ol>
+      <Callout variant="tip" title="À retenir">
+        <p>Si plusieurs personnes butent au même endroit, le problème vient de l'interface, pas des personnes. Cinq testeurs révèlent déjà la plupart des blocages importants.</p>
+      </Callout>
+
+      <h2 id="exercices">Exercices</h2>
+      <Exercise name="ux/besoin" id="exo-besoin" kind="autonomous" title="Du besoin à la maquette d'une interface"
+        hints={[
+          `Commence par un wireframe sur papier : place les informations dans l'ordre où Lucas en a besoin. Prends-le en photo : ce sera ta preuve de démarche.`,
+          `Pense « mobile d'abord » : un seul bloc de contenu par ligne, des boutons larges.`,
+          `Hiérarchie visuelle : comment fais-tu pour que le titre, les sous-titres et le texte se distinguent ? Cherche les unités de taille de police.`,
+          `Vérifie le contraste de ton bouton avec l'outil de la démo du module Accessibilité.`
+        ]}>
+        <p><strong>Besoin.</strong> Lucas (voir le persona ci-dessus) est devant la boutique, sur son téléphone : « Je veux savoir tout de suite si l'atelier est ouvert, voir le prix d'une réparation et réserver un créneau, sans devoir chercher. »</p>
+        <p><strong>Travail demandé.</strong></p>
+        <ol class="steps">
+          <li>Dessine d'abord un wireframe de la page (sur papier ou dans un outil) : cette étape n'est pas vérifiée automatiquement.</li>
+          <li>Transforme-le en maquette HTML/CSS, pensée pour un écran de 360 px de large.</li>
+        </ol>
+        <p><strong>Résultat attendu.</strong> Un titre principal avec le nom de l'atelier ; une partie « Horaires » (au moins 5 lignes) et une partie « Tarifs » (au moins 3 lignes), chacune avec son sous-titre ; un bouton « Réserver » visible <em>sans défiler</em>, assez grand pour le doigt et lisible ; une hiérarchie visuelle claire (titre, sous-titres et texte courant de tailles décroissantes) ; aucun défilement horizontal.</p>
+        <p>Aucun code de départ.</p>
+        <Playground id="ux-besoin" html={``} css={``} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<header>
+  <h1>Atelier vélo</h1>
+  <p><a class="bouton" href="#reservation">Réserver</a></p>
+</header>
+<main>
+  <section>
+    <h2>Horaires</h2>
+    <ul>
+      <li>Lundi : 9 h – 18 h</li>
+      <li>Mardi : 9 h – 18 h</li>
+      <li>Mercredi : 9 h – 18 h</li>
+      <li>Jeudi : 9 h – 18 h</li>
+      <li>Vendredi : 9 h – 18 h</li>
+      <li>Samedi : 10 h – 16 h</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Tarifs</h2>
+    <ul>
+      <li>Crevaison : 12 €</li>
+      <li>Révision : 59 €</li>
+      <li>Changement de freins : 25 €</li>
+    </ul>
+  </section>
+</main>`} />
+          <CodeBlock code={`body { font-size: 1rem; line-height: 1.5; }
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.4rem; margin: 1.5rem 0 .5rem; }
+.bouton {
+  display: block;
+  background: #1d4ed8;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 1rem;
+  border-radius: .5rem;
+}`} />
+        </Fragment>
+      </Exercise>
+
+      <Exercise name="ux/conformite" id="exo-conformite" title="Vérifier la conformité d'une interface à des spécifications"
+        hints={[
+          `Parcours les spécifications une par une : pour chacune, repère dans le code ce qui l'enfreint.`,
+          `Le contraste se calcule : un texte blanc sur un fond trop clair échoue. Essaie un fond plus foncé.`,
+          `Un champ avec seulement un placeholder n'a pas de label : ajoute un vrai <code>label</code> relié au champ.`,
+          `Pour que les deux boutons se ressemblent, compare leurs règles ligne à ligne.`
+        ]}>
+        <p>Voici le cahier des charges d'un petit formulaire de réservation de salle, et une première version de l'interface qui ne le respecte pas entièrement. Vérifie chaque spécification, relève les écarts, puis corrige le code (HTML et CSS) pour que l'interface soit conforme.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Spécifications</caption>
+            <thead><tr><th scope="col">N°</th><th scope="col">Spécification</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">S1</th><td>Hiérarchie : le titre principal est plus grand que les sous-titres, eux-mêmes plus grands que le texte courant.</td></tr>
+              <tr><th scope="row">S2</th><td>Chaque champ a un label visible et relié au champ.</td></tr>
+              <tr><th scope="row">S3</th><td>Aucun texte ne fait moins de 16 px.</td></tr>
+              <tr><th scope="row">S4</th><td>Cohérence : les deux boutons ont le même arrondi et le même espacement intérieur.</td></tr>
+              <tr><th scope="row">S5</th><td>Le texte du bouton principal respecte le contraste AA (4,5:1), ainsi que la note d'information.</td></tr>
+              <tr><th scope="row">S6</th><td>Chaque bouton et chaque lien fait au moins 44 px de haut.</td></tr>
+              <tr><th scope="row">S7</th><td>Les deux champs sont espacés d'au moins 12 px.</td></tr>
+              <tr><th scope="row">S8</th><td>Alignement : les deux champs ont la même largeur et le même bord gauche.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <Playground id="ux-conformite" height="18rem" tabs={["css", "html"]} html={`<h1 class="t1">Réserver une salle</h1>
+<h2 class="t2">Vos informations</h2>
+<form>
+  <p><input type="text" name="nom" placeholder="Nom"></p>
+  <p><input type="email" name="email" placeholder="E-mail" class="mail"></p>
+  <p><button class="principal" type="submit">Réserver</button> <a class="lien" href="#">Annuler</a></p>
+</form>
+<p class="note">Salle disponible du lundi au vendredi.</p>
+<p><button class="secondaire" type="button">Voir le plan</button></p>`} css={`.t1 { font-size: 1.1rem; }
+.t2 { font-size: 1.5rem; }
+form p { margin: 0; }
+.mail { width: 12rem; margin-left: 1rem; }
+.principal { background: #86efac; color: white; border: 0; padding: 2px 6px; font-size: 12px; border-radius: 0; }
+.secondaire { background: #fff; color: #333; border: 2px dashed #999; padding: 2px 6px; font-size: 12px; border-radius: 20px; }
+.lien { font-size: 12px; }
+.note { font-size: 11px; color: #aaa; }`} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<h1 class="t1">Réserver une salle</h1>
+<h2 class="t2">Vos informations</h2>
+<form>
+  <p><label for="nom">Nom</label><br><input type="text" id="nom" name="nom"></p>
+  <p><label for="email">E-mail</label><br><input type="email" id="email" name="email"></p>
+  <p><button class="principal" type="submit">Réserver</button> <a class="lien" href="#">Annuler</a></p>
+</form>
+<p class="note">Salle disponible du lundi au vendredi.</p>
+<p><button class="secondaire" type="button">Voir le plan</button></p>`} />
+          <CodeBlock code={`.t1 { font-size: 2rem; }
+.t2 { font-size: 1.4rem; }
+form p { margin: 0 0 1rem; }
+label, input { font-size: 1rem; }
+input { width: 16rem; }
+.principal, .secondaire {
+  background: #166534; color: #fff; border: 0;
+  padding: .75rem 1.25rem; font-size: 1rem; border-radius: .375rem;
+  min-height: 2.75rem;
+}
+.lien { font-size: 1rem; display: inline-block; padding: .75rem; min-height: 2.75rem; box-sizing: border-box; }
+.note { font-size: 1rem; color: #475569; }`} />
+        </Fragment>
+      </Exercise>
+
+      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <Disclosure summary="Les heuristiques d'ergonomie">
+        <p>Des règles générales, souvent citées, pour évaluer une interface sans test : <em>visibilité de l'état du système</em> (l'utilisateur sait ce qui se passe), <em>prévention des erreurs</em>, <em>cohérence et standards</em>, <em>reconnaissance plutôt que mémorisation</em>, <em>aide à reconnaître et corriger les erreurs</em>. Cherche « 10 heuristiques de Nielsen ».</p>
+      </Disclosure>
+      <Disclosure summary="Le design system">
+        <p>Quand un projet grandit, on formalise la cohérence graphique : couleurs, tailles de texte, espacements et composants nommés, réutilisés partout. Les variables CSS du module CSS en sont la version minimale.</p>
+      </Disclosure>
+
+      <h2 id="quiz">Quiz</h2>
+      <Quiz questions={[
+  { question: `Qu'est-ce qu'un persona ?`, options: [`Un utilisateur type fictif, construit à partir d'observations`, `Un compte de test créé dans la base de données`, `Le portrait du développeur dans la page « À propos »`], answer: "a", explain: `Un persona rend les besoins concrets : on conçoit pour une personne précise plutôt que pour « tout le monde ».` },
+  { kind: "choose", question: `Parmi ces phrases, laquelle exprime un <em>besoin utilisateur</em> et non une solution technique ?`,
+    options: [
+      { text: `« Ajouter un carrousel en page d'accueil. »`, why: `C'est une solution : un carrousel n'est qu'une des façons possibles de répondre à un besoin.` },
+      { text: `« Je veux voir rapidement les nouveautés de la boutique. »`, why: `Correct : elle dit ce que la personne veut accomplir, sans imposer le moyen.` },
+      { text: `« Utiliser Bootstrap pour la grille. »`, why: `C'est un choix technique, sans lien direct avec ce que cherche l'utilisateur.` }
+    ], answer: "b", explain: `On part du besoin, puis on choisit la solution parmi plusieurs possibles.` },
+  { kind: "choose", question: `Tu veux te mettre d'accord avec ton équipe sur l'emplacement des blocs de la page d'accueil, avant de choisir couleurs et images. Que produis-tu ?`,
+    options: [
+      { text: `Un wireframe`, why: `Correct : schéma de structure rapide à modifier, sans les choix de style.` },
+      { text: `Une maquette haute fidélité`, why: `Elle fixe déjà couleurs et typographie : on discuterait d'esthétique trop tôt.` },
+      { text: `Directement le code HTML/CSS`, why: `Modifier la structure devient coûteux une fois le code écrit.` }
+    ], answer: "a", explain: `On va du moins détaillé au plus détaillé : wireframe, maquette, prototype, code.` },
+  { kind: "predict", question: `Cinq testeurs sur six cherchent le bouton « Réserver » pendant plus d'une minute. Que conclus-tu ?`,
+    options: [
+      { text: `Les testeurs sont peu doués avec le numérique`, why: `Un blocage partagé par presque tous indique un défaut de l'interface, pas des utilisateurs.` },
+      { text: `L'emplacement ou l'aspect du bouton est à revoir`, why: `Correct : on corrige l'interface, puis on teste à nouveau.` },
+      { text: `Le test est invalide : il aurait fallu leur montrer où cliquer`, why: `Guider les testeurs fausserait le test : on observe sans aider.` }
+    ], answer: "b", explain: `Un test utilisateur sert à repérer les blocages de l'interface.` },
+  { kind: "debug", question: `Ces deux boutons principaux de la même page ont un aspect différent. Quel principe est enfreint ?`, code: `.valider { background: #166534; border-radius: 6px; padding: 12px 20px; }
+.envoyer { background: #be185d; border-radius: 0;  padding: 4px 8px; }`,
+    options: [
+      { text: `La cohérence graphique`, why: `Correct : un même type d'élément doit toujours se présenter de la même façon.` },
+      { text: `La hiérarchie visuelle`, why: `La hiérarchie concerne l'importance relative des éléments (taille, graisse), pas la similarité des boutons.` },
+      { text: `L'alignement`, why: `Aucun élément de ce code ne parle de position ou d'alignement.` }
+    ], answer: "a", explain: `Des boutons de même fonction doivent partager couleur, forme et espacement.` },
+]} />
+</Page>

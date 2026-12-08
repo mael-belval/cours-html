@@ -1,0 +1,214 @@
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import Exercise from '../../components/Exercise.astro';
+import Playground from '../../components/Playground.astro';
+import Quiz from '../../components/Quiz.astro';
+---
+<Page id="debogage" description={"Débogage : différence entre code source et DOM, onglets Éléments et Réseau, styles appliqués et calculés, modèle de boîte, mode appareil, validateurs W3C et exercices de diagnostic."}>
+  <Fragment slot="lead">Une page qui ne s'affiche pas comme prévu n'est pas un mystère : le navigateur sait dire pourquoi. Il suffit d'apprendre où regarder.</Fragment>
+  <Fragment slot="sources">Complément transversal : utile dès le module 2 et indispensable pour le projet.</Fragment>
+
+      <h2 id="methode">La démarche</h2>
+      <ol class="steps">
+        <li><strong>Observer</strong> : qu'est-ce qui est attendu ? Qu'est-ce qui s'affiche ?</li>
+        <li><strong>Localiser</strong> : quel élément, quelle règle, quelle requête est en cause ?</li>
+        <li><strong>Formuler une hypothèse</strong> : « le chemin est faux », « une autre règle gagne », « l'élément est plus large que l'écran ».</li>
+        <li><strong>Tester dans les outils</strong> : modifier une valeur en direct pour vérifier l'hypothèse.</li>
+        <li><strong>Corriger dans le code</strong>, puis recharger. Les modifications faites dans les outils ne sont jamais enregistrées.</li>
+      </ol>
+      <p>Les outils de développement s'ouvrent avec <kbd>F12</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>I</kbd>, clic droit → <em>Inspecter</em>).</p>
+
+      <h2 id="source-dom">Code source ou DOM ?</h2>
+      <p>Il y a deux façons de regarder une page, et elles ne montrent pas la même chose :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Code source et DOM</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Afficher le code source</th><th scope="col">Inspecter (onglet Éléments)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Raccourci</th><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td><kbd>F12</kbd>, clic droit → <em>Inspecter</em></td></tr>
+            <tr><th scope="row">Ce qu'on voit</th><td>Le fichier HTML exactement tel que le serveur l'a envoyé</td><td>Le DOM : l'arbre construit par le navigateur, à l'instant présent</td></tr>
+            <tr><th scope="row">Erreurs de HTML</th><td>Visibles telles quelles</td><td>Déjà corrigées par le navigateur</td></tr>
+            <tr><th scope="row">Contenu ajouté par JavaScript</th><td>Absent</td><td>Présent</td></tr>
+            <tr><th scope="row">Modifiable</th><td>Non</td><td>Oui (en direct, sans effet sur le fichier)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Essaie : clique sur « Ouvrir ↗ » pour voir cette page dans un nouvel onglet (où le JavaScript s'exécute), puis compare <kbd>Ctrl</kbd> + <kbd>U</kbd> et l'onglet <em>Éléments</em>. Le tableau et le paragraphe ajouté par le script n'existent que dans l'un des deux.</p>
+      <Playground height="9rem" tabs={["html"]} html={`<table>
+  <tr><td>Une ligne mal construite</td></tr>
+</table>
+<p id="cible">Texte écrit dans le fichier.</p>
+<script>
+  document.getElementById("cible").insertAdjacentHTML("afterend", "<p>Ce paragraphe vient de JavaScript.</p>");
+</script>`} />
+      <p>Le code source te dit ce que tu as écrit ; le DOM te dit ce que le navigateur en a fait. C'est le DOM qu'il faut regarder pour comprendre un affichage.</p>
+
+      <h2 id="elements">L'onglet Éléments</h2>
+      <p>Il affiche le DOM à gauche et les informations de style de l'élément sélectionné à droite. Sélectionne un élément avec la flèche en haut du panneau, puis regarde les sous-onglets :</p>
+      <h3 id="styles">Styles : appliqués, surchargés, calculés</h3>
+      <ul>
+        <li><strong>Styles</strong> : liste, de la plus prioritaire à la moins prioritaire, toutes les règles qui visent l'élément. Une déclaration <del>barrée</del> est <strong>surchargée</strong> : une autre règle l'a emporté (spécificité, ordre, <code>!important</code>). Une déclaration signalée par un point d'exclamation est invalide (propriété ou valeur inconnue). Tu peux cocher ou décocher une déclaration, ou en changer la valeur, pour tester une hypothèse.</li>
+        <li><strong>Calculées</strong> (<em>Computed</em>) : les valeurs finales, une par propriété, telles que le navigateur les applique. Déplie une propriété pour voir <em>quelle règle</em> en est à l'origine.</li>
+        <li>Les styles <strong>hérités</strong> sont regroupés sous « Hérité de … ».</li>
+      </ul>
+      <p>Pour savoir pourquoi un style ne s'applique pas : sélectionne l'élément, cherche la déclaration voulue dans <em>Styles</em> ; si elle est barrée, regarde la règle qui la remplace ; si elle n'apparaît pas, ton sélecteur ne cible pas l'élément.</p>
+      <h3 id="boite">Visualiser le modèle de boîte</h3>
+      <p>Au survol d'un élément dans le DOM, la page le surligne : le contenu en bleu, le <code>padding</code> en vert, la bordure en jaune et la <code>margin</code> en orange. Dans le panneau <em>Calculées</em> (ou <em>Disposition</em>), un schéma concentrique donne les valeurs de chacune des quatre zones. C'est l'outil à utiliser quand un élément est « trop large », « trop décalé » ou qu'un espace reste inexpliqué (voir le <a href="mise-en-page.html#box-model">box model</a>).</p>
+      <h3 id="appareil">Simuler un mobile</h3>
+      <p><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd> active le <strong>mode appareil</strong> : la page est rendue dans une fenêtre de la taille choisie (modèle prédéfini ou largeur libre). Tu y testes les breakpoints, l'orientation et le comportement tactile. Recharge la page après avoir changé de taille si un script dépend de la largeur. Teste au moins aux largeurs de 320, 375, 768 et 1 024 px.</p>
+
+      <h2 id="reseau">L'onglet Réseau</h2>
+      <p>Il liste toutes les requêtes émises pour charger la page (rappel : <a href="internet-web.html#http">le dialogue HTTP</a>). Ouvre-le <em>avant</em> de recharger la page. Chaque ligne indique le nom de la ressource, son <strong>statut</strong>, son type, sa taille et sa durée.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Onglet Réseau (exemple simulé) : une ressource est en erreur</caption>
+          <thead><tr><th scope="col">Nom</th><th scope="col">Statut</th><th scope="col">Type</th><th scope="col">Taille</th></tr></thead>
+          <tbody>
+            <tr><td><code>velos.html</code></td><td>200</td><td>document</td><td>2,1 ko</td></tr>
+            <tr><td><code>pages/produits/css/site.css</code></td><td><strong>404 Not Found</strong></td><td>stylesheet</td><td>0,3 ko</td></tr>
+            <tr><td><code>pages/produits/img/velo.jpg</code></td><td><strong>404 Not Found</strong></td><td>img</td><td>0,3 ko</td></tr>
+            <tr><td><code>logo.svg</code></td><td>304 Not Modified</td><td>svg</td><td>(cache)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Les lignes en erreur (statut <code>4xx</code> ou <code>5xx</code>) sont signalées en rouge <em>et</em> par leur code : on les repère aussi en filtrant ou en triant sur la colonne <em>Statut</em>.</li>
+        <li>Un <code>404</code> sur une feuille de styles ou une image est presque toujours un <strong>chemin relatif faux</strong> : l'adresse affichée dans la colonne <em>Nom</em> ou en cliquant sur la ligne (<em>Request URL</em>) montre ce que le navigateur a réellement demandé, à comparer avec l'emplacement du fichier.</li>
+        <li>Un statut <code>304</code> ou la mention « mémoire cache » indique que la copie locale a été réutilisée.</li>
+        <li>Cocher <em>Désactiver le cache</em> force de nouveaux téléchargements : utile quand une modification de CSS « ne passe pas ».</li>
+        <li>L'onglet <em>Console</em> signale aussi ces erreurs (« Failed to load resource: 404 ») et les erreurs JavaScript.</li>
+      </ul>
+
+      <h2 id="validateurs">Les validateurs du W3C</h2>
+      <p>Les outils précédents montrent l'effet d'un problème ; les <strong>validateurs</strong> vérifient que ton code respecte la syntaxe des standards :</p>
+      <ul>
+        <li>le <a href="https://validator.w3.org/">validateur HTML</a> accepte une adresse, un fichier ou du code collé (onglets <em>Validate by URI</em>, <em>File Upload</em>, <em>Direct Input</em>) ;</li>
+        <li>le <a href="https://jigsaw.w3.org/css-validator/">validateur CSS</a> fonctionne de la même façon.</li>
+      </ul>
+      <p>Chaque message donne une ligne et une explication, et distingue les <strong>erreurs</strong> (à corriger) des <strong>avertissements</strong> (à examiner). Lis les messages dans l'ordre : une première erreur (balise non fermée) provoque souvent plusieurs messages en cascade. Attention : le validateur analyse le <em>code source</em>, pas le DOM, d'où son utilité pour détecter ce que le navigateur répare en silence. Voir aussi <a href="exos-bonus.html#exo-validateur">l'exercice sur le rapport du validateur</a>.</p>
+
+      <h2 id="exercices">Exercices de diagnostic</h2>
+      <Exercise name="debug/404" id="exo-404" title="Résoudre une erreur 404 (chemin relatif)"
+        hints={[
+          `Le rapport indique ce que le navigateur a demandé. Compare cette adresse à l'emplacement réel des fichiers dans l'arborescence.`,
+          `La page se trouve deux dossiers sous la racine : combien de fois faut-il « remonter » pour atteindre css/ et img/ ?`,
+          `Un chemin commençant par « / » part de la racine du serveur, pas du dossier du projet : on s'en tient aux chemins relatifs.`
+        ]}>
+        <p>Voici l'arborescence d'un site, et le code de <code>pages/produits/velos.html</code>. Le rapport de l'onglet Réseau ci-dessus montre deux requêtes en 404. Corrige les chemins pour que tout se charge. L'aperçu ne peut pas charger les fichiers : c'est le chemin <em>écrit</em> qui est vérifié.</p>
+        <CodeBlock code={`mon-projet/
+├── index.html
+├── css/
+│   └── site.css
+├── img/
+│   └── velo.jpg
+└── pages/
+    └── produits/
+        └── velos.html     ← tu es ici`} />
+        <Playground id="debug-404" html={`<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Nos vélos</title>
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body>
+    <h1>Nos vélos</h1>
+    <img src="img/velo.jpg" alt="Un vélo de ville bleu">
+    <p><a href="index.html">Retour à l'accueil</a></p>
+  </body>
+</html>`} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<link rel="stylesheet" href="../../css/site.css">
+<img src="../../img/velo.jpg" alt="Un vélo de ville bleu">
+<a href="../../index.html">Retour à l'accueil</a>`} />
+          <p>Chaque <code>../</code> remonte d'un dossier : de <code>pages/produits/</code> à <code>pages/</code>, puis à la racine du projet.</p>
+        </Fragment>
+      </Exercise>
+
+      <Exercise name="debug/specificite" id="exo-specificite" title="Résoudre un conflit de spécificité CSS"
+        hints={[
+          `Dans le panneau Styles, quelle déclaration est barrée ? Quelle règle l'emporte à sa place ?`,
+          `Calcule la spécificité des deux sélecteurs en conflit : un identifiant pèse plus qu'une classe.`,
+          `Deux familles de solutions : rendre ton sélecteur au moins aussi spécifique, ou simplifier la règle qui domine. Aucune des deux n'utilise !important.`
+        ]}>
+        <p>Dans ce panneau, le bouton « Supprimer » devrait être <strong>rouge</strong> et le texte de l'alerte aussi (<code>#b91c1c</code>). Or le bouton reste gris et le texte reste gris. Les règles <code>.danger</code> et <code>.alerte</code> existent, mais ne s'appliquent pas. Trouve pourquoi et corrige le CSS, <strong>sans <code>!important</code></strong> et sans supprimer les classes <code>.danger</code> et <code>.alerte</code> du HTML.</p>
+        <Playground id="debug-specificite" height="14rem" tabs={["css", "html"]} html={`<div id="panneau">
+  <p class="alerte">Attention : cette action est irréversible.</p>
+  <button class="danger">Supprimer</button>
+</div>`} css={`#panneau button { background: #6b7280; color: white; padding: .5rem 1rem; border: 0; }
+#panneau p { color: #6b7280; }
+
+.danger { background: #b91c1c; }
+.alerte { color: #b91c1c; font-weight: bold; }`} />
+        <Fragment slot="solution">
+          <p>Les règles <code>#panneau button</code> et <code>#panneau p</code> ont une spécificité de (1, 0, 1) ; les classes seules valent (0, 1, 0). Leurs déclarations gagnent donc, quel que soit l'ordre. Deux corrections possibles :</p>
+          <CodeBlock code={`/* Solution 1 : aligner la spécificité */
+#panneau .danger { background: #b91c1c; }
+#panneau .alerte { color: #b91c1c; }
+
+/* Solution 2 : abandonner les identifiants dans les règles de base */
+.panneau-bouton { … } /* ou simplement : button { … } et p { … } */`} />
+        </Fragment>
+      </Exercise>
+
+      <Exercise name="debug/debordement" id="exo-debordement" title="Diagnostiquer un débordement horizontal sur mobile"
+        hints={[
+          `Ouvre l'aperçu dans un onglet, passe en mode appareil à 360 px de large : une barre de défilement horizontal apparaît. Qui est plus large que l'écran ?`,
+          `Dans la console, cette commande liste les éléments qui dépassent : [...document.querySelectorAll("*")].filter(e => e.getBoundingClientRect().right > innerWidth)`,
+          `Il y a trois coupables différents : une image, un bloc à largeur fixe, un long mot insécable. Pour chacun, cherche comment le laisser se réduire ou se couper.`,
+          `Cacher le défilement avec overflow-x: hidden masque le symptôme sans corriger la cause : ce n'est pas accepté ici.`
+        ]}>
+        <p><strong>Énoncé.</strong> Sur un téléphone de 360 px de large, cette page oblige à faire défiler horizontalement. Diagnostique les causes avec les outils (mode appareil, inspecteur) puis corrige le code.</p>
+        <p><strong>Résultat attendu.</strong> À 360 px, aucun défilement horizontal, sans rien supprimer du contenu (image, tarifs et référence restent présents) et sans masquer le débordement.</p>
+        <Playground id="debug-debordement" height="16rem" tabs={["css", "html"]} html={`<h1>Atelier vélo</h1>
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='160'%3E%3Crect width='600' height='160' fill='%230f766e'/%3E%3Ctext x='300' y='92' font-size='34' font-family='Arial' fill='white' text-anchor='middle'%3EAtelier v%C3%A9lo%3C/text%3E%3C/svg%3E" width="600" height="160" alt="Façade de l'atelier">
+<div class="tarifs">
+  <h2>Tarifs de réparation</h2>
+  <p>Crevaison : 12 €. Révision complète : 59 €.</p>
+</div>
+<p>Référence du devis : <code>DEVISAMIENSREPARATIONVELOELECTRIQUEFORMULAIREDETAILLE</code></p>`} css={`.tarifs {
+  width: 500px;
+  background: #ccfbf1;
+  padding: 1rem;
+}`} />
+        <Fragment slot="solution">
+          <CodeBlock code={`img { max-width: 100%; height: auto; }
+.tarifs { max-width: 500px; box-sizing: border-box; }
+code { overflow-wrap: anywhere; }`} />
+          <p>Chaque cause a sa correction : une image qui peut se réduire (<code>max-width: 100%</code> et <code>height: auto</code> pour conserver les proportions), une largeur maximale plutôt que fixe, et un mot long autorisé à se couper.</p>
+        </Fragment>
+      </Exercise>
+
+      <h2 id="quiz">Quiz</h2>
+      <Quiz questions={[
+  { question: `Quel raccourci affiche le code source tel que le serveur l'a envoyé ?`, options: [`<kbd>Ctrl</kbd> + <kbd>U</kbd>`, `<kbd>F12</kbd>`, `<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd>`], answer: "a", explain: `<kbd>Ctrl</kbd> + <kbd>U</kbd> montre le fichier source ; <kbd>F12</kbd> ouvre les outils de développement (DOM) ; <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd> le mode appareil.` },
+  { kind: "predict", question: `Le fichier HTML contient seulement <code>&lt;div id="app"&gt;&lt;/div&gt;</code> et un script qui y ajoute un paragraphe au chargement. Que voit-on ?`,
+    options: [
+      { text: `Le paragraphe dans <kbd>Ctrl</kbd> + <kbd>U</kbd> et dans l'onglet Éléments`, why: `Le code source est le fichier d'origine : le paragraphe ajouté par le script n'y figure pas.` },
+      { text: `Le paragraphe dans l'onglet Éléments uniquement`, why: `Correct : il est dans le DOM, pas dans le fichier envoyé par le serveur.` },
+      { text: `Le paragraphe nulle part, car il n'est pas écrit dans le HTML`, why: `Il est affiché à l'écran : il existe donc dans le DOM.` }
+    ], answer: "b", explain: `Le code source reflète le fichier ; le DOM reflète l'état courant de la page, scripts compris.` },
+  { kind: "debug", question: `La page est sans style. L'onglet Réseau affiche cette ligne. Que faut-il corriger ?`, code: `GET /pages/css/style.css    404 Not Found
+(page : /pages/contact.html, lien : href="css/style.css")`,
+    options: [
+      { text: `Le chemin relatif : depuis <code>pages/</code>, il faut remonter avec <code>../css/style.css</code>`, why: `Correct : le navigateur cherche <code>css/</code> à l'intérieur de <code>pages/</code>.` },
+      { text: `Le serveur : un 404 signale une panne`, why: `Un 404 dit que la ressource demandée n'existe pas à cette adresse ; une panne serveur est un 5xx.` },
+      { text: `Le cache : il faut le vider`, why: `Le cache n'explique pas un 404 : la ressource n'existe pas à cette adresse.` }
+    ], answer: "a", explain: `Compare toujours l'adresse demandée (colonne Nom) avec l'emplacement réel du fichier.` },
+  { kind: "choose", question: `Un bouton reste gris alors que ta règle le met en rouge. Quel outil utilises-tu en premier ?`,
+    options: [
+      { text: `L'onglet Éléments, panneau Styles, pour voir quelle règle l'emporte`, why: `Correct : il montre la déclaration barrée et celle qui gagne.` },
+      { text: `L'onglet Réseau, pour voir si la page est lente`, why: `La vitesse n'a aucun rapport avec une règle qui ne s'applique pas.` },
+      { text: `Le validateur HTML, pour compter les erreurs`, why: `Le validateur HTML ne dit rien de la cascade CSS.` }
+    ], answer: "a", explain: `Les déclarations barrées indiquent les règles surchargées ; le panneau Calculées donne la valeur finale.` },
+  { kind: "choose", question: `Ton site déborde horizontalement sur téléphone. Quelle est la meilleure façon d'identifier le coupable ?`,
+    options: [
+      { text: `Mettre <code>overflow-x: hidden</code> sur le <code>body</code> et vérifier que le défilement disparaît`, why: `Cela cache le symptôme sans trouver ni corriger la cause : le contenu reste coupé.` },
+      { text: `Passer en mode appareil et chercher l'élément plus large que l'écran`, why: `Correct : on identifie la cause (image, bloc fixe, mot long…) avant de la corriger.` },
+      { text: `Réduire la police sur tous les éléments`, why: `Cela peut aggraver la lisibilité sans traiter la cause.` }
+    ], answer: "b", explain: `Un débordement vient presque toujours d'un élément trop large : on le localise puis on le rend flexible.` },
+]} />
+</Page>
