@@ -8,8 +8,9 @@ import { pages, urlOf, exerciseCount } from '../data/site';
 
 const cards = pages.filter((p) => p.card);
 const groups = [
-  { id: 'modules', title: 'Le parcours', items: cards.filter((p) => !p.complement) },
+  { id: 'modules', title: 'Le parcours', items: cards.filter((p) => !p.complement && !p.revision) },
   { id: 'complements', title: 'En complément', items: cards.filter((p) => p.complement) },
+  { id: 'reviser', title: 'Réviser', items: cards.filter((p) => p.revision) },
 ];
 ---
 <Base

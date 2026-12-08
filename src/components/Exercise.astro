@@ -1,17 +1,41 @@
 ---
+import Disclosure from './Disclosure.astro';
+
 interface Props {
-  /** Clé du catalogue de critères dans js/exercises.js (ex. "html/imbrication") */
+  /** Clé du catalogue de critères dans scripts/exercises.js (ex. "html/imbrication") */
   name: string;
   /** Ancre de l'exercice dans la page */
   id: string;
   /** Titre en texte brut ; utiliser le slot "title" pour du HTML */
   title?: string;
+  /** « guided » : étapes et code de départ fournis ; « autonomous » : énoncé et critères seulement, pas de code de départ */
+  kind?: 'guided' | 'autonomous';
+  /** Indices progressifs, du plus discret au plus explicite (révélés un par un) */
+  hints?: string[];
 }
-const { name, id, title } = Astro.props;
+const { name, id, title, kind = 'guided', hints = [] } = Astro.props;
+const KIND_LABEL = { guided: 'Guidé', autonomous: 'Autonome' } as const;
 ---
-<article class="exercise" data-exercise={name} id={id}>
-  <header><h3>{title}<slot name="title" /></h3><span class="badge-done">Réussi</span></header>
+<article class="exercise" data-exercise={name} data-kind={kind} id={id}>
+  <header>
+    <h3>{title}<slot name="title" /></h3>
+    <span class={`exercise__kind exercise__kind--${kind}`}><span class="visually-hidden">Type d'exercice : </span>{KIND_LABEL[kind]}</span>
+    <span class="badge-done">Réussi</span>
+  </header>
   <slot />
+  {hints.length > 0 && (
+    <div class="hints" data-hints>
+      <ol class="hints__list" aria-label="Indices révélés">
+        {hints.map((h) => <li hidden set:html={h}></li>)}
+      </ol>
+      <button class="btn btn--sm" type="button" data-hint-next>Demander un indice (<span data-hint-left>{hints.length}</span> restant{hints.length > 1 ? 's' : ''})</button>
+    </div>
+  )}
+  {Astro.slots.has('solution') && (
+    <Disclosure summary="Voir la correction (essaie d'abord, les indices sont là pour ça)">
+      <slot name="solution" />
+    </Disclosure>
+  )}
 </article>
 
 <script>

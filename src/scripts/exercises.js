@@ -113,6 +113,18 @@
       { label: "Chaque ligne a autant de cellules que l'en-tête", test: ({ $$ }) => { const n = $$("table thead tr:first-child > *").length; const rows = $$("table tbody tr"); return n > 0 && rows.length > 0 && rows.every((r) => r.children.length === n); } }
     ],
 
+    "html/autonome-recette": [
+      { label: "Un seul titre principal <h1> non vide", test: ({ $$ }) => $$("h1").length === 1 && text($$("h1")[0]).length > 0 },
+      { label: "Un menu <nav> d'au moins 3 liens", test: ({ $$ }) => $$("nav a").length >= 3 },
+      { label: "Au moins deux parties, chacune avec un titre <h2>", test: ({ $$ }) => $$("h2").length >= 2 },
+      { label: "Les ingrédients forment une liste non ordonnée d'au moins 4 éléments (hors menu)", test: ({ $$ }) => $$("ul").filter((u) => !u.closest("nav")).some((u) => u.children.length >= 4) },
+      { label: "Les étapes forment une liste ordonnée d'au moins 3 éléments", test: ({ $$ }) => $$("ol").some((o) => o.children.length >= 3) },
+      { label: "Une image avec une alternative textuelle non vide", test: ({ $$ }) => $$("img").some((i) => (i.getAttribute("alt") || "").trim().length > 3) },
+      { label: "Un avertissement balisé comme important (strong)", test: ({ $$ }) => $$("strong").some((s) => text(s).length > 5) },
+      { label: "Un pied de page <footer>", test: ({ $ }) => !!$("footer") },
+      { label: "Balises correctement imbriquées, sans <font>, <center> ni attribut style", test: ({ $, pg }) => nestingErrors(pg.code().html) === 0 && !$("font, center, [style]") }
+    ],
+
     /* ===== M3 — CSS : sélecteurs & apparence ===== */
     "css/td3-exo1": [
       { label: "#titre est centré", test: ({ $, css }) => css($("#titre"), "text-align") === "center" },
@@ -438,7 +450,25 @@
     btn.addEventListener("click", () => { live = true; run(true); });
   }
 
+  // Indices progressifs : un clic révèle l'indice suivant, jamais tous d'un coup
+  function initHints(box) {
+    const items = [...box.querySelectorAll(".hints__list > li")];
+    const btn = box.querySelector("[data-hint-next]");
+    const left = box.querySelector("[data-hint-left]");
+    let shown = 0;
+    btn.addEventListener("click", () => {
+      if (shown >= items.length) return;
+      items[shown].hidden = false;
+      shown++;
+      const remaining = items.length - shown;
+      left.textContent = String(remaining);
+      if (remaining === 0) { btn.disabled = true; btn.textContent = "Plus d'indice : tu peux ouvrir la correction"; }
+      else btn.lastChild.textContent = remaining > 1 ? " restants)" : " restant)";
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-hints]").forEach(initHints);
     document.querySelectorAll("[data-exercise]").forEach(init);
   });
 })();

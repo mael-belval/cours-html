@@ -5,6 +5,7 @@ import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import HttpFlow from '../../components/HttpFlow.astro';
 import Quiz from '../../components/Quiz.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
 ---
 <Page id="internet-web" description={"Module 1 : histoire d'Internet et du Web, protocoles, dialogue HTTP client-serveur et composants du web."}>
   <Fragment slot="lead">D'où vient le Web, comment une page arrive dans ton navigateur, et quelles technologies la composent.</Fragment>
@@ -13,9 +14,9 @@ import Quiz from '../../components/Quiz.astro';
       <p>Internet n'est pas né d'un coup : c'est l'aboutissement de décennies de recherche. <em class="tl-hint">Clique sur une date pour en savoir plus.</em></p>
       <ol class="timeline">
         <li><time datetime="1945">1945</time><button type="button" data-toggle aria-expanded="false">Les premiers ordinateurs<span class="tl-detail">Dans la continuité de la Pascaline et du métier à tisser programmable de Jacquard, les premiers calculateurs électroniques (ENIAC…) apparaissent.</span></button></li>
-        <li><time datetime="1969">1969</time><button type="button" data-toggle aria-expanded="false">ARPANET<span class="tl-detail">Un réseau qui permet aux ordinateurs de différentes universités américaines d'échanger directement.</span></button></li>
+        <li><time datetime="1969">1969</time><button type="button" data-toggle aria-expanded="false">ARPANET<span class="tl-detail">Un réseau qui permet aux ordinateurs de différentes universités américaines d'échanger directement. Il passe à TCP/IP en 1983 et reste en service jusqu'à son arrêt définitif en 1990.</span></button></li>
         <li><time datetime="1971">1971</time><button type="button" data-toggle aria-expanded="false">Le premier e-mail<span class="tl-detail">Ray Tomlinson met au point la messagerie en réseau sur ARPANET et adopte le symbole @ pour séparer l'utilisateur de la machine.</span></button></li>
-        <li><time datetime="1983">1983</time><button type="button" data-toggle aria-expanded="false">Internet<span class="tl-detail">Adoption du protocole TCP/IP : les réseaux sont reliés en un réseau mondial. Internet = <em>Interconnection of Networks</em>. ARPANET disparaît peu après.</span></button></li>
+        <li><time datetime="1983">1983</time><button type="button" data-toggle aria-expanded="false">Internet<span class="tl-detail">Adoption du protocole TCP/IP par ARPANET : les réseaux sont reliés en un réseau mondial. Internet = <em>Interconnection of Networks</em>. ARPANET lui-même ne sera arrêté qu'en 1990.</span></button></li>
         <li><time datetime="1990">1990</time><button type="button" data-toggle aria-expanded="false">World Wide Web &amp; HTML<span class="tl-detail">Au CERN, Tim Berners-Lee invente un système pour partager des documents liés entre eux sur Internet : le Web, avec le langage HTML, le protocole HTTP et les URL.</span></button></li>
         <li><time datetime="1991">1991</time><button type="button" data-toggle aria-expanded="false">Le premier site<span class="tl-detail">Un site consacré… au projet WWW lui-même. Le CERN l'a remis en ligne en 2013 (lien sous la frise).</span></button></li>
         <li><time datetime="1994">1994</time><button type="button" data-toggle aria-expanded="false">Le W3C<span class="tl-detail">Tim Berners-Lee fonde le World Wide Web Consortium pour définir des standards communs à tous.</span></button></li>
@@ -53,17 +54,60 @@ import Quiz from '../../components/Quiz.astro';
       <p>Pour qu'une page s'affiche de la même façon partout, le <strong>W3C</strong> (créé en 1994) définit des standards communs : « un seul Web partout et pour tous ». Il fournit aussi un outil pour vérifier qu'un site respecte les normes : le <a href="https://validator.w3.org/">validateur W3C</a>. Le projet devra passer ce validateur sans erreur.</p>
 
       <h2 id="http">HTTP : le dialogue client / serveur <span class="section-kind section-kind--demo">Démo</span></h2>
-      <p>Quand tu tapes une adresse, ton navigateur (le <strong>client</strong>) envoie une <strong>requête</strong> HTTP à un <strong>serveur</strong> (Apache, nginx…). Le serveur renvoie une <strong>réponse</strong> : un code de statut, des en-têtes et le contenu demandé. Une page est faite de plusieurs fichiers (HTML, CSS, images…) : il y a donc une requête par fichier.</p>
+      <p>Quand tu tapes une adresse, ton navigateur (le <strong>client</strong>) envoie une <strong>requête</strong> HTTP à un <strong>serveur</strong> (Apache, nginx…). Le serveur renvoie une <strong>réponse</strong> : un code de statut, des en-têtes et le contenu demandé. Une page est faite de plusieurs ressources (HTML, CSS, images…) : le navigateur envoie en général une requête par ressource distante, sauf si elle est déjà dans son cache ou intégrée à une autre (voir plus bas).</p>
       <figure class="flow-figure"><HttpFlow /></figure>
       <Demo name="http" />
       <h3 id="chargement">Le chargement d'une page, étape par étape</h3>
       <p>Avance pas à pas : DNS, connexion, <code>GET /</code>, puis une requête par fichier découvert dans le HTML.</p>
       <Demo name="page-load" />
       <Callout title="Les familles de codes de statut">
-        <p><code>2xx</code> succès (200 OK) · <code>3xx</code> redirection (301, 304) · <code>4xx</code> erreur du client (404 introuvable, 403 interdit) · <code>5xx</code> erreur du serveur (500, 503).</p>
+        <p><code>2xx</code> succès (200 OK) · <code>3xx</code> redirection ou « rien de nouveau » (301, 304) · <code>4xx</code> erreur du client (404 introuvable, 403 interdit) · <code>5xx</code> erreur du serveur (500, 503).</p>
       </Callout>
+      <h3 id="cache">Moins de requêtes : cache et ressources intégrées</h3>
+      <p>Le nombre de requêtes d'une page n'est donc pas toujours égal au nombre de fichiers qui la composent.</p>
+      <ul>
+        <li><strong>Le cache du navigateur</strong> garde une copie locale des ressources déjà téléchargées. Tant que cette copie est jugée <em>fraîche</em> (durée donnée par l'en-tête <code>Cache-Control</code> du serveur), le navigateur la réutilise sans rien demander.</li>
+        <li><strong>Les ressources intégrées</strong> voyagent avec le HTML : un <code>&lt;style&gt;</code> ou un <code>&lt;script&gt;</code> écrit dans la page, une image encodée dans l'URL (<code>data:</code>) ou un SVG écrit directement dans le HTML ne coûtent aucune requête supplémentaire. En contrepartie, elles ne sont pas mises en cache séparément.</li>
+      </ul>
+      <h4 id="revalidation">Revalider une copie : le code 304</h4>
+      <p>Quand la copie du cache est périmée, le navigateur ne la jette pas : il demande au serveur si elle est encore valable, en renvoyant l'identifiant de version (<code>ETag</code>) reçu la fois précédente. Si rien n'a changé, le serveur répond <code>304 Not Modified</code> <strong>sans renvoyer le fichier</strong> : le navigateur réutilise sa copie. La requête a bien lieu, mais la réponse est minuscule.</p>
+      <CodeBlock code={`GET /logo.png HTTP/1.1
+Host: www.exemple.fr
+If-None-Match: "v42"
+
+HTTP/1.1 304 Not Modified
+ETag: "v42"`} />
+      <p>Si le fichier a changé, le serveur répond <code>200 OK</code> avec la nouvelle version et un nouvel <code>ETag</code>.</p>
+
+      <h3 id="get-post">GET et POST : deux façons d'envoyer une requête</h3>
+      <p>La <strong>méthode</strong> indique l'intention de la requête. Deux méthodes suffisent pour ce cours :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Comparaison des méthodes GET et POST</caption>
+          <thead><tr><th scope="col"></th><th scope="col"><code>GET</code></th><th scope="col"><code>POST</code></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rôle</th><td>Lire une ressource</td><td>Envoyer des données à traiter (créer, modifier)</td></tr>
+            <tr><th scope="row">Où sont les données ?</th><td>Dans l'URL (<code>?clé=valeur</code>)</td><td>Dans le corps de la requête</td></tr>
+            <tr><th scope="row">Visible dans la barre d'adresse</th><td>Oui</td><td>Non</td></tr>
+            <tr><th scope="row">Favori, partage du lien</th><td>Possible</td><td>Impossible : l'URL ne contient pas les données</td></tr>
+            <tr><th scope="row">Mise en cache</th><td>Possible</td><td>En général non</td></tr>
+            <tr><th scope="row">Exemple concret</th><td>Une recherche : <code>/recherche?q=flexbox</code></td><td>Une inscription ou une connexion</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <CodeBlock code={`GET /recherche?q=flexbox&page=2 HTTP/1.1
+Host: www.exemple.fr`} />
+      <CodeBlock code={`POST /inscription HTTP/1.1
+Host: www.exemple.fr
+Content-Type: application/x-www-form-urlencoded
+
+nom=Ana&email=ana%40exemple.fr`} />
+      <Callout variant="warn" title="POST ne chiffre rien">
+        <p>Avec POST, les données ne s'affichent pas dans l'URL, mais elles ne sont pas pour autant protégées : seul HTTPS chiffre l'échange. Le module <a href="formulaires.html#get-post">Formulaires</a> montre comment un formulaire HTML choisit la méthode.</p>
+      </Callout>
+
       <Callout variant="tip" title="À essayer tout de suite">
-        <p>Ouvre les outils de développement de ton navigateur (<kbd>F12</kbd>), onglet <em>Réseau</em> (<em>Network</em>), puis recharge la page : tu vois passer toutes les requêtes, leur code et leur durée.</p>
+        <p>Ouvre les outils de développement de ton navigateur (<kbd>F12</kbd>), onglet <em>Réseau</em> (<em>Network</em>), puis recharge la page : tu vois passer les requêtes, leur code et leur durée. Recharge une deuxième fois : certaines lignes indiquent « mémoire cache » ou un code 304.</p>
       </Callout>
       <p>Dans ce cours, pas besoin de serveur : on ouvre directement les fichiers <code>.html</code> dans le navigateur.</p>
 
@@ -90,10 +134,13 @@ import Quiz from '../../components/Quiz.astro';
             <tr><td>Mise en forme</td><td>CSS</td><td>navigateur</td></tr>
             <tr><td>Interactivité</td><td>JavaScript</td><td>navigateur (et serveur avec Node.js)</td></tr>
             <tr><td>Pages dynamiques</td><td>PHP, Python, Java, .NET…</td><td>serveur</td></tr>
-            <tr><td>Données</td><td>SQL (MySQL, PostgreSQL…), MongoDB</td><td>serveur de base de données</td></tr>
+            <tr><td>Données</td><td>Un SGBD : MySQL, PostgreSQL (interrogés en SQL), MongoDB (sans SQL)</td><td>serveur de base de données</td></tr>
           </tbody>
         </table>
       </div>
+      <Callout title="SQL n'est pas MySQL">
+        <p><strong>SQL</strong> (<em>Structured Query Language</em>) est un <em>langage</em> normalisé pour interroger des données. <strong>MySQL</strong> et <strong>PostgreSQL</strong> sont des <strong>SGBD</strong> (systèmes de gestion de bases de données) : des logiciels qui stockent les données et comprennent le SQL. Un même langage, plusieurs logiciels.</p>
+      </Callout>
       <p>Une image utile : HTML est le <strong>squelette</strong>, CSS la <strong>peau et les vêtements</strong>, JavaScript les <strong>muscles</strong>.</p>
       <p>Pour développer, il suffit d'un navigateur (Firefox, Chrome…) et d'un éditeur de code (Visual Studio Code…).</p>
 
@@ -128,6 +175,35 @@ import Quiz from '../../components/Quiz.astro';
   { question: `Le serveur répond <code>404</code>. Cela signifie :`, options: [`Tout s'est bien passé`, `Le serveur est en panne`, `La ressource demandée n'existe pas`], answer: "c", explain: `Les codes 4xx sont des erreurs « côté client » : ici l'URL demandée ne correspond à rien. Une panne serveur serait un 5xx.` },
   { question: `Qui a inventé le Web ?`, options: [`Tim Berners-Lee, au CERN`, `Ray Tomlinson, sur ARPANET`, `Apple, avec WebKit`], answer: "a", explain: `Tim Berners-Lee, en 1990. Ray Tomlinson est l'inventeur de l'e-mail en réseau (1971).` },
   { question: `Lequel de ces langages est exécuté par le serveur ?`, options: [`CSS`, `PHP`, `HTML`], answer: "b", explain: `PHP s'exécute sur le serveur et produit du HTML envoyé au navigateur. HTML et CSS sont interprétés par le navigateur.` },
+  { question: `ARPANET a été arrêté définitivement en…`, options: [`1969`, `1983`, `1990`, `1994`], answer: "c", explain: `ARPANET est resté en service jusqu'en 1990. 1969 est sa création, 1983 son passage à TCP/IP et 1994 la création du W3C.` },
+  { kind: "predict", question: `Le serveur possède toujours la version <code>"v42"</code> de <code>logo.png</code>. Que répond-il à cette requête ?`, code: `GET /logo.png HTTP/1.1
+Host: www.exemple.fr
+If-None-Match: "v42"`,
+    options: [
+      { text: `<code>200 OK</code> avec le fichier complet`, why: `Renvoyer tout le fichier est exactement ce que la revalidation permet d'éviter.` },
+      { text: `<code>304 Not Modified</code>, sans le fichier`, why: `Correct : la version du navigateur est à jour, il réutilise sa copie.` },
+      { text: `<code>404 Not Found</code>`, why: `Le fichier existe : un 404 signale une ressource introuvable.` },
+      { text: `<code>301 Moved Permanently</code>`, why: `C'est une redirection vers une autre URL, sans rapport avec la validité du cache.` }
+    ], answer: "b", explain: `<code>If-None-Match</code> présente la version détenue par le navigateur. Si elle correspond à celle du serveur, le <code>304</code> confirme que la copie est valable.` },
+  { kind: "predict", question: `Première visite, cache vide. La page contient un fichier HTML, une feuille <code>style.css</code> liée par <code>&lt;link&gt;</code>, un bloc <code>&lt;style&gt;</code> écrit dans le HTML et deux images distantes. Combien de requêtes minimum le navigateur envoie-t-il (hors favicon) ?`,
+    options: [
+      { text: `3`, why: `Il manque une ressource distante : le HTML, la feuille <em>et</em> les deux images sont à télécharger.` },
+      { text: `4`, why: `Correct : HTML + <code>style.css</code> + 2 images.` },
+      { text: `5`, why: `Le bloc <code>&lt;style&gt;</code> est déjà dans le HTML : il ne demande aucune requête séparée.` },
+      { text: `1`, why: `Le HTML seul ne contient pas le fichier CSS ni les images : ils sont demandés à part.` }
+    ], answer: "b", explain: `Les ressources intégrées au HTML n'ajoutent pas de requête ; chaque ressource distante, si elle n'est pas en cache, en ajoute une.` },
+  { kind: "choose", question: `Tu construis le formulaire de connexion d'un site (identifiant et mot de passe). Quelle méthode choisis-tu ?`,
+    options: [
+      { text: `<code>GET</code> : les paramètres dans l'URL sont plus simples à déboguer`, why: `L'identifiant et le mot de passe se retrouveraient dans l'URL, donc dans l'historique, les favoris et les journaux du serveur.` },
+      { text: `<code>POST</code>, en HTTPS`, why: `Correct : les données voyagent dans le corps de la requête, et HTTPS les chiffre.` },
+      { text: `<code>GET</code>, car HTTPS rend la méthode sans importance`, why: `HTTPS chiffre le transport, mais l'URL reste enregistrée dans l'historique et les journaux : la méthode reste importante.` }
+    ], answer: "b", explain: `Une action qui envoie des données sensibles ou modifie un état relève de <code>POST</code> ; <code>GET</code> sert à lire. HTTPS reste indispensable dans les deux cas.` },
+  { kind: "debug", question: `Dans son rapport, un camarade écrit : « La base de données utilise le SGBD SQL, avec le langage MySQL. » Quelle est l'erreur ?`,
+    options: [
+      { text: `SQL est le langage ; MySQL est un SGBD qui le comprend`, why: `Correct : les deux termes sont inversés dans la phrase.` },
+      { text: `MySQL n'utilise pas le SQL, mais un langage qui lui est propre`, why: `MySQL comprend bien le SQL, comme PostgreSQL.` },
+      { text: `Il n'y a pas d'erreur : SQL et MySQL sont synonymes`, why: `Un langage et un logiciel sont deux choses distinctes ; PostgreSQL parle aussi SQL sans être MySQL.` }
+    ], answer: "a", explain: `SQL est un langage normalisé ; MySQL et PostgreSQL sont des SGBD, des logiciels qui l'exécutent.` },
 ]} />
 
       

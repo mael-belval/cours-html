@@ -1,12 +1,16 @@
 ---
 import CodeBlock from './CodeBlock.astro';
 
-// Quiz à choix unique corrigé par js/quiz.js. Les textes peuvent contenir du HTML (entités, <code>).
+// Quiz à choix unique corrigé par scripts/quiz.js. Les textes peuvent contenir du HTML (entités, <code>).
+// Chaque option peut être une chaîne ou { text, why } : `why` explique, après validation, pourquoi la proposition convient ou non.
+type Option = string | { text: string; why?: string };
 interface Question {
   question: string;
+  /** Type de question : mémoire (par défaut), prédire un résultat, repérer une erreur, choisir une solution */
+  kind?: 'recall' | 'predict' | 'debug' | 'choose';
   /** Extrait de code affiché sous la question */
   code?: string;
-  options: string[];
+  options: Option[];
   /** Lettre de la bonne réponse : "a", "b", "c"… */
   answer: string;
   explain: string;
@@ -18,15 +22,25 @@ interface Props {
 }
 const { questions, prefix = 'q' } = Astro.props;
 const letter = (i: number) => String.fromCharCode(97 + i);
+const KINDS = { predict: 'Prédire le résultat', debug: 'Trouver l\'erreur', choose: 'Choisir une solution' } as const;
 ---
 <form class="quiz" data-quiz>
   {questions.map((q, i) => (
     <fieldset data-answer={q.answer}>
-      <legend><Fragment set:html={`${i + 1}. ${q.question}`} /></legend>
+      <legend>
+        {q.kind && q.kind !== 'recall' && <span class="quiz__kind">{KINDS[q.kind]}</span>}
+        <Fragment set:html={`${i + 1}. ${q.question}`} />
+      </legend>
       {q.code !== undefined && <CodeBlock code={q.code} />}
-      {q.options.map((opt, j) => (
-        <label><input type="radio" name={`${prefix}${i + 1}`} value={letter(j)} /> <Fragment set:html={opt} /></label>
-      ))}
+      {q.options.map((opt, j) => {
+        const o = typeof opt === 'string' ? { text: opt, why: undefined } : opt;
+        return (
+          <label>
+            <input type="radio" name={`${prefix}${i + 1}`} value={letter(j)} />
+            <span class="quiz__text"><Fragment set:html={o.text} />{o.why && <span class="why" hidden set:html={o.why}></span>}</span>
+          </label>
+        );
+      })}
       <p class="explain" hidden set:html={q.explain}></p>
     </fieldset>
   ))}

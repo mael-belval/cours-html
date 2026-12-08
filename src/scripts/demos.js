@@ -197,7 +197,7 @@
     const out = h("div", { class: "stage", "aria-live": "polite" });
     root.append(
       ta,
-      h("p", {}, h("label", { for: showText.id }, showText, " Afficher les nœuds texte")),
+      h("p", {}, h("label", { for: showText.id }, showText, " Afficher les nœuds texte et les commentaires")),
       out
     );
 
@@ -206,6 +206,11 @@
         const t = node.textContent.replace(/\s+/g, " ").trim();
         if (!t || !showText.checked) return null;
         return h("li", {}, h("span", { class: "dom-node dom-node--text", text: `"${t.length > 40 ? t.slice(0, 40) + "…" : t}"` }));
+      }
+      if (node.nodeType === Node.COMMENT_NODE) {
+        if (!showText.checked) return null;
+        const c = node.textContent.trim();
+        return h("li", {}, h("span", { class: "dom-node dom-node--comment", text: `<!-- ${c.length > 36 ? c.slice(0, 36) + "…" : c} -->` }));
       }
       if (node.nodeType !== Node.ELEMENT_NODE) return null;
       const label = h("span", { class: "dom-node dom-node--el" }, node.tagName.toLowerCase());

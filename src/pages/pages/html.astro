@@ -52,7 +52,8 @@ import Quiz from '../../components/Quiz.astro';
             <tr><td>Liens et médias</td><td><code>&lt;a&gt;</code> <code>&lt;img&gt;</code> <code>&lt;video&gt;</code> <code>&lt;audio&gt;</code> <code>&lt;iframe&gt;</code></td></tr>
             <tr><td>Tableaux</td><td><code>&lt;table&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code></td></tr>
             <tr><td>Formulaires</td><td><code>&lt;form&gt;</code> <code>&lt;label&gt;</code> <code>&lt;input&gt;</code> <code>&lt;select&gt;</code> <code>&lt;textarea&gt;</code> <code>&lt;button&gt;</code></td></tr>
-            <tr><td>Mise en forme <em>(obsolète)</em></td><td><del><code>&lt;font&gt;</code> <code>&lt;center&gt;</code></del> <code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;u&gt;</code> — on utilise le CSS à la place</td></tr>
+            <tr><td>Texte à valeur particulière</td><td><code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;u&gt;</code> <code>&lt;mark&gt;</code> <code>&lt;code&gt;</code> — ni obsolètes ni décoratives : voir <a href="#texte-sens">ci-dessous</a></td></tr>
+            <tr><td>Obsolètes (retirées du standard)</td><td><del><code>&lt;font&gt;</code> <code>&lt;center&gt;</code></del> — on utilise le CSS à la place</td></tr>
           </tbody>
         </table>
       </div>
@@ -122,20 +123,86 @@ import Quiz from '../../components/Quiz.astro';
             <li><code>&lt;aside&gt;</code> : contenu annexe (encadré, barre latérale)</li>
             <li><code>&lt;footer&gt;</code> : pied de page</li>
           </ul>
-          <p>Les titres sont <strong>hiérarchiques</strong> : un seul <code>h1</code>, puis <code>h2</code>, <code>h3</code>… sans sauter de niveau. On ne choisit pas un titre pour sa taille !</p>
+          <p>Les titres sont <strong>hiérarchiques</strong> : on recommande un seul <code>h1</code> (le titre principal de la page), puis des <code>h2</code>, <code>h3</code>… sans sauter de niveau. On ne choisit pas un titre pour sa taille !</p>
+          <Callout title="Recommandation, pas obligation">
+            <p>Le standard HTML n'interdit pas d'avoir plusieurs <code>h1</code>. Un seul <code>h1</code> est une <em>recommandation de structuration</em> : elle rend le plan de la page lisible, notamment pour les lecteurs d'écran, et c'est ce que le cours et le projet attendent.</p>
+          </Callout>
         </div>
       </div>
+
+      <h3 id="texte-sens">Importance, emphase et mise en forme : <code>strong</code>, <code>em</code>, <code>b</code>, <code>i</code>, <code>u</code></h3>
+      <p>Aucune de ces balises n'est obsolète : le standard HTML leur donne à toutes un <strong>sens précis</strong>. Il suffit de ne pas les choisir pour leur apparence par défaut (gras, italique, souligné), qui se règle en CSS.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Sens des balises de texte</caption>
+          <thead><tr><th scope="col">Balise</th><th scope="col">Sens</th><th scope="col">Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;strong&gt;</code></td><td>Forte <strong>importance</strong>, urgence ou gravité</td><td><code>&lt;strong&gt;Ne pas débrancher&lt;/strong&gt; l'appareil.</code></td></tr>
+            <tr><td><code>&lt;b&gt;</code></td><td>Texte mis en avant <strong>sans importance supplémentaire</strong> : mot-clé, nom de produit</td><td><code>La &lt;b&gt;Fnac&lt;/b&gt; propose…</code></td></tr>
+            <tr><td><code>&lt;em&gt;</code></td><td><strong>Emphase</strong> : elle change le sens de la phrase</td><td><code>Je n'ai &lt;em&gt;pas&lt;/em&gt; dit ça.</code></td></tr>
+            <tr><td><code>&lt;i&gt;</code></td><td>Texte « à part » : terme technique, mot étranger, pensée, titre d'œuvre</td><td><code>Le mot &lt;i lang="en"&gt;responsive&lt;/i&gt;</code></td></tr>
+            <tr><td><code>&lt;u&gt;</code></td><td>Annotation non textuelle (mot mal orthographié, nom propre en chinois). Pas un soulignement décoratif : il se confondrait avec un lien.</td><td><code>Un &lt;u&gt;mauvaise&lt;/u&gt; orthographe</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La différence se voit à l'oral et dans un lecteur d'écran : <code>strong</code> et <code>em</code> peuvent être <em>annoncés</em> (ton, insistance), alors que <code>b</code> et <code>i</code> ne changent que la présentation. Si l'on veut seulement du gras ou de l'italique décoratif, on utilise <code>font-weight</code> ou <code>font-style</code> en CSS.</p>
 
       <h2 id="dom">Le DOM <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>Quand le navigateur lit le HTML, il construit un <strong>arbre d'objets</strong> : le <strong>DOM</strong> (<em>Document Object Model</em>). Chaque balise devient un nœud, ses enfants sont les balises qu'elle contient. CSS s'applique à ces nœuds, et JavaScript peut les créer, les déplacer, les modifier.</p>
       <p>Modifie le code ci-dessous : l'arbre se met à jour. Essaie de casser l'imbrication pour voir comment le navigateur « répare » le code.</p>
       <Demo name="dom-tree" code={`<body>
+  <!-- Les liens du site -->
   <div><a href="contact.html">Contact</a></div>
   <div><img src="logo.png" alt="Logo"></div>
   <div><p>Lorem ipsum…</p></div>
 </body>`} />
+      <h3 id="noeuds">Les types de nœuds</h3>
+      <p>Tout ce que contient le DOM est un <strong>nœud</strong>, mais il existe plusieurs types de nœuds :</p>
+      <ul>
+        <li>le nœud <strong>élément</strong> correspond à une balise (<code>&lt;p&gt;</code>, <code>&lt;em&gt;</code>…) ; ses <em>attributs</em> lui sont rattachés ;</li>
+        <li>le nœud <strong>texte</strong> contient le texte entre les balises (même les simples retours à la ligne et espaces) ;</li>
+        <li>le nœud <strong>commentaire</strong> correspond à <code>&lt;!-- … --&gt;</code> : il fait partie du DOM mais n'est pas affiché.</li>
+      </ul>
+      <CodeBlock code={`<p>Bonjour <!-- à compléter --><em>Ana</em></p>`} />
+      <p>Dans le DOM, <code>p</code> a trois enfants : un nœud texte (« Bonjour »), un nœud commentaire et un nœud élément <code>em</code>, lui-même parent d'un nœud texte (« Ana »). Essaie de le retrouver dans la démo ci-dessus en ajoutant un commentaire.</p>
+
+      <h3 id="source-dom">Code source ou DOM ?</h3>
+      <p>Ce qu'on écrit dans l'éditeur (le <strong>code source</strong>) et ce que le navigateur manipule (le <strong>DOM</strong>) ne sont pas la même chose.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Comparaison entre code source et DOM</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Code source</th><th scope="col">DOM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nature</th><td>Du texte, tel que le serveur l'a envoyé</td><td>Un arbre d'objets en mémoire</td></tr>
+            <tr><th scope="row">Où le voir</th><td>Clic droit → <em>Afficher le code source</em> (<kbd>Ctrl</kbd> + <kbd>U</kbd>)</td><td>Outils de développement → onglet <em>Éléments</em></td></tr>
+            <tr><th scope="row">Erreurs d'écriture</th><td>Conservées</td><td>Corrigées par le navigateur</td></tr>
+            <tr><th scope="row">Modifications par JavaScript</th><td>Invisibles</td><td>Visibles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4 id="reparation">Quand le navigateur corrige ton HTML</h4>
+      <p>Face à un HTML invalide, le navigateur ne s'arrête pas : il applique des règles de réparation normalisées. Voici un code source invalide, et le DOM qui en résulte :</p>
+      <div class="two-col">
+        <CodeBlock code={`<!-- Code source -->
+<table>
+  <tr><td>Pomme</td></tr>
+</table>
+<p>Fruits<div>Boîte</div>`} />
+        <CodeBlock code={`<!-- DOM construit -->
+<table>
+  <tbody>   <!-- ajouté -->
+    <tr><td>Pomme</td></tr>
+  </tbody>
+</table>
+<p>Fruits</p>  <!-- fermé avant le div -->
+<div>Boîte</div>`} />
+      </div>
+      <p>Autre exemple : un fichier sans <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> ni <code>&lt;body&gt;</code> obtient quand même ces trois éléments dans le DOM. L'affichage « marche », mais le code source reste faux : le validateur du W3C, lui, analyse le <em>source</em> (voir <a href="debogage.html">Débogage et DevTools</a>).</p>
       <Callout variant="tip" title="Dans ton navigateur">
         <p>Clic droit sur une page → <em>Inspecter</em>. L'onglet <em>Éléments</em> (<em>Inspecteur</em> sous Firefox) montre le DOM réel de la page. C'est l'outil n°1 pour comprendre pourquoi un style ne s'applique pas.</p>
+      </Callout>
+      <Callout variant="tip" title="Accessibilité dès maintenant">
+        <p>Quatre habitudes à prendre dès le premier fichier HTML : un attribut <code>lang</code> sur <code>&lt;html&gt;</code> ; un <code>alt</code> sur chaque image (vide si elle est purement décorative) ; des titres hiérarchisés et des balises sémantiques (<code>nav</code>, <code>main</code>…) ; des liens dont le texte se comprend seul (« Voir la carte » plutôt que « cliquez ici »). Le <a href="accessibilite.html">module Accessibilité</a> les approfondit.</p>
       </Callout>
 
       <h2 id="bonnes-pratiques">Bonnes pratiques</h2>
@@ -144,7 +211,7 @@ import Quiz from '../../components/Quiz.astro';
         <li>✔ Un attribut <code>lang</code> sur <code>&lt;html&gt;</code> et <code>&lt;meta charset="utf-8"&gt;</code>.</li>
         <li>✔ Une balise <code>&lt;title&gt;</code> dans chaque page.</li>
         <li>✔ Fermer toutes les balises qui doivent l'être, respecter l'imbrication.</li>
-        <li>✔ Titres hiérarchiques <code>h1 → h2 → h3</code>.</li>
+        <li>✔ Un seul <code>h1</code> (recommandation) puis des titres hiérarchiques <code>h2 → h3</code>.</li>
         <li>✔ Un attribut <code>alt</code> sur chaque image.</li>
         <li>✔ Noms de classes en minuscules, avec des tirets : <code>class="carte-produit"</code>.</li>
         <li>✔ Aucune mise en forme dans le HTML : le CSS est là pour ça.</li>
@@ -244,6 +311,54 @@ caption { font-weight: bold; margin-bottom: 6px; }`} />
         </Disclosure>
       </Exercise>
 
+      <h2 id="autonome">Exercice autonome</h2>
+      <Exercise name="html/autonome-recette" id="exo-autonome-recette" kind="autonomous" title="Exercice autonome — Une page de recette"
+        hints={[
+          `Commence par le plan : quel est le titre principal ? Quelles sont les deux parties de la page ?`,
+          `Une liste dont l'ordre n'a pas d'importance et une liste dont l'ordre compte n'utilisent pas la même balise. Cherche « MDN ul ol ».`,
+          `Pour l'avertissement, demande-toi s'il s'agit d'une importance forte ou d'un simple mot mis en avant.`
+        ]}>
+        <p><strong>Énoncé.</strong> Écris de zéro la page d'une recette de cuisine pour un site de quartier.</p>
+        <p><strong>Résultat attendu.</strong> Une page avec le nom de la recette comme titre principal ; un menu de navigation d'au moins trois liens ; une partie « Ingrédients » (au moins quatre éléments) et une partie « Préparation » (au moins trois étapes dans l'ordre), chacune avec son titre ; une photo du plat avec une alternative textuelle ; un avertissement important (allergènes) ; un pied de page.</p>
+        <p>Aucun code de départ : à toi de choisir les balises. Plusieurs écritures valides sont acceptées.</p>
+        <Playground id="html-autonome-recette" html={``} />
+        <Fragment slot="solution">
+          <p>Une solution parmi d'autres :</p>
+          <CodeBlock code={`<header>
+  <h1>Gratin dauphinois</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="recettes.html">Recettes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <img src="https://picsum.photos/id/292/600/400" alt="Gratin doré dans un plat en terre" width="300">
+  <p><strong>Attention : contient du lait et de la crème.</strong></p>
+  <section>
+    <h2>Ingrédients</h2>
+    <ul>
+      <li>1 kg de pommes de terre</li>
+      <li>50 cl de crème</li>
+      <li>1 gousse d'ail</li>
+      <li>Du sel et du poivre</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Préparation</h2>
+    <ol>
+      <li>Éplucher et trancher les pommes de terre.</li>
+      <li>Les disposer dans un plat avec la crème.</li>
+      <li>Cuire 1 heure à 160 °C.</li>
+    </ol>
+  </section>
+</main>
+<footer><p>Recette proposée par le club cuisine.</p></footer>`} />
+        </Fragment>
+      </Exercise>
+
       <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
       <Disclosure><Fragment slot="summary">Les chemins relatifs : <code>./</code>, <code>../</code> et <code>/</code></Fragment>
         <p>Depuis <code>pages/contact.html</code> :</p>
@@ -253,9 +368,8 @@ caption { font-weight: bold; margin-bottom: 6px; }`} />
           <li><code>href="/index.html"</code> → depuis la racine du <em>serveur</em> : ne fonctionne pas en ouvrant le fichier directement. À éviter dans le projet.</li>
         </ul>
       </Disclosure>
-      <Disclosure><Fragment slot="summary"><code>&lt;div&gt;</code> ou <code>&lt;section&gt;</code> ? <code>&lt;b&gt;</code> ou <code>&lt;strong&gt;</code> ?</Fragment>
+      <Disclosure><Fragment slot="summary"><code>&lt;div&gt;</code> ou <code>&lt;section&gt;</code> ?</Fragment>
         <p><code>&lt;div&gt;</code> et <code>&lt;span&gt;</code> n'ont aucun sens : ce sont des boîtes neutres, utiles pour la mise en page. Dès qu'un contenu a un rôle (navigation, article, pied de page…), une balise sémantique est préférable.</p>
-        <p><code>&lt;strong&gt;</code> signifie « important » et <code>&lt;em&gt;</code> « accentué » : un lecteur d'écran peut changer d'intonation. <code>&lt;b&gt;</code> et <code>&lt;i&gt;</code> ne portent qu'un style visuel.</p>
       </Disclosure>
       <Disclosure summary="Les caractères spéciaux (entités HTML)">
         <p>Pour afficher <code>&lt;</code> sans qu'il soit pris pour une balise, on écrit <code>&amp;lt;</code>. De même : <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;nbsp;</code> (espace insécable, utile avant « : » en français).</p>
@@ -269,7 +383,43 @@ caption { font-weight: bold; margin-bottom: 6px; }`} />
   { question: `Où place-t-on la balise &lt;title&gt; ?`, options: [`Dans &lt;body&gt;, en haut de la page`, `Dans &lt;header&gt;`, `Dans &lt;head&gt;`], answer: "c", explain: `&lt;title&gt; est une information sur la page (onglet, favoris, résultats Google) : elle va dans &lt;head&gt;. Ne pas confondre &lt;head&gt; (métadonnées) et &lt;header&gt; (en-tête visible).` },
   { question: `Quel code est correctement imbriqué ?`, options: [`<code>&lt;p&gt;&lt;em&gt;texte&lt;/p&gt;&lt;/em&gt;</code>`, `<code>&lt;p&gt;&lt;em&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`, `<code>&lt;em&gt;&lt;p&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`], answer: "b", explain: `La dernière balise ouverte est la première fermée.` },
   { question: `À quoi sert l'attribut alt d'une image ?`, options: [`À décrire l'image pour ceux qui ne la voient pas`, `À afficher une bulle au survol`, `À indiquer l'auteur de l'image`], answer: "a", explain: `Le texte alternatif est lu par les lecteurs d'écran, affiché si l'image ne charge pas, et utilisé par les moteurs de recherche. La bulle au survol, c'est l'attribut title.` },
-  { question: `Combien de &lt;h1&gt; par page, idéalement ?`, options: [`Autant que de sections`, `Aucun, c'est trop gros`, `Un seul`], answer: "c", explain: `Le &lt;h1&gt; est le titre principal de la page. La taille se règle en CSS, jamais en choisissant un niveau de titre.` },
+  { question: `Combien de &lt;h1&gt; par page, idéalement ?`, options: [`Autant que de sections`, `Aucun : la taille d'un h1 est trop grande`, `Un seul`], answer: "c", explain: `Un seul &lt;h1&gt; est une recommandation de structuration (le titre principal de la page), pas une obligation du standard. La taille se règle en CSS, jamais en choisissant un niveau de titre.` },
+  { question: `Les balises <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code> et <code>&lt;u&gt;</code> sont-elles obsolètes ?`, options: [`Oui : elles ont été retirées du standard au profit du CSS`, `Non : elles existent toujours, avec un sens défini par le standard`, `Seule <code>&lt;u&gt;</code> est obsolète`], answer: "b", explain: `Ce sont <code>&lt;font&gt;</code> et <code>&lt;center&gt;</code> qui sont obsolètes. <code>b</code>, <code>i</code> et <code>u</code> restent valides, avec une sémantique précise (mot-clé, texte à part, annotation).` },
+  { kind: "predict", question: `Le navigateur reçoit ce code source. Quel est le parent <em>direct</em> de l'élément <code>tr</code> dans le DOM ?`, code: `<table>
+  <tr><td>Pomme</td></tr>
+</table>`,
+    options: [
+      { text: `<code>table</code>`, why: `C'est le parent dans le code source, mais pas dans le DOM.` },
+      { text: `<code>tbody</code>`, why: `Correct : le navigateur insère un <code>tbody</code> quand il manque.` },
+      { text: `<code>thead</code>`, why: `Le navigateur ne crée un <code>thead</code> que s'il est écrit.` }
+    ], answer: "b", explain: `Le DOM est construit selon des règles de réparation : les lignes d'un tableau sont toujours placées dans un <code>tbody</code>, créé au besoin. Le code source, lui, n'est pas modifié.` },
+  { kind: "predict", question: `Combien de nœuds enfants possède l'élément <code>p</code> dans le DOM de ce code ?`, code: `<p>Bonjour <!-- à compléter --><em>Ana</em></p>`,
+    options: [
+      { text: `1`, why: `Seul l'élément <code>em</code> serait compté : le texte et le commentaire sont aussi des nœuds.` },
+      { text: `2`, why: `Le commentaire a été oublié : c'est un nœud, même s'il n'est pas affiché.` },
+      { text: `3`, why: `Correct : un nœud texte, un nœud commentaire et un nœud élément.` }
+    ], answer: "c", explain: `Le DOM contient des nœuds texte et des nœuds commentaire en plus des éléments. « Ana » est un nœud texte enfant de <code>em</code>, pas de <code>p</code>.` },
+  { kind: "debug", question: `Ce code est valide à l'affichage, mais incorrect. Quelle est l'erreur ?`, code: `<ul>
+  <li>Pommes</li>
+  <p>Poires</p>
+</ul>`,
+    options: [
+      { text: `Un <code>p</code> ne peut pas être enfant direct d'un <code>ul</code> : seuls des <code>li</code> le peuvent`, why: `Correct : le fruit « Poires » doit être dans un <code>li</code>.` },
+      { text: `Il manque une balise fermante <code>&lt;/p&gt;</code>`, why: `La balise est bien fermée : le problème est son emplacement.` },
+      { text: `Un <code>ul</code> doit contenir au moins trois <code>li</code>`, why: `Le standard n'impose aucun nombre minimal d'éléments.` }
+    ], answer: "a", explain: `Le contenu autorisé d'une liste est défini par le standard : <code>ul</code> et <code>ol</code> n'acceptent que des <code>li</code> (et des éléments de script).` },
+  { kind: "choose", question: `Dans une notice, tu veux marquer « Ne pas utiliser sous la douche » comme une consigne de sécurité essentielle. Quelle balise ?`,
+    options: [
+      { text: `<code>&lt;strong&gt;</code>`, why: `Correct : il exprime une forte importance, que les outils d'assistance peuvent restituer.` },
+      { text: `<code>&lt;b&gt;</code>`, why: `Il met en avant sans ajouter d'importance : adapté à un nom de produit, pas à un avertissement.` },
+      { text: `<code>&lt;u&gt;</code>`, why: `Il annote un texte (orthographe douteuse) et se confond avec un lien.` }
+    ], answer: "a", explain: `On choisit la balise pour le sens : l'importance se code avec <code>strong</code>. L'aspect visuel relève du CSS.` },
+  { kind: "choose", question: `Pour afficher le terme étranger <em>responsive</em> dans un texte français, sans insister dessus, quelle est la balise la plus adaptée ?`,
+    options: [
+      { text: `<code>&lt;i lang="en"&gt;</code>`, why: `Correct : texte « à part », avec sa langue indiquée.` },
+      { text: `<code>&lt;em&gt;</code>`, why: `Il marque une emphase qui change le sens de la phrase : ce n'est pas le cas ici.` },
+      { text: `<code>&lt;strong&gt;</code>`, why: `Il exprime une forte importance, que le terme n'a pas.` }
+    ], answer: "a", explain: `<code>i</code> convient aux termes étrangers ou techniques, aux pensées ou aux titres d'œuvre ; l'attribut <code>lang</code> aide la prononciation par un lecteur d'écran.` },
 ]} />
 
       

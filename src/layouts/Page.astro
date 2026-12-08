@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import { pageById, titleOf, urlOf, exerciseCount } from '../data/site';
+import { moduleInfo } from '../data/modules';
 
 interface Props {
   /** Identifiant dans le registre (src/data/site.ts) */
@@ -11,6 +12,7 @@ const { id, description } = Astro.props;
 const page = pageById(id);
 const total = exerciseCount(id);
 const num = page.module;
+const info = moduleInfo[id];
 ---
 <Base title={page.headTitle} description={description} current={page.nav} currentId={id}>
   <div class="page page--toc">
@@ -39,7 +41,29 @@ const num = page.module;
         {Astro.slots.has('sources') && <p class="sources"><slot name="sources" /></p>}
       </header>
 
+      {info && (
+        <section class="module-intro" aria-label="Avant de commencer">
+          <div>
+            <h2 id="prerequis" class="module-intro__title">Prérequis</h2>
+            <ul>{info.prereqs.map((t) => <li set:html={t} />)}</ul>
+          </div>
+          <div>
+            <h2 id="objectifs" class="module-intro__title">Objectifs du module</h2>
+            <p class="module-intro__lead">À la fin du module, tu seras capable de :</p>
+            <ul>{info.objectives.map((t) => <li set:html={t.replace(/^Être capable de /, '')} />)}</ul>
+          </div>
+        </section>
+      )}
+
       <slot />
+
+      {info && (
+        <section class="module-recap" aria-labelledby="synthese">
+          <h2 id="synthese">Synthèse : l'essentiel à retenir</h2>
+          <ul>{info.summary.map((t) => <li set:html={t} />)}</ul>
+          <p class="module-recap__links">Pour approfondir : {info.refs.map((r, i) => <><a href={r.href} rel="noopener" target="_blank">{r.label}<span class="visually-hidden"> (nouvel onglet)</span></a>{i < info.refs.length - 1 ? ' · ' : ''}</>)}. <a href={`fiches.html#${id}`}>Fiche de révision du module</a>.</p>
+        </section>
+      )}
 
       <nav class="pager" aria-label={page.pagerLabel}>
         <a href={urlOf(page.prev.id)} rel="prev"><small>{page.prev.hint}</small>{titleOf(page.prev.id)}</a>

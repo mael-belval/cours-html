@@ -14,6 +14,18 @@
 (function () {
   "use strict";
 
+  // Le résultat n'est jamais signalé par la seule couleur : un texte l'accompagne
+  function mark(label, text) {
+    const m = document.createElement("strong");
+    m.className = "quiz__mark";
+    m.textContent = text;
+    label.querySelector(".quiz__text").prepend(m);
+  }
+  function clear(scope) {
+    scope.querySelectorAll("label").forEach((l) => l.classList.remove("is-correct", "is-wrong"));
+    scope.querySelectorAll(".quiz__mark").forEach((m) => m.remove());
+  }
+
   function init(form) {
     const questions = [...form.querySelectorAll("fieldset[data-answer]")];
     const score = form.querySelector(".quiz__score");
@@ -24,11 +36,13 @@
       questions.forEach((fs) => {
         const answer = fs.dataset.answer;
         const chosen = fs.querySelector("input:checked");
-        fs.querySelectorAll("label").forEach((l) => l.classList.remove("is-correct", "is-wrong"));
+        clear(fs);
         const right = fs.querySelector(`input[value="${answer}"]`);
-        if (right) right.closest("label").classList.add("is-correct");
+        if (right) { right.closest("label").classList.add("is-correct"); mark(right.closest("label"), "Bonne réponse"); }
         if (chosen && chosen.value === answer) good++;
-        else if (chosen) chosen.closest("label").classList.add("is-wrong");
+        else if (chosen) { chosen.closest("label").classList.add("is-wrong"); mark(chosen.closest("label"), "Ta réponse : incorrecte"); }
+        // Explication de chaque proposition (pourquoi elle convient ou non)
+        fs.querySelectorAll(".why").forEach((w) => (w.hidden = false));
         const explain = fs.querySelector(".explain");
         if (explain) explain.hidden = false;
       });
@@ -40,8 +54,8 @@
     });
 
     form.addEventListener("reset", () => {
-      form.querySelectorAll("label").forEach((l) => l.classList.remove("is-correct", "is-wrong"));
-      form.querySelectorAll(".explain").forEach((p) => (p.hidden = true));
+      clear(form);
+      form.querySelectorAll(".explain, .why").forEach((p) => (p.hidden = true));
       if (score) score.textContent = "";
     });
   }
