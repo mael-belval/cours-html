@@ -875,7 +875,7 @@ dd { margin: 0 0 0 1.25rem; color: var(--text-muted); }
 
 /* Démo : chargement d'une page (cascade) */
 .pl-water { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .35rem; }
-.pl-row { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: .75rem; align-items: center; font-size: .85rem; opacity: .35; transition: opacity .3s; }
+.pl-row { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: .75rem; align-items: center; font-size: .85rem; opacity: .65; transition: opacity .3s; }
 .pl-row.is-done { opacity: 1; }
 .pl-row.is-current .pl-label { font-weight: 700; }
 .pl-track { position: relative; height: 1.1rem; background: var(--surface-2); border-radius: 4px; }
