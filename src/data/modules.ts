@@ -242,7 +242,7 @@ export const competences: Competence[] = [
   { label: "Écrire des sélecteurs précis et lier une feuille de styles", links: [["css-bases", "", "Module 4"], ["css-bases", "exo-selecteurs", "Exercices CSS"]] },
   { label: "Mettre en page avec le box model, Flexbox et Grid", links: [["mise-en-page", "", "Module 5"], ["exos-bonus", "mise-en-page", "Exercices bonus : mise en page"]] },
   { label: "Adapter une page à toutes les largeurs", links: [["responsive", "", "Module 6"], ["debogage", "exo-debordement", "Débogage : débordement mobile"]] },
-  { label: "Utiliser un framework CSS en comprenant ce qu'il génère", links: [["bootstrap", "", "Module 7"], ["bootstrap", "exo-comparaison", "Exercice : CSS natif et Bootstrap"]] },
+  { label: "Utiliser un framework CSS en comprenant ce qu'il génère", links: [["bootstrap", "", "Module 7"], ["bootstrap", "exo-comparaison-natif", "Exercice : CSS natif et Bootstrap"]] },
   { label: "Auditer l'accessibilité d'une interface", links: [["accessibilite", "", "Module 8"], ["conception", "exo-conformite", "Conception : conformité"]] },
   { label: "Optimiser la découvrabilité d'un site (SEO)", links: [["seo", "", "Module 9"]] },
   { label: "Diagnostiquer une erreur avec les DevTools et les validateurs", links: [["debogage", "", "Débogage et DevTools"], ["debogage", "exo-404", "Exercice : erreur 404"]] },

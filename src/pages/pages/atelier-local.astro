@@ -1,0 +1,92 @@
+---
+import Page from '../../layouts/Page.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Demo from '../../components/Demo.astro';
+import Disclosure from '../../components/Disclosure.astro';
+---
+<Page id="atelier-local" description={"Exercice transversal à réaliser dans un environnement de développement local : un mini-site de trois pages, sans éditeur intégré ni correction automatique, avec une grille de critères pour s'auto-évaluer."}>
+  <Fragment slot="lead">Les exercices du site vérifient ton code automatiquement. Dans la vraie vie, personne ne le fait à ta place : tu travailles dans ton éditeur, tu ouvres le résultat dans le navigateur, tu vérifies avec les outils. Cet atelier t'y entraîne.</Fragment>
+  <Fragment slot="sources">Prépare le projet : même organisation de fichiers, mêmes outils.</Fragment>
+
+      <h2 id="objectif">Objectif</h2>
+      <p>Réaliser, <strong>sur ton ordinateur</strong>, un mini-site de trois pages sur un sujet de ton choix (un club, une recette, une association, un lieu à visiter…). Il n'y a ni éditeur intégré, ni correction automatique : c'est toi qui contrôles ton travail avec la grille ci-dessous.</p>
+      <Callout variant="warn" title="Ce qui change par rapport aux autres exercices">
+        <p>Aucun code de départ, aucune validation automatique, aucune solution à ouvrir. La seule référence, c'est le cours, la documentation (MDN) et les outils du navigateur.</p>
+      </Callout>
+
+      <h2 id="preparer">Préparer l'environnement</h2>
+      <ol class="steps">
+        <li>Installe un éditeur de code (par exemple <a href="https://code.visualstudio.com/" rel="noopener" target="_blank">Visual Studio Code</a>) et un navigateur récent.</li>
+        <li>Crée un dossier de projet et ouvre-le dans l'éditeur.</li>
+        <li>Crée l'arborescence ci-dessous, en minuscules et sans accents ni espaces.</li>
+        <li>Ouvre <code>index.html</code> dans le navigateur (double-clic, ou extension de rechargement automatique de l'éditeur).</li>
+      </ol>
+      <CodeBlock lang="text" code={`mon-site/
+├── index.html
+├── pages/
+│   ├── presentation.html
+│   └── contact.html
+├── css/
+│   └── styles.css
+└── assets/
+    └── imgs/`} />
+
+      <h2 id="enonce">Énoncé</h2>
+      <p>Le site présente un sujet à des visiteurs, sur ordinateur comme sur téléphone. Avant de coder, note en deux ou trois lignes <strong>qui</strong> sont ces visiteurs et <strong>ce qu'ils veulent faire</strong> (voir <a href="conception.html#besoin">Concevoir une interface</a>).</p>
+      <p><strong>Résultat attendu</strong></p>
+      <ul>
+        <li>Trois pages reliées entre elles par un même menu, accessible depuis chaque page.</li>
+        <li>Une page de contact avec un formulaire de deux champs et un bouton d'envoi, sans envoi réel (l'attribut <code>action</code> peut rester vide).</li>
+        <li>Au moins une image, un tableau ou une liste de données, et une présentation identique sur les trois pages.</li>
+        <li>Une feuille de styles unique, liée à toutes les pages.</li>
+        <li>Une mise en page qui reste lisible entre 320 px et 1440 px de large.</li>
+      </ul>
+
+      <h2 id="criteres">Critères de réussite</h2>
+      <p>Coche chaque critère <strong>après l'avoir vérifié avec l'outil indiqué</strong>, pas seulement « à l'œil ». Ta progression est enregistrée dans ce navigateur.</p>
+      <Demo name="checklist" storeKey="atelier">
+        <p><strong>Progression</strong> : <span data-count></span></p>
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <h3>Contenu et structure</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="a-pages"><span>Les trois pages existent et chaque lien du menu fonctionne depuis chaque page (onglet Network : aucune erreur 404)</span></label></li>
+          <li><label><input type="checkbox" name="a-head"><span>Chaque page déclare le doctype, la langue, l'encodage, le viewport et un <code>title</code> unique</span></label></li>
+          <li><label><input type="checkbox" name="a-sem"><span>La structure utilise des balises sémantiques et les titres ne sautent pas de niveau</span></label></li>
+          <li><label><input type="checkbox" name="a-form"><span>Chaque champ du formulaire a un label associé</span></label></li>
+          <li><label><input type="checkbox" name="a-alt"><span>Chaque image a un attribut <code>alt</code> adapté (ou vide si elle est décorative)</span></label></li>
+        </ul>
+        <h3>Présentation</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="a-css"><span>Aucun attribut <code>style</code> dans le HTML : tout passe par la feuille de styles</span></label></li>
+          <li><label><input type="checkbox" name="a-contraste"><span>Le contraste du texte est suffisant (4,5:1 pour le texte courant), vérifié avec un outil</span></label></li>
+          <li><label><input type="checkbox" name="a-focus"><span>Au clavier (touche Tab), tous les liens et boutons sont atteignables et le focus reste visible</span></label></li>
+        </ul>
+        <h3>Adaptation</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="a-responsive"><span>À 320 px et à 1440 px, aucun défilement horizontal et le texte reste lisible (mode appareil des DevTools)</span></label></li>
+          <li><label><input type="checkbox" name="a-menu"><span>Le menu reste utilisable sur petit écran</span></label></li>
+        </ul>
+        <h3>Qualité</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="a-w3c"><span>Les trois pages passent le validateur HTML du W3C sans erreur</span></label></li>
+          <li><label><input type="checkbox" name="a-console"><span>La console du navigateur ne signale aucune erreur</span></label></li>
+        </ul>
+      </Demo>
+
+      <h2 id="indices">Si tu bloques</h2>
+      <Disclosure summary="Où chercher ?">
+        <ul>
+          <li>Ton menu ne marche pas depuis une sous-page : revois les <a href="html.html">chemins relatifs</a> et l'exercice 404 de <a href="debogage.html#exo-404">Débogage et DevTools</a>.</li>
+          <li>Une page déborde sur mobile : <a href="debogage.html#exo-debordement">exercice sur le débordement horizontal</a>.</li>
+          <li>Un style ne s'applique pas : <a href="debogage.html#exo-specificite">exercice sur la spécificité</a>.</li>
+          <li>Un formulaire : <a href="formulaires.html">module 3</a>.</li>
+        </ul>
+      </Disclosure>
+      <Disclosure summary="Pour te lancer, sans rien te donner">
+        <p>Commence par la page d'accueil seule, avec son contenu, sans style. Fais valider la structure, puis ajoute le menu, puis la feuille de styles, puis seulement les deux autres pages. Teste à chaque étape.</p>
+      </Disclosure>
+
+      <h2 id="bilan">Bilan</h2>
+      <p>Note par écrit ce qui t'a pris le plus de temps, une erreur que tu as trouvée grâce aux outils, et un point que tu ne sais pas encore expliquer. Ce dernier te dit quel module revoir : consulte la <a href="competences.html">grille d'auto-évaluation</a>.</p>
+</Page>

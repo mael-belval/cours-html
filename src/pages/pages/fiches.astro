@@ -1,0 +1,28 @@
+---
+import Page from '../../layouts/Page.astro';
+import { moduleLinks, urlOf } from '../../data/site';
+import { moduleInfo } from '../../data/modules';
+---
+<Page id="fiches" description={"Une fiche de révision par module : prérequis, objectifs, notions essentielles et références officielles. Mise en page prévue pour l'impression."}>
+  <Fragment slot="lead">Une fiche par module, construite à partir des mêmes objectifs et des mêmes synthèses que les modules. Pour imprimer, utilise le bouton ci-dessous : chaque fiche tient sur une page.</Fragment>
+
+  <p class="no-print"><button type="button" class="btn" onclick="window.print()">Imprimer les fiches</button></p>
+
+  {moduleLinks.map((m) => {
+    const info = moduleInfo[m.id];
+    return info && (
+      <section class="fiche" id={m.id} aria-labelledby={`fiche-${m.id}`}>
+        <h2 id={`fiche-${m.id}`}>Module {m.num} : {m.title}</h2>
+        <h3>Prérequis</h3>
+        <ul>{info.prereqs.map((t) => <li set:html={t} />)}</ul>
+        <h3>À la fin, être capable de</h3>
+        <ul>{info.objectives.map((t) => <li set:html={t.replace(/^Être capable de /, '')} />)}</ul>
+        <h3>L'essentiel</h3>
+        <ul>{info.summary.map((t) => <li set:html={t} />)}</ul>
+        <h3>Références</h3>
+        <ul>{info.refs.map((r) => <li><a href={r.href} rel="noopener" target="_blank">{r.label}</a></li>)}</ul>
+        <p class="no-print"><a href={urlOf(m.id)}>Retour au module</a></p>
+      </section>
+    );
+  })}
+</Page>

@@ -1,0 +1,63 @@
+---
+import Page from '../../layouts/Page.astro';
+
+// [terme, définition, module (id de page), libellé du module]
+const terms: [string, string, string, string][] = [
+  ["Accessibilité", "Capacité d'un site à être utilisé par tous, y compris avec un handicap ou des contraintes (clavier seul, lecteur d'écran, faible vision, petit écran).", "accessibilite", "Module 8"],
+  ["Alt (attribut)", "Texte alternatif d'une image, lu par les lecteurs d'écran et affiché si l'image ne charge pas. Vide (<code>alt=\"\"</code>) quand l'image est purement décorative.", "html", "Module 2"],
+  ["ARPANET", "Réseau de recherche américain des années 1960, ancêtre d'Internet. Son extinction, en 1990, est postérieure à la naissance du Web.", "internet-web", "Module 1"],
+  ["ARIA", "<em>Accessible Rich Internet Applications</em> : attributs qui complètent la sémantique HTML quand elle ne suffit pas. Un élément HTML natif adapté est toujours préférable.", "accessibilite", "Module 8"],
+  ["Balise", "Marque qui délimite un élément HTML (<code>&lt;p&gt;</code> ouvrante, <code>&lt;/p&gt;</code> fermante).", "html", "Module 2"],
+  ["Box model", "Modèle de boîte : contenu, <code>padding</code>, <code>border</code>, <code>margin</code>. Chaque élément en est une.", "mise-en-page", "Module 5"],
+  ["Breakpoint", "Largeur à partir de laquelle on adapte la mise en page. Il se choisit quand le contenu cesse d'être lisible, pas d'après un appareil précis.", "responsive", "Module 6"],
+  ["Cache", "Copie locale d'une ressource, conservée par le navigateur pour éviter de la redemander.", "internet-web", "Module 1"],
+  ["Cascade", "Ensemble de règles qui désignent la déclaration CSS retenue quand plusieurs s'appliquent : importance, spécificité, puis ordre d'apparition.", "css-bases", "Module 4"],
+  ["Client / serveur", "Le client (navigateur) émet des requêtes ; le serveur y répond.", "internet-web", "Module 1"],
+  ["Code d'état", "Nombre à trois chiffres de la réponse HTTP : <code>200</code> succès, <code>301</code> redirection, <code>304</code> copie encore valable, <code>404</code> introuvable, <code>500</code> erreur du serveur.", "internet-web", "Module 1"],
+  ["Contraste", "Rapport de luminosité entre le texte et son fond. Le niveau AA des WCAG demande 4,5:1 pour le texte courant.", "accessibilite", "Module 8"],
+  ["CSS", "<em>Cascading Style Sheets</em> : langage qui décrit la présentation d'un document HTML.", "css-bases", "Module 4"],
+  ["DevTools", "Outils de développement intégrés au navigateur : inspecteur, console, réseau, simulation d'appareils.", "debogage", "Débogage"],
+  ["DOM", "<em>Document Object Model</em> : arbre d'objets construit par le navigateur à partir du HTML. Il peut différer du code source (corrections, JavaScript).", "html", "Module 2"],
+  ["Flexbox", "Mode de mise en page sur un axe (ligne ou colonne), avec répartition et alignement des éléments.", "mise-en-page", "Module 5"],
+  ["Framework CSS", "Bibliothèque de classes et de composants prêts à l'emploi (Bootstrap, par exemple). Elle génère du CSS, pas autre chose.", "bootstrap", "Module 7"],
+  ["Grid", "Mode de mise en page en deux dimensions (lignes et colonnes).", "mise-en-page", "Module 5"],
+  ["GET / POST", "Deux méthodes HTTP. <code>GET</code> demande une ressource, paramètres dans l'URL ; <code>POST</code> envoie des données dans le corps de la requête.", "internet-web", "Module 1"],
+  ["HTML", "<em>HyperText Markup Language</em> : langage de balisage qui structure le contenu d'une page.", "html", "Module 2"],
+  ["HTTP / HTTPS", "<em>HyperText Transfer Protocol</em> : protocole du Web. HTTPS est sa version chiffrée.", "internet-web", "Module 1"],
+  ["Indexation", "Enregistrement d'une page par un moteur de recherche. Elle suit l'exploration et précède le positionnement.", "seo", "Module 9"],
+  ["Label", "Étiquette d'un champ de formulaire, associée à lui par <code>for</code>/<code>id</code> ou par imbrication.", "formulaires", "Module 3"],
+  ["Maquette", "Représentation visuelle fidèle d'une interface (couleurs, typographie, contenus), avant de la coder.", "conception", "Conception"],
+  ["Media query", "Règle <code>@media</code> qui applique des styles selon des conditions (largeur, préférence de l'utilisateur…).", "responsive", "Module 6"],
+  ["Mobile first", "Approche : écrire d'abord le style pour petit écran, puis l'enrichir avec <code>min-width</code>.", "responsive", "Module 6"],
+  ["Nœud", "Élément de l'arbre DOM : élément, texte ou commentaire.", "html", "Module 2"],
+  ["noindex", "Directive demandant de ne pas indexer une page. Elle doit pouvoir être lue : une page bloquée par <code>robots.txt</code> peut ne pas être lue.", "seo", "Module 9"],
+  ["Persona", "Utilisateur type fictif, construit à partir d'observations.", "conception", "Conception"],
+  ["Prototype", "Maquette cliquable qui simule la navigation, pour tester un parcours.", "conception", "Conception"],
+  ["Responsive", "Se dit d'une page dont la mise en page s'adapte à la largeur disponible.", "responsive", "Module 6"],
+  ["robots.txt", "Fichier à la racine du site qui indique aux robots ce qu'ils peuvent explorer. Il ne protège pas une page.", "seo", "Module 9"],
+  ["Sélecteur", "Partie d'une règle CSS qui désigne les éléments visés.", "css-bases", "Module 4"],
+  ["Sémantique", "Sens porté par une balise (<code>nav</code>, <code>strong</code>, <code>button</code>…), indépendamment de son apparence.", "html", "Module 2"],
+  ["SEO", "<em>Search Engine Optimization</em> : optimisation pour les moteurs de recherche.", "seo", "Module 9"],
+  ["SGBD", "Système de gestion de base de données (MySQL, PostgreSQL…). On l'interroge en SQL.", "internet-web", "Module 1"],
+  ["Sitemap", "Fichier <code>sitemap.xml</code> qui recense les URL d'un site pour aider les moteurs à les découvrir.", "seo", "Module 9"],
+  ["Spécificité", "Poids d'un sélecteur dans la cascade : un identifiant pèse plus qu'une classe, qui pèse plus qu'une balise.", "css-bases", "Module 4"],
+  ["SQL", "<em>Structured Query Language</em> : langage de requêtes pour les bases de données relationnelles.", "internet-web", "Module 1"],
+  ["Viewport", "Zone visible de la page dans le navigateur. La balise <code>meta viewport</code> règle son comportement sur mobile.", "responsive", "Module 6"],
+  ["W3C", "<em>World Wide Web Consortium</em> : organisme qui publie des standards du Web ; son validateur vérifie le HTML.", "debogage", "Débogage"],
+  ["WCAG", "<em>Web Content Accessibility Guidelines</em> : recommandations internationales d'accessibilité (niveaux A, AA, AAA).", "accessibilite", "Module 8"],
+  ["Wireframe", "Schéma de la structure d'une page (zones et blocs), sans style.", "conception", "Conception"],
+];
+terms.sort((a, b) => a[0].localeCompare(b[0], "fr"));
+---
+<Page id="glossaire" description={"Glossaire du cours R1.02 : définitions des termes et sigles du Web, avec le module qui les enseigne."}>
+  <Fragment slot="lead">Les termes et sigles du cours, avec le module où ils sont expliqués. Les sigles sont aussi développés à leur première apparition dans chaque module.</Fragment>
+
+  <dl class="glossary">
+    {terms.map(([term, def, id, where]) => (
+      <>
+        <dt id={`g-${term.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-")}`}>{term}</dt>
+        <dd><span set:html={def} /> <span class="where">→ <a href={`${id}.html`}>{where}</a></span></dd>
+      </>
+    ))}
+  </dl>
+</Page>

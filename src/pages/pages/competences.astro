@@ -1,0 +1,77 @@
+---
+import Page from '../../layouts/Page.astro';
+import { competences } from '../../data/modules';
+import { urlOf } from '../../data/site';
+---
+<Page id="competences" description={"Grille d'auto-évaluation des compétences du cours R1.02, reliée aux modules et aux exercices qui permettent de les travailler."}>
+  <Fragment slot="lead">Évalue honnêtement où tu en es pour chaque compétence. La grille te renvoie vers le module et l'exercice à (re)faire. Tes réponses restent dans ce navigateur : personne d'autre ne les voit.</Fragment>
+
+  <p>Échelle : <strong>Pas encore</strong> (je ne sais pas le faire), <strong>En cours</strong> (je le fais avec de l'aide ou la documentation), <strong>Acquis</strong> (je le fais seul et je peux l'expliquer).</p>
+
+  <div class="table-wrap" data-skills>
+    <table class="skills-table">
+      <caption class="visually-hidden">Compétences, ressources pour les travailler et niveau d'auto-évaluation</caption>
+      <thead>
+        <tr>
+          <th scope="col">Compétence</th>
+          <th scope="col">Pour la travailler</th>
+          <th scope="col">Mon niveau</th>
+        </tr>
+      </thead>
+      <tbody>
+        {competences.map((c, i) => (
+          <tr>
+            <th scope="row" id={`skill-label-${i}`}>{c.label}</th>
+            <td>
+              <ul class="skills-links">
+                {c.links.map(([id, anchor, label]) => <li><a href={`${urlOf(id)}${anchor ? `#${anchor}` : ''}`}>{label}</a></li>)}
+              </ul>
+            </td>
+            <td>
+              <select data-skill={`s${i}`} aria-labelledby={`skill-label-${i}`}>
+                <option value="">À évaluer</option>
+                <option value="0">Pas encore</option>
+                <option value="1">En cours</option>
+                <option value="2">Acquis</option>
+              </select>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p aria-live="polite"><strong data-skills-count></strong></p>
+  <p class="no-print"><button type="button" class="btn btn--sm" data-skills-reset>Effacer mes réponses</button></p>
+</Page>
+
+<script>
+  const KEY = "r102:skills";
+  const root = document.querySelector("[data-skills]");
+  if (root) {
+    let state: Record<string, string> = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { state = {}; }
+    const selects = [...root.querySelectorAll<HTMLSelectElement>("select[data-skill]")];
+    const count = document.querySelector("[data-skills-count]");
+    const update = () => {
+      const done = selects.filter((s) => s.value === "2").length;
+      const rated = selects.filter((s) => s.value !== "").length;
+      if (count) count.textContent = `${done} compétence${done > 1 ? "s" : ""} acquise${done > 1 ? "s" : ""} sur ${selects.length} (${rated} évaluée${rated > 1 ? "s" : ""}).`;
+    };
+    selects.forEach((s) => {
+      s.value = state[s.dataset.skill!] ?? "";
+      s.addEventListener("change", () => {
+        state[s.dataset.skill!] = s.value;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* sans stockage, la grille fonctionne quand même */ }
+        update();
+      });
+    });
+    document.querySelector("[data-skills-reset]")?.addEventListener("click", () => {
+      state = {};
+      try { localStorage.removeItem(KEY); } catch { /* idem */ }
+      selects.forEach((s) => (s.value = ""));
+      update();
+    });
+    update();
+  }
+</script>
