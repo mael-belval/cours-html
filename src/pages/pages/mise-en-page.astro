@@ -213,6 +213,51 @@ footer { grid-area: pied; }`} />
         </table>
       </div>
 
+      <Callout variant="tip" title="Accessibilité : l'ordre visuel et l'ordre de lecture">
+        <p>Flexbox (<code>order</code>, <code>row-reverse</code>) et Grid permettent d'afficher les éléments dans un autre ordre que celui du HTML. Mais la tabulation au clavier et les lecteurs d'écran suivent l'ordre du <strong>code source</strong> : si les deux divergent, la navigation devient incohérente. Écris le HTML dans l'ordre logique de lecture.</p>
+      </Callout>
+
+      <h2 id="autonome">Exercice autonome</h2>
+      <Exercise name="layout/autonome-blog" id="exo-autonome-blog" kind="autonomous" title="Exercice autonome — La page d'un blog"
+        hints={[
+          `Fais le plan en HTML sémantique avant de toucher au CSS : quelles zones as-tu ? Lesquelles se placent côte à côte ?`,
+          `Deux outils du module savent placer des éléments côte à côte avec des largeurs proportionnelles. Choisis-en un.`,
+          `Pour un espace entre les deux colonnes, cherche une propriété dédiée plutôt que des marges sur chaque colonne.`,
+          `Attention à la largeur réelle d'un élément qui a du padding et une bordure : relis la section sur le box model.`
+        ]}>
+        <p><strong>Énoncé.</strong> Construis de zéro la mise en page d'une page de blog.</p>
+        <p><strong>Résultat attendu.</strong> Un en-tête qui occupe toute la largeur, puis une zone principale avec deux colonnes séparées par un espace : l'article (au moins deux fois plus large) et une colonne latérale contenant une liste d'au moins trois liens ; enfin un pied de page sous les deux colonnes. L'article a un titre et deux paragraphes. Rien ne déborde de la page.</p>
+        <p>Aucun code de départ. Flexbox et Grid sont tous deux acceptés.</p>
+        <Playground id="layout-autonome-blog" html={``} css={``} />
+        <Fragment slot="solution">
+          <CodeBlock code={`<header><h1>Le blog du club web</h1></header>
+<main>
+  <article>
+    <h2>Premier article</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p>Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+  </article>
+  <aside>
+    <h2>Liens utiles</h2>
+    <ul>
+      <li><a href="#">MDN</a></li>
+      <li><a href="#">Can I use</a></li>
+      <li><a href="#">Validateur W3C</a></li>
+    </ul>
+  </aside>
+</main>
+<footer><p>© Club web</p></footer>`} />
+          <CodeBlock code={`* { box-sizing: border-box; }
+header, footer { padding: 1rem; background: #e2e8f0; }
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  padding: 1rem 0;
+}`} />
+        </Fragment>
+      </Exercise>
+
       <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
       <Disclosure><Fragment slot="summary">Le reset <code>box-sizing</code> universel</Fragment>
         <p>Beaucoup de projets (dont Bootstrap) commencent par cette règle, pour que <code>width</code> inclue toujours padding et bordure :</p>
@@ -240,6 +285,42 @@ footer { grid-area: pied; }`} />
   { question: `<code>width: 200px; padding: 10px; border: 2px solid;</code> en content-box. Largeur occupée ?`, options: [`200 px`, `212 px`, `224 px`], answer: "c", explain: `200 + 2×10 + 2×2 = 224 px. En border-box, ce serait 200 px.` },
   { question: `Dans un conteneur flex en <code>flex-direction: row</code>, quelle propriété centre verticalement ?`, options: [`<code>align-items: center</code>`, `<code>justify-content: center</code>`, `<code>vertical-align: middle</code>`], answer: "a", explain: `En row, l'axe principal est horizontal (justify-content) ; l'axe perpendiculaire est vertical (align-items).` },
   { question: `Un élément en <code>position: absolute</code> se place par rapport…`, options: [`à sa position normale dans le flux`, `au premier ancêtre positionné (ou à la page)`, `à la fenêtre, même quand on défile`], answer: "b", explain: `La réponse A décrit relative, la C décrit fixed.` },
+  { kind: "predict", question: `Quelle largeur totale occupe cet élément à l'écran ?`, code: `.carte {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 20px;
+  border: 5px solid black;
+}`,
+    options: [
+      { text: `300 px`, why: `Correct : avec <code>border-box</code>, la largeur inclut le padding et la bordure (le contenu mesure 250 px).` },
+      { text: `350 px`, why: `Ce serait le résultat en <code>content-box</code> : 300 + 2 × 20 + 2 × 5 = 350.` },
+      { text: `340 px`, why: `Ce calcul oublie la bordure ou compte mal le padding : les deux s'ajoutent ou s'incluent ensemble.` }
+    ], answer: "a", explain: `<code>box-sizing: border-box</code> fait de <code>width</code> la largeur de la boîte entière.` },
+  { kind: "predict", question: `Où apparaît le texte dans ce conteneur de 300 px de haut ?`, code: `.conteneur {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 300px;
+}`,
+    options: [
+      { text: `En bas, centré horizontalement`, why: `Correct : l'axe principal est vertical, <code>flex-end</code> place en bas ; l'axe secondaire est horizontal, <code>center</code> centre.` },
+      { text: `À droite, centré verticalement`, why: `Cela correspondrait à <code>row</code> avec les deux propriétés inversées : ici l'axe principal est vertical.` },
+      { text: `En haut à gauche, comme sans Flexbox`, why: `Les propriétés de ce conteneur flex modifient bien la position.` }
+    ], answer: "a", explain: `Avec <code>column</code>, <code>justify-content</code> agit sur l'axe vertical et <code>align-items</code> sur l'axe horizontal.` },
+  { kind: "debug", question: `Le badge devrait être dans le coin de la carte, mais il se place dans le coin de la page. Quelle est l'erreur ?`, code: `.carte { padding: 1rem; }
+.badge { position: absolute; top: 0; right: 0; }`,
+    options: [
+      { text: `Le parent <code>.carte</code> n'est pas positionné : il manque <code>position: relative</code>`, why: `Correct : sans ancêtre positionné, le badge se place par rapport à la page.` },
+      { text: `Il faut utiliser <code>float: right</code> à la place`, why: `<code>float</code> sort du flux autrement et ne permet pas de se coller à un coin.` },
+      { text: `<code>top</code> et <code>right</code> ne se combinent pas`, why: `Elles se combinent parfaitement pour viser un coin.` }
+    ], answer: "a", explain: `Un élément en <code>position: absolute</code> se place par rapport à son premier ancêtre positionné ; <code>position: relative</code> sur le parent suffit.` },
+  { kind: "choose", question: `Tu dois afficher une galerie de 12 photos réparties en lignes et en colonnes régulières. Quel outil est le plus naturel ?`,
+    options: [
+      { text: `CSS Grid`, why: `Correct : il organise sur deux axes à la fois.` },
+      { text: `<code>float: left</code> sur chaque photo`, why: `Cela fonctionne mais exige du calcul et des corrections pour la dernière ligne ; Grid fait cela directement.` },
+      { text: `Des éléments en <code>position: absolute</code>`, why: `Chaque photo devrait être placée à la main : aucune adaptation à la taille de l'écran.` }
+    ], answer: "a", explain: `Grid pour les dispositions à deux dimensions ; Flexbox pour une ligne ou une colonne.` },
   { question: `<code>grid-template-columns: 1fr 2fr</code> crée…`, options: [`2 colonnes de 1 px et 2 px`, `3 colonnes égales`, `2 colonnes, la seconde deux fois plus large`], answer: "c", explain: `fr = fraction de l'espace disponible : 1 part et 2 parts sur 3.` },
 ]} />
 

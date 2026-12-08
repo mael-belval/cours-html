@@ -209,7 +209,7 @@
       { label: "Le HTML n'a pas été modifié", test: ({ pg }) => pg.code().html.replace(/\s+/g, "") === pg.initial.html.replace(/\s+/g, "") }
     ],
 
-    /* ===== M4 — Mise en page ===== */
+    /* ===== M5 — Mise en page ===== */
     "layout/box": [
       { label: ".boite a 20 px de padding", test: ({ $, css }) => ["top", "right", "bottom", "left"].every((s) => Math.abs(px(css($(".boite"), "padding-" + s)) - 20) < 0.5) },
       { label: ".boite a une bordure de 5 px", test: ({ $, css }) => Math.abs(px(css($(".boite"), "border-left-width")) - 5) < 0.5 && css($(".boite"), "border-left-style") !== "none" },
@@ -234,7 +234,22 @@
       { label: "Un espace (gap) sépare les zones", test: ({ $, css }) => px(css($(".page"), "row-gap")) > 0 && px(css($(".page"), "column-gap")) > 0 }
     ],
 
-    /* ===== M5 — Bootstrap ===== */
+    "layout/autonome-blog": (() => {
+      const box = (el) => el.getBoundingClientRect();
+      return [
+        { label: "Un header, un main avec un article et un aside, puis un footer", test: ({ $ }) => !!$("header") && !!$("main article") && !!$("main aside") && !!$("footer") },
+        { label: "L'article contient un titre et au moins deux paragraphes", test: ({ $, $$ }) => !!$("article h1, article h2") && $$("article p").length >= 2 },
+        { label: "La colonne latérale contient une liste d'au moins 3 liens", test: ({ $$ }) => $$("aside li a").length >= 3 },
+        { label: "L'article et la colonne latérale sont côte à côte, l'article à gauche", test: ({ $ }) => { const a = box($("article")), s = box($("aside")); return Math.abs(a.top - s.top) < 6 && a.right <= s.left + 1; } },
+        { label: "L'article est au moins deux fois plus large que la colonne latérale", test: ({ $ }) => box($("article")).width >= 2 * box($("aside")).width - 2 },
+        { label: "Un espace d'au moins 10 px sépare les deux colonnes", test: ({ $ }) => box($("aside")).left - box($("article")).right >= 10 },
+        { label: "L'en-tête et le pied de page occupent toute la largeur du contenu", test: ({ $, doc }) => { const w = doc.body.getBoundingClientRect().width; return box($("header")).width >= w * 0.95 && box($("footer")).width >= w * 0.95; } },
+        { label: "L'en-tête est au-dessus des colonnes, le pied de page en dessous", test: ({ $ }) => box($("header")).bottom <= box($("article")).top + 1 && box($("footer")).top >= Math.max(box($("article")).bottom, box($("aside")).bottom) - 1 },
+        { label: "Aucun élément ne déborde de la page", test: ({ doc, win }) => noOverflow(doc, win) }
+      ];
+    })(),
+
+    /* ===== M7 — Bootstrap ===== */
     "bootstrap/grille": [
       { label: "Un .container entoure le contenu", test: ({ $ }) => !!$(".container .row, .container-fluid .row") },
       { label: "Une .row contient les colonnes", test: ({ $$ }) => $$(".row > [class*='col']").length >= 3 },
@@ -280,7 +295,7 @@
       { label: "Le texte n'est plus justifié", test: ({ $$, css }) => $$("p").every((p) => css(p, "text-align") !== "justify") }
     ],
 
-    /* ===== M8 — SEO ===== */
+    /* ===== M9 — SEO ===== */
     "seo/page": [
       { label: "Un <title> de 10 à 60 caractères", test: ({ doc }) => doc.title.trim().length >= 10 && doc.title.trim().length <= 60 },
       { label: "Une meta description de 50 à 160 caractères", test: ({ $ }) => { const m = $('meta[name="description"]'); return !!m && m.content.trim().length >= 50 && m.content.trim().length <= 160; } },
