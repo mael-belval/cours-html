@@ -3,7 +3,7 @@ import Page from '../../layouts/Page.astro';
 import Callout from '../../components/Callout.astro';
 import Demo from '../../components/Demo.astro';
 ---
-<Page id="projet" description={"Consignes du projet web de R1.02 : pages attendues, architecture des dossiers, critères d'évaluation et checklist de rendu interactive."}>
+<Page id="projet" description={"Consignes du projet web de R1.02 : pages attendues, architecture des dossiers, exigences obligatoires et facultatives, livrables, critères de réussite et checklist de rendu interactive."}>
   <Fragment slot="lead">Seul·e ou en binôme, réalise un site web complet sur le sujet de ton choix, en appliquant tout ce qui a été vu en cours et en TD.</Fragment>
       <h2 id="pages">Les pages attendues</h2>
       <p>Au moins <strong>5 pages</strong>, avec un parcours utilisateur simple :</p>
@@ -19,19 +19,71 @@ import Demo from '../../components/Demo.astro';
         </table>
       </div>
 
-      <h2 id="consignes">Les consignes</h2>
-      <p>Le projet doit :</p>
+      <h2 id="demarche">La démarche, étape par étape</h2>
+      <ol class="steps">
+        <li><strong>Formaliser le besoin.</strong> Avant toute maquette, écris qui sont les visiteurs, ce qu'ils veulent faire sur ton site (au moins un persona et un scénario) et ce que le site doit leur permettre. Voir <a href="conception.html#besoin">Concevoir une interface</a>. <em>Livrable : un court texte, joint à la maquette.</em></li>
+        <li><strong>Maquetter</strong> (TD1) : wireframe puis maquette de chaque page, y compris la version mobile de la page d'accueil.</li>
+        <li><strong>Vérifier la maquette</strong> : relis ton besoin et la liste des exigences ci-dessous. Chaque exigence est-elle visible dans la maquette ? Corrige avant de coder. Le <a href="conception.html#exo-conformite">second exercice de conception</a> t'entraîne à cette vérification.</li>
+        <li><strong>Construire</strong> (TD2, TD3) : HTML d'abord, puis CSS, puis adaptation aux petits écrans.</li>
+        <li><strong>Contrôler la conformité au cahier des charges</strong> : le site réalisé correspond-il à la maquette et au besoin ? Note les écarts et justifie ceux que tu gardes.</li>
+        <li><strong>Contrôler l'accessibilité</strong> : clavier, focus visible, contrastes, textes alternatifs, labels, titres hiérarchisés (voir le <a href="accessibilite.html">module Accessibilité</a>).</li>
+        <li><strong>Valider et déposer</strong> : validateurs, tests aux largeurs 320 et 1 440 px, checklist ci-dessous, puis rendu.</li>
+      </ol>
+
+      <h2 id="consignes">Exigences : obligatoires et facultatives</h2>
+      <h3>Obligatoire</h3>
       <ul>
-        <li>respecter les <a href="bonnes-pratiques.html">bonnes pratiques</a> vues en cours et en TD ;</li>
-        <li>respecter l'architecture de dossiers ci-dessous ;</li>
-        <li>avoir un code propre, lisible, indenté et commenté ;</li>
-        <li>séparer le HTML du CSS ;</li>
-        <li>utiliser <a href="bootstrap.html">Bootstrap</a> (au moins quelques composants) ;</li>
-        <li>avoir une charte graphique agréable et cohérente (logo, polices, couleurs, marges…) ;</li>
-        <li>être <a href="responsive.html">responsive</a> ;</li>
-        <li>avoir au moins un <strong>« call to action »</strong> fonctionnel (« télécharger », « envoyer », « voir plus », « lire la vidéo »…) ;</li>
-        <li>être validé par le <a href="https://validator.w3.org/">validateur W3C</a>.</li>
+        <li>au moins <strong>5 pages</strong> reliées par un menu accessible depuis chaque page (voir ci-dessus) ;</li>
+        <li>l'architecture de dossiers ci-dessous ;</li>
+        <li>un HTML <strong>valide</strong> : chaque page passe le <a href="https://validator.w3.org/">validateur W3C</a> sans erreur ;</li>
+        <li>le HTML séparé du CSS : aucune mise en forme dans les balises ;</li>
+        <li>un formulaire de contact dont chaque champ a un <code>label</code> ;</li>
+        <li><a href="bootstrap.html">Bootstrap</a> utilisé pour la grille ou pour des composants (en comprenant le CSS qu'il génère) ;</li>
+        <li>un site <a href="responsive.html">responsive</a> : lisible sans défilement horizontal de 320 à 1 440 px de large ;</li>
+        <li>au moins un <strong>« call to action »</strong> fonctionnel (« télécharger », « envoyer », « voir plus »…) ;</li>
+        <li>une <strong>accessibilité de base</strong> : texte alternatif des images, contrastes AA, navigation au clavier avec focus visible ;</li>
+        <li>un code lisible, indenté et commenté, respectant les <a href="bonnes-pratiques.html">bonnes pratiques</a>.</li>
       </ul>
+      <h3>Facultatif (pour aller plus loin)</h3>
+      <ul>
+        <li>une page ou un composant qui illustre un point du module <a href="seo.html">SEO</a> (<code>sitemap.xml</code>, <code>robots.txt</code>, <code>meta description</code> soignée) ;</li>
+        <li>un prototype cliquable de la maquette ;</li>
+        <li>un petit test utilisateur (trois personnes) avec les observations et les corrections apportées ;</li>
+        <li>du JavaScript dans <code>javascripts/</code> pour une interaction simple.</li>
+      </ul>
+
+      <h2 id="livrables">Livrables</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Livrables attendus</caption>
+          <thead><tr><th scope="col">Livrable</th><th scope="col">Format</th><th scope="col">Quand</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Maquette et besoin formalisé</th><td>PDF, JPEG ou PNG, plus un texte court</td><td>Fin du TD1</td></tr>
+            <tr><th scope="row">Composition du groupe</th><td>Nom du groupe, noms et prénoms, sujet</td><td>Fin du TD1</td></tr>
+            <tr><th scope="row">Site complet</th><td>Dossier ZIP : code, images, polices</td><td>Date de rendu</td></tr>
+            <tr><th scope="row">Note de conformité</th><td>Une page (texte ou PDF) : écarts avec la maquette et corrections, résultats des validateurs, difficultés</td><td>Avec le ZIP</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="criteres">Critères de réussite</h2>
+      <p>Ces critères sont vérifiables par n'importe qui avec un navigateur. Le barème et la pondération sont fixés par l'équipe enseignante.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Critères de réussite et façon de les vérifier</caption>
+          <thead><tr><th scope="col">Critère</th><th scope="col">Comment le vérifier</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">HTML valide</th><td>Validateur W3C : aucune erreur sur chaque page</td></tr>
+            <tr><th scope="row">Aucun lien ni image cassé</th><td>Onglet Network des DevTools : aucune erreur 404 ; ouvrir le dossier sur un autre ordinateur</td></tr>
+            <tr><th scope="row">Pas de défilement horizontal</th><td>Mode appareil des DevTools à 320, 375, 768, 1 024 et 1 440 px</td></tr>
+            <tr><th scope="row">Contraste AA</th><td>Rapport d'au moins 4,5:1 pour le texte courant, mesuré avec un outil</td></tr>
+            <tr><th scope="row">Navigation au clavier</th><td>Touche Tab : tous les liens et boutons sont atteints, le focus est visible</td></tr>
+            <tr><th scope="row">Formulaire accessible</th><td>Chaque champ est relié à un <code>label</code> (clic sur le texte : le champ prend le focus)</td></tr>
+            <tr><th scope="row">Conformité à la maquette</th><td>Note de conformité : écarts listés et justifiés</td></tr>
+            <tr><th scope="row">Console sans erreur</th><td>Onglet Console des DevTools</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="architecture">L'architecture des dossiers</h2>
       <p>Organise tes fichiers ainsi (dossiers en orange) :</p>
@@ -56,7 +108,6 @@ import Demo from '../../components/Demo.astro';
         <p>Depuis <code>pages/contact.html</code>, la feuille de styles se trouve en <code>../css/styles.css</code>, une image en <code>../assets/imgs/img-1.png</code> et l'accueil en <code>../index.html</code>. Noms de fichiers en minuscules, sans espaces ni accents. Plus de détails dans le <a href="html.html#plus-loin">module HTML</a>.</p>
       </Callout>
 
-      {/* Checklist désactivée pour l'instant (retirer ce commentaire pour la réactiver)
       <h2 id="checklist">Checklist avant le rendu</h2>
       <p>Coche au fur et à mesure : ta progression est enregistrée dans ce navigateur.</p>
       <Demo name="checklist" storeKey="projet">
@@ -67,6 +118,7 @@ import Demo from '../../components/Demo.astro';
         <ul class="checklist">
           <li><label><input type="checkbox" name="p-accueil"><span>Page d'accueil qui explique l'objectif du site</span></label></li>
           <li><label><input type="checkbox" name="p-apropos"><span>Page « À propos » : groupe, choix du sujet, difficultés</span></label></li>
+          <li><label><input type="checkbox" name="besoin"><span>Besoin formalisé (visiteurs, objectifs) et maquette vérifiée par rapport à ce besoin</span></label></li>
           <li><label><input type="checkbox" name="p-contact"><span>Page contact avec un formulaire (chaque champ a son &lt;label&gt;)</span></label></li>
           <li><label><input type="checkbox" name="p-libres"><span>Au moins 2 autres pages</span></label></li>
           <li><label><input type="checkbox" name="cta"><span>Au moins un call to action fonctionnel</span></label></li>
@@ -88,8 +140,9 @@ import Demo from '../../components/Demo.astro';
           <li><label><input type="checkbox" name="css-file"><span>Une feuille de styles externe, liée dans toutes les pages</span></label></li>
           <li><label><input type="checkbox" name="bootstrap"><span>Bootstrap est utilisé (grille et/ou composants)</span></label></li>
           <li><label><input type="checkbox" name="charte"><span>Charte cohérente : logo, 2 ou 3 couleurs, 1 ou 2 polices, espacements réguliers</span></label></li>
-          <li><label><input type="checkbox" name="responsive"><span>Testé sur mobile (DevTools, 375 px) : rien ne déborde, le menu reste utilisable</span></label></li>
+          <li><label><input type="checkbox" name="responsive"><span>Testé à 320, 375, 768, 1 024 et 1 440 px : rien ne déborde, le menu reste utilisable</span></label></li>
           <li><label><input type="checkbox" name="contraste"><span>Contrastes suffisants (outil de contraste du module Accessibilité)</span></label></li>
+          <li><label><input type="checkbox" name="alt-labels"><span>Images avec <code>alt</code> adapté, champs avec <code>label</code>, titres sans saut de niveau</span></label></li>
           <li><label><input type="checkbox" name="clavier"><span>Le site se parcourt au clavier, le focus est visible</span></label></li>
         </ul>
 
@@ -97,15 +150,15 @@ import Demo from '../../components/Demo.astro';
         <ul class="checklist">
           <li><label><input type="checkbox" name="arbo"><span>Architecture de dossiers respectée</span></label></li>
           <li><label><input type="checkbox" name="liens"><span>Aucun lien ni image cassé (tester en ouvrant le dossier sur un autre ordinateur)</span></label></li>
+          <li><label><input type="checkbox" name="conformite"><span>Note de conformité rédigée : écarts avec la maquette, résultats des validateurs</span></label></li>
           <li><label><input type="checkbox" name="zip"><span>ZIP complet : code, images, polices…</span></label></li>
           <li><label><input type="checkbox" name="moodle"><span>Déposé sur MesCoursJV (ENT) avant la date limite</span></label></li>
         </ul>
       </Demo>
-      */}
 
       <h2 id="rendu">Le rendu</h2>
       <Callout variant="warn" title="Modalités">
-        <p>Un dossier <strong>ZIP</strong> contenant l'intégralité du projet (polices, images, code source…), déposé sur <strong>MesCoursJV (ENT)</strong> avant le <strong>15/01/2026</strong> (date à confirmer).</p>
+        <p>Un dossier <strong>ZIP</strong> contenant l'intégralité du projet (polices, images, code source…), déposé sur <strong>MesCoursJV (ENT)</strong> avant la <strong>date limite communiquée par l'équipe enseignante</strong> <span class="todo">[date à renseigner après validation]</span>.</p>
       </Callout>
       <p>Avant de zipper, fais tester ton site par quelqu'un qui ne le connaît pas : cette personne trouve-t-elle l'information principale en moins de trois clics ?</p>
 

@@ -1247,3 +1247,6 @@ dd { margin: 0 0 0 1.25rem; color: var(--text-muted); }
   .page--toc { display: block; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; word-break: break-all; }
 }
+
+/* Mention à compléter : bien visible tant qu'elle n'est pas renseignée */
+.todo { background: #fef3c7; color: #78350f; border: 1px dashed #b45309; border-radius: .25rem; padding: 0 .35rem; font-weight: 600; }

@@ -7,7 +7,7 @@ import Disclosure from '../../components/Disclosure.astro';
 <Page id="td" description={"Déroulé des TD de R1.02 : découverte et maquettage (TD1), architecture et bases HTML (TD2), mise en page CSS (TD3)."}>
   <Fragment slot="lead">Le déroulé de chaque séance, avec des liens directs vers les exercices auto-corrigés. Tout au long des TD, tu construis le site de ton projet.</Fragment>
       <h2 id="td1">TD1 — Découverte et maquettage</h2>
-      <p><strong>Objectifs :</strong> comprendre comment un site est organisé (30 min), puis choisir le sujet du projet et en réaliser la maquette (1 h).</p>
+      <p><strong>Objectifs :</strong> comprendre comment un site est organisé (30 min), puis choisir le sujet du projet, formaliser le besoin et en réaliser la maquette (1 h).</p>
 
       <h3>1. Observer des sites (30 min, en autonomie)</h3>
       <p>Parcours ces sites et cherche leurs points communs :</p>
@@ -47,7 +47,10 @@ import Disclosure from '../../components/Disclosure.astro';
       <h3>2. Choisir son sujet</h3>
       <p>En binôme ou seul·e. Le site final comporte au moins 5 pages, une charte graphique cohérente (logo, couleurs…) et un parcours utilisateur simple. Voir les <a href="projet.html">consignes complètes du projet</a>.</p>
 
-      <h3>3. Réaliser la maquette (1 h)</h3>
+      <h3>3. Formaliser le besoin</h3>
+      <p>Avant de dessiner, écris en quelques lignes <strong>qui</strong> utilisera le site, <strong>ce qu'il veut y faire</strong> et dans quelle situation (un persona et un scénario). Le besoin n'est pas une solution technique : « le visiteur veut trouver les horaires », pas « ajouter un carrousel ». Méthode détaillée : <a href="conception.html#besoin">Concevoir une interface</a>.</p>
+
+      <h3>4. Réaliser la maquette (1 h)</h3>
       <p>Une maquette est une représentation visuelle précise du site : zones de contenu, design global (couleurs, logo, visuels), fonctionnalités. Elle sert à se faire une idée précise, à gagner du temps (moins de changements pendant le développement) et à réfléchir au parcours utilisateur.</p>
       <p>Elle se compose d'éléments simples : rectangles, ronds, lignes. Par exemple :</p>
       <div class="wireframe" aria-label="Exemple de maquette fil de fer" role="img">
@@ -73,8 +76,15 @@ import Disclosure from '../../components/Disclosure.astro';
           <p><a href="https://www.figma.com/">Figma</a>, <a href="https://www.canva.com/">Canva</a>, <a href="https://moqups.com/">Moqups</a>, Pencil Project… ou simplement papier et crayon.</p>
         </Callout>
       </div>
+      <h3>5. Vérifier la maquette</h3>
+      <p>Avant de la rendre, contrôle-la :</p>
+      <ul>
+        <li><strong>Conformité</strong> : chaque besoin formalisé et chaque exigence des <a href="projet.html#consignes">consignes du projet</a> est-il visible dans la maquette ?</li>
+        <li><strong>Accessibilité</strong> : les contrastes sont-ils suffisants, les boutons assez grands, chaque champ a-t-il une étiquette visible, la hiérarchie des titres est-elle claire ?</li>
+        <li><strong>Mobile</strong> : as-tu prévu l'affichage sur petit écran ?</li>
+      </ul>
       <Callout variant="warn" title="À rendre en fin de TD1">
-        <p>La maquette au format numérique (PDF, JPEG ou PNG) et la composition du groupe : nom du groupe, noms et prénoms des membres, sujet choisi.</p>
+        <p>La maquette au format numérique (PDF, JPEG ou PNG), le besoin formalisé (texte court) et la composition du groupe : nom du groupe, noms et prénoms des membres, sujet choisi.</p>
       </Callout>
 
       <h2 id="td2">TD2 — Architecture et bases HTML</h2>
@@ -91,7 +101,8 @@ import Disclosure from '../../components/Disclosure.astro';
             <li><a href="html.html#exo-td2-4">Exercice 4 — Un tableau</a> : émissions de CO₂ par pays</li>
           </ul>
         </li>
-        <li><strong>Projet</strong> : commencer les 5 pages en HTML (sans CSS pour l'instant), en respectant les bonnes pratiques.</li>
+        <li><strong>Formulaire</strong> : prépare la page de contact avec le <a href="formulaires.html">module Formulaires</a> (un <code>label</code> par champ).</li>
+        <li><strong>Projet</strong> : commencer les 5 pages en HTML (sans CSS pour l'instant), en respectant les bonnes pratiques. Contrôle chaque page avec le <a href="https://validator.w3.org/">validateur W3C</a> et l'onglet Éléments des DevTools (<a href="debogage.html">Débogage et DevTools</a>).</li>
       </ol>
       <Callout variant="tip" title="Raccourcis VS Code utiles">
         <p><kbd>Alt</kbd> + <kbd>Maj</kbd> + <kbd>↓</kbd> dupliquer une ligne · <kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> déplacer une ligne · <kbd>Ctrl</kbd> + <kbd>/</kbd> commenter · <kbd>Maj</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd> indenter automatiquement le fichier.</p>
@@ -111,7 +122,7 @@ import Disclosure from '../../components/Disclosure.astro';
         </li>
         <li><strong>La mise en forme</strong> : rudimentaire (position, float, width), à une dimension (<a href="mise-en-page.html#flexbox">Flexbox</a>) ou deux (<a href="mise-en-page.html#grid">Grid</a>).</li>
         <li><strong><a href="mise-en-page.html#exo-td3-5">Exercice 5 — Flexbox</a></strong> : header et cartes.</li>
-        <li><strong>Projet</strong> : appliquer la charte graphique de la maquette à toutes les pages.</li>
+        <li><strong>Projet</strong> : appliquer la charte graphique de la maquette à toutes les pages, puis contrôler les contrastes et la navigation au clavier (<a href="accessibilite.html">Accessibilité</a>). Compare le résultat à la maquette et note les écarts dans ta note de conformité.</li>
       </ol>
 
       
