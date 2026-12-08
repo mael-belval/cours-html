@@ -55,8 +55,13 @@ import Quiz from '../../components/Quiz.astro';
       <p>Fais varier la largeur de l'écran simulé : la page d'exemple contient trois media queries.</p>
       <Demo name="viewport" />
 
-      <Exercise name="responsive/media-query" id="exo-mq" title="Exercice — Une première media query">
-        <p>Les trois blocs sont côte à côte. En dessous de 600 px de large, ils doivent s'empiler et prendre toute la largeur, et le menu doit disparaître. La vérification redimensionne l'aperçu à 900 px puis à 400 px.</p>
+      <Exercise name="responsive/media-query" id="exo-mq" title="Exercice guidé — Une première media query"
+        hints={[
+          `Cherche une propriété qui change le sens de rangement d'un conteneur flex.`,
+          `Un lien est « en ligne » par défaut : pour qu'il occupe toute la largeur et ait une hauteur, il doit se comporter comme un bloc.`,
+          `Pour chaque lien, une hauteur d'au moins 44 px facilite le toucher au doigt : joue sur l'espacement intérieur.`
+        ]}>
+        <p>Les trois blocs sont côte à côte et le menu est sur une ligne. En dessous de 600 px de large, les blocs doivent s'empiler et prendre toute la largeur, et le menu doit <strong>changer de disposition sans disparaître</strong> : ses liens s'affichent les uns sous les autres, chacun sur toute la largeur et facile à toucher (au moins 44 px de haut). La vérification redimensionne l'aperçu à 900 px puis à 400 px.</p>
         <Playground id="responsive-mq" height="14rem" tabs={["css", "html"]} html={`<nav><a href="#">Accueil</a><a href="#">Services</a><a href="#">Contact</a></nav>
 <div class="blocs">
   <div class="bloc">Bloc 1</div>
@@ -72,19 +77,44 @@ nav a { color: white; margin-right: 1em; }
         <Disclosure summary="Voir une solution (desktop-first)">
           <CodeBlock code={`@media (max-width: 599px) {
   .blocs { flex-direction: column; }
-  nav { display: none; }
+  nav a { display: block; margin: 0; padding: .75em 0; }
 }`} />
         </Disclosure>
         <Disclosure summary="Voir une solution (mobile-first, recommandée)">
           <CodeBlock code={`.blocs { display: flex; flex-direction: column; gap: 1em; padding: 1em; }
-nav { display: none; }
+nav a { display: block; margin: 0; padding: .75em 0; }
 
 @media (min-width: 600px) {
   .blocs { flex-direction: row; }
-  nav { display: block; }
+  nav a { display: inline; margin-right: 1em; padding: 0; }
 }`} />
         </Disclosure>
       </Exercise>
+
+      <h3 id="breakpoints-contenu">Où placer les breakpoints ?</h3>
+      <p>Les largeurs d'appareils changent sans cesse (téléphones de 360 à 430 px, tablettes, écrans pliables, fenêtres redimensionnées, zoom du navigateur) : un breakpoint calé sur un modèle précis devient vite faux. On place plutôt un breakpoint <strong>là où le contenu se dégrade</strong> :</p>
+      <ul>
+        <li>les lignes de texte deviennent trop longues (au-delà de 70 à 80 caractères) ;</li>
+        <li>les colonnes d'une grille deviennent trop étroites pour leur contenu ;</li>
+        <li>le menu ne tient plus sur une ligne ;</li>
+        <li>au contraire, la mise en page paraît vide ou trop étirée.</li>
+      </ul>
+      <p>Les valeurs de Bootstrap (576, 768, 992, 1200, 1400 px) sont des <em>points de départ pratiques</em> choisis par l'équipe du framework, pas des lois : si ton contenu casse à 700 px, ton breakpoint est à 700 px.</p>
+
+      <h3 id="dimensions-fixes">Les limites des dimensions fixes</h3>
+      <p>Une mise en page construite avec des largeurs en pixels suppose une taille d'écran précise :</p>
+      <CodeBlock code={`.page { width: 960px; }         /* fixe : suppose un écran d'au moins 960 px */
+.colonne { width: 300px; float: left; }`} />
+      <ul>
+        <li>sur un écran plus étroit, la page <strong>déborde</strong> et l'utilisateur doit faire défiler <em>horizontalement</em> ;</li>
+        <li>sur un grand écran, de larges marges vides restent inutilisées ;</li>
+        <li>le zoom du navigateur (ou une police plus grande) réduit la largeur disponible en pixels CSS : une mise en page fixe devient inutilisable pour les personnes malvoyantes ;</li>
+        <li>le contenu ne peut pas se réorganiser (colonnes côte à côte → empilées).</li>
+      </ul>
+      <p>La parade : des largeurs <strong>maximales</strong> plutôt que fixes, des unités relatives et des gestionnaires de mise en page flexibles.</p>
+      <CodeBlock code={`.page { max-width: 60rem; margin: 0 auto; }   /* flexible, centré */
+.colonnes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.colonne { flex: 1 1 15rem; }                 /* passe à la ligne si trop étroit */`} />
 
       <h2 id="unites">Les unités de mesure <span class="section-kind section-kind--demo">Démo</span></h2>
       <div class="table-wrap">
@@ -92,10 +122,33 @@ nav { display: none; }
           <thead><tr><th scope="col">Unité</th><th scope="col">Relative à…</th><th scope="col">Usage typique</th></tr></thead>
           <tbody>
             <tr><td><code>px</code></td><td>rien : unité absolue</td><td>bordures, ombres, ce qui ne doit pas changer</td></tr>
-            <tr><td><code>em</code></td><td>la taille de police de l'élément parent</td><td>marges internes qui suivent le texte</td></tr>
+            <tr><td><code>em</code></td><td>pour <code>font-size</code> : la taille de police du <em>parent</em> ; pour toutes les autres propriétés : la taille de police de l'<em>élément lui-même</em></td><td>marges internes qui suivent le texte</td></tr>
             <tr><td><code>rem</code></td><td>la taille de police de la racine (<code>html</code>), 16 px par défaut</td><td>tailles de police, espacements globaux</td></tr>
-            <tr><td><code>%</code></td><td>la dimension du parent</td><td>largeurs fluides</td></tr>
+            <tr><td><code>%</code></td><td>une valeur de référence qui <strong>dépend de la propriété</strong> et du contexte de mise en page (voir ci-dessous)</td><td>largeurs fluides</td></tr>
             <tr><td><code>vw</code> / <code>vh</code></td><td>1 % de la largeur / hauteur de la fenêtre</td><td>bannière plein écran (<code>height: 100vh</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="unite-em">Le cas de <code>em</code></h3>
+      <p>La même unité n'a pas la même référence selon la propriété. Avec <code>html</code> à 16 px :</p>
+      <CodeBlock code={`.parent { font-size: 20px; }
+.enfant {
+  font-size: 2em;   /* référence = font-size du PARENT : 2 × 20 = 40px */
+  padding: 1em;     /* référence = font-size de l'élément LUI-MÊME : 40px */
+}`} />
+      <h3 id="unite-pourcent">Le cas de <code>%</code></h3>
+      <p>Un pourcentage se calcule par rapport à une référence qui varie :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Référence du pourcentage selon la propriété</caption>
+          <thead><tr><th scope="col">Propriété</th><th scope="col"><code>%</code> de…</th></tr></thead>
+          <tbody>
+            <tr><td><code>width</code></td><td>la largeur du bloc parent (bloc conteneur)</td></tr>
+            <tr><td><code>height</code></td><td>la hauteur du parent, si elle est définie (sinon la valeur est ignorée)</td></tr>
+            <tr><td><code>padding</code>, <code>margin</code> (tous les côtés, y compris haut et bas)</td><td>la <em>largeur</em> du bloc parent</td></tr>
+            <tr><td><code>font-size</code></td><td>la taille de police du parent</td></tr>
+            <tr><td><code>top</code>, <code>left</code> d'un élément positionné</td><td>les dimensions de son bloc de référence</td></tr>
+            <tr><td><code>flex-basis</code> dans un conteneur flex</td><td>la taille du conteneur flex sur l'axe principal</td></tr>
           </tbody>
         </table>
       </div>
@@ -104,6 +157,45 @@ nav { display: none; }
       <Callout title="Pourquoi préférer rem pour les polices ?">
         <p>Si l'utilisateur augmente la taille de police dans les réglages de son navigateur (malvoyance), tout ce qui est en <code>rem</code> grandit avec. Ce qui est en <code>px</code> reste figé.</p>
       </Callout>
+
+      <h2 id="autonome">Exercice autonome</h2>
+      <Exercise name="responsive/autonome-galerie" id="exo-autonome-galerie" kind="autonomous" title="Exercice autonome — Une galerie de cartes responsive"
+        hints={[
+          `Écris d'abord la version mobile, sans media query : les cartes sont simplement empilées.`,
+          `Agrandis l'aperçu : à quelle largeur trois cartes tiennent-elles confortablement côte à côte ? C'est là que se place ton breakpoint.`,
+          `Plusieurs outils permettent de répartir des éléments en colonnes : certains ont besoin d'une media query, d'autres s'adaptent seuls. Les deux sont acceptés.`,
+          `Pense à la balise <code>meta</code> du viewport : elle doit se trouver dans le <code>head</code> d'un document complet.`
+        ]}>
+        <p><strong>Énoncé.</strong> Écris de zéro une page d'actualités composée de trois cartes. Chaque carte porte la classe <code>carte</code> et contient un titre <code>h2</code> et un lien « Lire la suite ».</p>
+        <p><strong>Résultat attendu.</strong> Sur un téléphone (360 px), les cartes sont empilées sur toute la largeur de la page, sans défilement horizontal, et les liens sont faciles à toucher (au moins 44 px de haut). Sur grand écran (1 000 px), les trois cartes sont côte à côte. Le document est complet et déclare le viewport. Le CSS n'impose aucune largeur fixe en pixels aux cartes.</p>
+        <p>Aucun code de départ. L'aperçu est parfois étroit : la vérification, elle, teste les deux largeurs indiquées.</p>
+        <Playground id="responsive-autonome" html={``} css={``} />
+        <Fragment slot="solution">
+          <p>Une solution mobile-first parmi d'autres :</p>
+          <CodeBlock code={`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actualités</title>
+</head>
+<body>
+  <main class="cartes">
+    <article class="carte"><h2>Portes ouvertes</h2><a href="#">Lire la suite</a></article>
+    <article class="carte"><h2>Nouveau cours</h2><a href="#">Lire la suite</a></article>
+    <article class="carte"><h2>Projet web</h2><a href="#">Lire la suite</a></article>
+  </main>
+</body>
+</html>`} />
+          <CodeBlock code={`.cartes { display: grid; gap: 1rem; padding: 1rem; }
+.carte { border: 1px solid #94a3b8; border-radius: .5rem; padding: 1rem; }
+.carte a { display: inline-block; padding: .75rem 0; }
+
+@media (min-width: 40rem) {
+  .cartes { grid-template-columns: repeat(3, 1fr); }
+}`} />
+        </Fragment>
+      </Exercise>
 
       <h2 id="compatibilite">Compatibilité et frameworks</h2>
       <p>Les navigateurs n'implémentent pas toujours les normes CSS exactement de la même façon. Pour vérifier qu'une propriété est utilisable : <a href="https://caniuse.com/">caniuse.com</a>. Les frameworks (Bootstrap, Tailwind…) proposent des grilles et des composants déjà responsives et testés sur tous les navigateurs.</p>
@@ -143,6 +235,39 @@ nav { display: none; }
   { question: `html a une police de 16 px, un div parent de 20 px. Que vaut 2rem dans ce div ?`, options: [`40 px`, `32 px`, `20 px`], answer: "b", explain: `rem se base toujours sur la racine : 2 × 16 = 32 px. 2em vaudrait 40 px.` },
   { question: `<code>@media (min-width: 768px) { … }</code> s'applique…`, options: [`aux écrans de 768 px de large et plus`, `aux écrans de moins de 768 px`, `uniquement aux écrans de exactement 768 px`], answer: "a", explain: `min-width = « largeur minimale » : la condition est vraie dès 768 px.` },
   { question: `Sans la balise meta viewport, sur smartphone…`, options: [`la page ne s'affiche pas`, `rien ne change`, `la page est affichée comme sur un écran large, puis dézoomée`], answer: "c", explain: `Le navigateur mobile simule un écran d'environ 980 px : les media queries mobiles ne se déclenchent pas et le texte est minuscule.` },
+  { kind: "predict", question: `Avec <code>html</code> à 16 px, quelle est la valeur du <code>padding</code> de <code>.enfant</code> ?`, code: `.parent  { font-size: 20px; }
+.enfant  { font-size: 2em; padding: 1em; }`,
+    options: [
+      { text: `16 px`, why: `16 px est la taille de la racine : c'est la référence de <code>rem</code>, pas de <code>em</code>.` },
+      { text: `20 px`, why: `20 px est la taille du parent, référence de <code>em</code> uniquement pour <code>font-size</code>.` },
+      { text: `40 px`, why: `Correct : pour <code>padding</code>, <code>1em</code> = la taille de police de l'élément lui-même (2 × 20 = 40 px).` }
+    ], answer: "c", explain: `<code>em</code> se rapporte au parent pour <code>font-size</code>, et à l'élément lui-même pour les autres propriétés.` },
+  { kind: "predict", question: `Le parent mesure 400 px de large et 100 px de haut. Quel est le <code>padding-top</code> de <code>.enfant</code> ?`, code: `.parent  { width: 400px; height: 100px; }
+.enfant  { width: 50%; padding: 10%; }`,
+    options: [
+      { text: `10 px, soit 10 % de la hauteur du parent`, why: `Les pourcentages de <code>padding</code> se rapportent à la <em>largeur</em>, même pour le haut et le bas.` },
+      { text: `20 px, soit 10 % de la largeur de <code>.enfant</code>`, why: `La référence est la largeur du parent, pas celle de l'élément.` },
+      { text: `40 px, soit 10 % de la largeur du parent`, why: `Correct : le padding en % se calcule sur la largeur du bloc conteneur.` }
+    ], answer: "c", explain: `La référence d'un pourcentage dépend de la propriété : ici, la largeur du bloc parent (400 px).` },
+  { kind: "debug", question: `Sur téléphone, cette page oblige à faire défiler horizontalement. Quelle est la cause la plus probable ?`, code: `.page { width: 1100px; margin: 0 auto; }
+.page img { width: 600px; }`,
+    options: [
+      { text: `Les largeurs fixes en pixels dépassent la largeur de l'écran`, why: `Correct : 1 100 px ne tient pas dans un écran de 360 px.` },
+      { text: `La marge automatique <code>margin: 0 auto</code> est invalide en responsive`, why: `Elle sert au contraire à centrer ; ce n'est pas elle qui déborde.` },
+      { text: `Il manque une media query <code>max-width: 1100px</code>`, why: `Une media query ne corrigerait pas la cause : c'est la largeur fixe elle-même qui est en cause.` }
+    ], answer: "a", explain: `On remplace par <code>max-width: 1100px; width: 100%</code> et <code>img { max-width: 100%; height: auto }</code> : la page se réduit au lieu de déborder.` },
+  { kind: "choose", question: `En testant ta page, la grille de cartes devient trop serrée à 700 px de large. Où places-tu le breakpoint ?`,
+    options: [
+      { text: `À 700 px : le contenu l'exige`, why: `Correct : le breakpoint suit le besoin du contenu.` },
+      { text: `À 768 px, car c'est la largeur d'une tablette courante`, why: `Cela appuierait le choix sur un appareil précis, alors que le problème apparaît à 700 px.` },
+      { text: `À 375 px, la largeur d'un téléphone courant`, why: `Le problème est constaté à 700 px, pas à la taille d'un modèle particulier.` }
+    ], answer: "a", explain: `Les breakpoints se placent là où la mise en page se dégrade, pas aux dimensions d'appareils qui changent sans cesse.` },
+  { kind: "choose", question: `Ton menu de six liens ne tient plus sur une ligne sur téléphone. Que fais-tu ?`,
+    options: [
+      { text: `Je le masque avec <code>display: none</code> sur mobile`, why: `La navigation devient inaccessible pour les utilisateurs mobiles.` },
+      { text: `Je réduis la police des liens jusqu'à ce qu'ils tiennent`, why: `Le texte devient illisible et les cibles tactiles trop petites.` },
+      { text: `J'empile les liens ou je les range dans un menu repliable`, why: `Correct : le menu reste accessible, avec des zones assez grandes pour le doigt.` }
+    ], answer: "c", explain: `On adapte la disposition sans retirer le contenu : un menu masqué prive une partie des utilisateurs de la navigation.` },
 ]} />
 
       
