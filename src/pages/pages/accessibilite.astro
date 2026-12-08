@@ -8,7 +8,7 @@ import Exercise from '../../components/Exercise.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
-<Page id="accessibilite" description={"Module 7 : accessibilité numérique, cadre légal, RGAA, simulation de handicaps visuels, contrastes, navigation clavier et ARIA."}>
+<Page id="accessibilite" description={"Module 8 : accessibilité numérique, cadre légal, RGAA, simulation de handicaps visuels, contrastes, navigation clavier et ARIA."}>
   <Fragment slot="lead">Rendre un site utilisable par tous, y compris les personnes en situation de handicap. Une obligation légale… et surtout une marque de qualité : ce qui est accessible est plus simple à utiliser pour tout le monde.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
       <h2 id="definition">Définition</h2>
@@ -72,6 +72,7 @@ import Quiz from '../../components/Quiz.astro';
       <h2 id="regles">Quelques règles simples</h2>
       <ul class="checklist">
         <li>✔ Un texte alternatif (<code>alt</code>) pour chaque image porteuse d'information ; <code>alt=""</code> pour une image purement décorative.</li>
+        <li>✔ Quand une image est le seul contenu d'un lien (un logo cliquable), son <code>alt</code> décrit la <strong>destination</strong> du lien (« Accueil »), pas l'image.</li>
         <li>✔ Des sous-titres et une transcription pour les vidéos.</li>
         <li>✔ Tout est utilisable au clavier, et le focus est visible.</li>
         <li>✔ Un contraste suffisant entre le texte et l'arrière-plan.</li>
@@ -179,6 +180,44 @@ import Quiz from '../../components/Quiz.astro';
   { question: `Une image purement décorative doit avoir…`, options: [`aucun attribut alt`, `un attribut alt vide : <code>alt=""</code>`, `<code>alt="image décorative"</code>`], answer: "b", explain: `alt="" indique au lecteur d'écran d'ignorer l'image. Sans attribut alt, il lirait souvent le nom du fichier.` },
   { question: `Quel ratio de contraste minimum pour du texte courant (niveau AA) ?`, options: [`2:1`, `3:1`, `4,5:1`], answer: "c", explain: `4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,66 px en gras).` },
   { question: `Le RGAA est…`, options: [`le référentiel français d'accessibilité, basé sur les WCAG`, `un logiciel de lecture d'écran`, `une norme européenne de sécurité`], answer: "a", explain: `Référentiel Général d'Amélioration de l'Accessibilité, obligatoire pour les services publics.` },
+  { kind: "predict", question: `Combien d'éléments de ce code reçoivent le focus quand on appuie sur <kbd>Tab</kbd> ?`, code: `<a href="/panier.html">Panier</a>
+<div class="btn" onclick="ajouter()">Ajouter</div>
+<button type="button">Acheter</button>`,
+    options: [
+      { text: `3`, why: `Un <code>div</code> avec <code>onclick</code> n'est pas focusable : il ne figure pas dans l'ordre de tabulation.` },
+      { text: `2 : le lien et le bouton`, why: `Correct : seuls les éléments interactifs natifs reçoivent le focus.` },
+      { text: `1 : seul le bouton`, why: `Un lien avec <code>href</code> est lui aussi focusable.` }
+    ], answer: "b", explain: `Le <code>div</code> « Ajouter » est inutilisable au clavier : il faut un vrai <code>button</code>.` },
+  { kind: "predict", question: `Un texte gris <code>#777777</code> sur fond blanc (ratio d'environ 4,48:1) respecte-t-il le niveau AA pour du texte courant ?`,
+    options: [
+      { text: `Oui : c'est un gris assez foncé`, why: `L'impression visuelle ne suffit pas : le ratio est de 4,48:1, juste sous le seuil.` },
+      { text: `Non : 4,48:1 est inférieur au minimum de 4,5:1`, why: `Correct : le seuil est un nombre exact, mesuré par un outil.` },
+      { text: `Oui, à condition de le mettre en gras`, why: `Le gras ne change l'exigence que pour le « grand texte » (au moins 18,66 px en gras).` }
+    ], answer: "b", explain: `Un gris légèrement plus foncé, comme <code>#767676</code>, atteint 4,54:1 et passe le niveau AA.` },
+  { kind: "debug", question: `Un utilisateur au clavier ne sait jamais où il se trouve sur la page. Quelle règle CSS en est la cause probable ?`, code: `*:focus { outline: none; }`,
+    options: [
+      { text: `Elle supprime l'indicateur de focus de tous les éléments`, why: `Correct : sans contour, le focus est invisible.` },
+      { text: `Elle retire la possibilité de tabuler`, why: `Elle masque le contour, mais l'ordre de tabulation n'est pas modifié.` },
+      { text: `Elle rend les couleurs trop pâles`, why: `Elle ne touche pas aux couleurs.` }
+    ], answer: "a", explain: `On remplace plutôt le contour par un style visible (<code>:focus-visible</code>) au lieu de le supprimer.` },
+  { kind: "debug", question: `Le champ s'entoure de rouge en cas d'erreur, sans autre indication. Quel problème d'accessibilité cela pose-t-il ?`, code: `<input type="email" id="mail" style="border: 2px solid red">`,
+    options: [
+      { text: `L'erreur n'est signalée que par la couleur`, why: `Correct : un utilisateur daltonien ou un lecteur d'écran ne la perçoit pas.` },
+      { text: `Le rouge est interdit par les WCAG`, why: `Aucune couleur n'est interdite : c'est son rôle d'unique vecteur d'information qui pose problème.` },
+      { text: `La bordure de 2 px est trop épaisse`, why: `L'épaisseur n'est pas en cause.` }
+    ], answer: "a", explain: `On ajoute un message textuel explicite (« Adresse e-mail invalide ») relié au champ.` },
+  { kind: "choose", question: `Le logo du site est une image qui, au clic, ramène à l'accueil. Quel texte alternatif choisir ?`, code: `<a href="/"><img src="logo.svg" alt="…"></a>`,
+    options: [
+      { text: `<code>alt=""</code>`, why: `Le lien n'aurait plus aucun nom : le lecteur d'écran dirait seulement « lien ».` },
+      { text: `<code>alt="Logo bleu et jaune"</code>`, why: `Cela décrit l'aspect de l'image, pas ce que fait le lien.` },
+      { text: `<code>alt="Accueil — La Mie Câline"</code>`, why: `Correct : il indique où mène le lien.` }
+    ], answer: "c", explain: `Quand une image est le seul contenu d'un lien, son alt joue le rôle du texte du lien.` },
+  { kind: "choose", question: `Un bouton ne contient qu'une icône « × » pour fermer une fenêtre. Comment le rendre compréhensible par un lecteur d'écran ?`,
+    options: [
+      { text: `<code>&lt;button aria-label="Fermer"&gt;×&lt;/button&gt;</code>`, why: `Correct : le bouton a un nom accessible clair.` },
+      { text: `<code>&lt;div role="button"&gt;×&lt;/div&gt;</code>`, why: `Un <code>div</code> n'est pas focusable au clavier sans autre ajout : mieux vaut le bouton natif.` },
+      { text: `Rien : « × » se lit très bien`, why: `Selon le lecteur d'écran, le symbole est ignoré ou lu de façon imprévisible.` }
+    ], answer: "a", explain: `Un bouton natif avec <code>aria-label</code> cumule la bonne balise et un nom explicite.` },
   { question: `Pour une action « Ajouter au panier », on utilise…`, options: [`<code>&lt;div class="btn" onclick="…"&gt;</code>`, `<code>&lt;button&gt;</code>`, `<code>&lt;a href="#"&gt;</code>`], answer: "b", explain: `Une action = un bouton. Il est focusable, activable au clavier et annoncé comme « bouton » par les lecteurs d'écran, sans rien ajouter.` },
 ]} />
 

@@ -127,6 +127,10 @@ li:first-child { font-weight: bold; }
 li:nth-child(even) { background: #eef; }`} />
       <p>La liste complète est sur <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Pseudo-classes">MDN</a>.</p>
 
+      <Callout variant="tip" title="Accessibilité : garde le focus visible">
+        <p>Les utilisateurs du clavier repèrent l'élément actif grâce à son contour de focus. Ne le supprime jamais (<code>outline: none</code>) sans le remplacer par un style au moins aussi visible, par exemple avec <code>:focus-visible</code>.</p>
+      </Callout>
+
       <h2 id="couleurs">Les couleurs <span class="section-kind section-kind--demo">Démo</span></h2>
       <p>À l'écran, une couleur est un mélange de <strong>rouge</strong>, <strong>vert</strong> et <strong>bleu</strong> (RVB, ou RGB en anglais), chacun de 0 à 255 : soit plus de 16 millions de couleurs. En CSS, on peut l'écrire de plusieurs façons :</p>
       <ul>
@@ -135,6 +139,9 @@ li:nth-child(even) { background: #eef; }`} />
         <li>un code <strong>hexadécimal</strong> à 6 ou 3 chiffres : <code>#0099CC</code>, <code>#C3C</code> (= <code>#CC33CC</code>).</li>
       </ul>
       <Demo name="colors" />
+      <Callout variant="tip" title="Accessibilité : contraste et couleur seule">
+        <p>Choisir une couleur de texte, c'est aussi choisir sa <strong>lisibilité</strong> : le texte courant doit avoir un contraste d'au moins 4,5:1 avec son fond (niveau AA des WCAG, voir le <a href="accessibilite.html#contraste">module Accessibilité</a>). Et la couleur ne doit pas être le seul moyen de transmettre une information : un champ en erreur se signale aussi par un texte.</p>
+      </Callout>
 
       <h2 id="texte-fond">Texte et fond</h2>
       <div class="two-col">

@@ -7,19 +7,37 @@ import Exercise from '../../components/Exercise.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
-<Page id="seo" description={"Module 8 : le référencement naturel (SEO), balises title et meta description, sémantique, sitemap.xml, robots.txt et PageSpeed Insights."}>
+<Page id="seo" description={"Module 9 : le référencement naturel (SEO), exploration, indexation et positionnement, balises title et meta description, sémantique, sitemap.xml, robots.txt et PageSpeed Insights."}>
   <Fragment slot="lead">Le <em>Search Engine Optimization</em> regroupe les techniques qui améliorent la visibilité d'un site dans les résultats des moteurs de recherche, sans payer de publicité.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
       <h2 id="principe">Le principe</h2>
-      <p>Les moteurs de recherche envoient des robots (<em>crawlers</em>) qui parcourent le Web de lien en lien, lisent le code des pages et les classent. Ils ne « voient » pas la page comme toi : ils lisent son HTML. Un HTML clair, sémantique et rapide à charger est donc la base du référencement.</p>
+      <p>Les moteurs de recherche envoient des robots (<em>crawlers</em>) qui parcourent le Web de lien en lien, lisent le code des pages et les classent. Ils ne « voient » pas la page comme toi : ils analysent d'abord son HTML (certains exécutent aussi le JavaScript, mais plus tard et de façon moins fiable). Un HTML clair, sémantique et rapide à charger est donc la base du référencement.</p>
       <p>Le SEO est un travail de long terme : les effets se mesurent en semaines, voire en mois. Un bon point de départ : le <a href="https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/guide-du-debutant-en-referencement">guide du débutant de France Num</a>.</p>
+
+      <h2 id="trois-etapes">Explorer, indexer, positionner</h2>
+      <p>On parle souvent du « référencement » comme d'une seule chose. Il y a en réalité trois étapes distinctes, qui n'ont pas les mêmes leviers :</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Les trois étapes du référencement</caption>
+          <thead><tr><th scope="col">Étape</th><th scope="col">Ce qui se passe</th><th scope="col">Leviers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Exploration (<em>crawl</em>)</th><td>Un robot découvre les pages en suivant les liens et les télécharge.</td><td>Liens internes, <code>sitemap.xml</code>, <code>robots.txt</code>, serveur rapide et disponible</td></tr>
+            <tr><th scope="row">2. Indexation</th><td>Le moteur analyse la page, comprend son contenu et décide de la stocker dans son index.</td><td>HTML valide et sémantique, contenu utile et unique, balise <code>meta robots</code> (<code>noindex</code>)</td></tr>
+            <tr><th scope="row">3. Positionnement (<em>ranking</em>)</th><td>Pour une requête donnée, le moteur classe les pages indexées.</td><td>Pertinence et qualité du contenu, <code>title</code>, liens entrants, expérience sur mobile, vitesse</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Une page peut être explorée sans être indexée, et indexée sans être bien positionnée. Chaque levier agit à son étape : <code>robots.txt</code> intervient sur l'exploration, <code>noindex</code> sur l'indexation, la qualité du contenu sur le positionnement.</p>
+      <Callout variant="warn" title="L'optimisation technique ne garantit pas un bon positionnement">
+        <p>Un site correctement construit (HTML propre, rapide, sitemap, titres soignés) remplit les <em>conditions nécessaires</em> pour être exploré et compris. Mais le classement dépend aussi de la concurrence, de la qualité du contenu et de la notoriété du site. Personne ne peut garantir une première place : méfie-toi des promesses contraires.</p>
+      </Callout>
 
       <h2 id="bonnes-pratiques">Les bonnes pratiques</h2>
       <ul class="checklist">
         <li>✔ Un code source épuré, et un site navigable même sans JavaScript.</li>
         <li>✔ Un temps de chargement faible (images optimisées, peu de scripts).</li>
         <li>✔ Un <code>&lt;title&gt;</code> et une <code>meta description</code> uniques et pertinents sur chaque page.</li>
-        <li>✔ Le respect de la sémantique : un seul <code>h1</code>, des titres hiérarchisés, <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>.</li>
+        <li>✔ Le respect de la sémantique : un <code>h1</code> (recommandé), des titres hiérarchisés, <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>.</li>
         <li>✔ Des textes alternatifs sur les images.</li>
         <li>✔ Le respect des règles d'accessibilité : ce qui est bon pour un lecteur d'écran est bon pour un robot.</li>
         <li>✔ Un fichier <code>sitemap.xml</code> et un fichier <code>robots.txt</code>.</li>
@@ -59,8 +77,8 @@ import Quiz from '../../components/Quiz.astro';
 
       <h2 id="sitemap-robots">sitemap.xml et robots.txt <span class="section-kind section-kind--demo">Démo</span></h2>
       <ul>
-        <li><strong><code>sitemap.xml</code></strong> liste les pages (et autres fichiers) du site et leurs relations : le robot sait ce qu'il doit explorer.</li>
-        <li><strong><code>robots.txt</code></strong>, placé à la racine du site, indique aux robots ce qu'ils peuvent ou ne peuvent pas explorer.</li>
+        <li><strong><code>sitemap.xml</code></strong> recense principalement les <strong>URL</strong> du site, avec parfois des métadonnées (date de dernière modification <code>lastmod</code>…). Il aide les robots à découvrir les pages, sans garantir qu'elles seront explorées ni indexées.</li>
+        <li><strong><code>robots.txt</code></strong>, placé à la racine du site, indique aux robots ce qu'ils peuvent ou ne peuvent pas <em>explorer</em>. Ce n'est ni une protection (n'importe qui peut ouvrir l'URL), ni un moyen fiable d'empêcher l'<em>indexation</em> : une URL bloquée peut rester dans l'index si d'autres sites pointent vers elle. Pour exclure une page de l'index, on utilise <code>&lt;meta name="robots" content="noindex"&gt;</code> sur une page que le robot peut explorer.</li>
       </ul>
       <p>Génère les deux fichiers pour ton projet :</p>
       <Demo name="robots" />
@@ -133,6 +151,42 @@ import Quiz from '../../components/Quiz.astro';
       <Quiz questions={[
   { question: `À quoi sert le fichier robots.txt ?`, options: [`À lister toutes les pages du site`, `À bloquer les pirates`, `À indiquer aux robots ce qu'ils peuvent explorer`], answer: "c", explain: `La liste des pages, c'est le sitemap. Et robots.txt n'est pas une protection : c'est une consigne que les robots honnêtes respectent.` },
   { question: `Quel élément est le plus souvent affiché comme titre cliquable dans Google ?`, options: [`Le contenu de &lt;title&gt;`, `Le premier &lt;h2&gt;`, `Le nom du fichier`], answer: "a", explain: `D'où l'importance d'un title unique et descriptif sur chaque page.` },
+  { kind: "predict", question: `Que garantit ce fichier <code>robots.txt</code> ?`, code: `User-agent: *
+Disallow: /prive/`,
+    options: [
+      { text: `Les robots respectueux n'exploreront pas <code>/prive/</code>, mais l'adresse reste accessible à tous`, why: `Correct : c'est une consigne d'exploration, pas un verrou.` },
+      { text: `Personne ne peut ouvrir les pages de <code>/prive/</code>`, why: `Le fichier ne contrôle pas l'accès : n'importe quel visiteur peut ouvrir l'URL.` },
+      { text: `Les pages de <code>/prive/</code> disparaîtront des résultats de recherche`, why: `Bloquer l'exploration n'est pas bloquer l'indexation : une URL liée ailleurs peut rester listée.` }
+    ], answer: "a", explain: `<code>robots.txt</code> agit sur l'exploration. Pour contrôler l'accès, il faut une authentification ; pour l'indexation, <code>noindex</code>.` },
+  { kind: "predict", question: `Cette page est explorable par les robots. Que va-t-il se passer ?`, code: `<head>
+  <title>Merci pour votre commande</title>
+  <meta name="robots" content="noindex">
+</head>`,
+    options: [
+      { text: `Elle sera explorée, mais pas ajoutée à l'index`, why: `Correct : le robot lit la page, voit <code>noindex</code> et ne l'indexe pas.` },
+      { text: `Elle ne sera pas explorée`, why: `C'est le rôle de <code>robots.txt</code> ; ici le robot doit pouvoir lire la page pour voir la consigne.` },
+      { text: `Elle sera indexée, mais mal positionnée`, why: `<code>noindex</code> empêche l'indexation : il n'y a donc pas de positionnement.` }
+    ], answer: "a", explain: `Exploration, indexation et positionnement sont trois étapes distinctes.` },
+  { kind: "debug", question: `Ce <code>sitemap.xml</code> est refusé par les moteurs. Quelle est l'erreur ?`, code: `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/produits.html</loc></url>
+</urlset>`,
+    options: [
+      { text: `L'URL dans <code>&lt;loc&gt;</code> doit être complète, avec le protocole et le domaine`, why: `Correct : <code>https://www.exemple.fr/produits.html</code>.` },
+      { text: `Il manque la balise <code>&lt;title&gt;</code>`, why: `Un sitemap recense des URL, pas des titres de pages.` },
+      { text: `Il faut au moins trois URL dans un sitemap`, why: `Aucun minimum n'est exigé.` }
+    ], answer: "a", explain: `Un sitemap contient des URL absolues et, en option, des métadonnées comme <code>&lt;lastmod&gt;</code>.` },
+  { kind: "choose", question: `Tu veux qu'une page de remerciement existe mais ne sorte jamais dans les résultats de recherche. Quelle solution ?`,
+    options: [
+      { text: `<code>noindex</code> sur la page, qui reste explorable`, why: `Correct : le robot voit la consigne et n'indexe pas la page.` },
+      { text: `Ajouter la page dans <code>robots.txt</code> avec <code>Disallow</code>`, why: `Le robot ne la lit plus, donc ne voit pas de <code>noindex</code> ; l'URL peut rester indexée si elle est liée ailleurs.` },
+      { text: `La retirer du sitemap`, why: `Cela ne fait que ne pas la recommander ; la page peut être découverte par d'autres liens.` }
+    ], answer: "a", explain: `Pour contrôler l'indexation, on utilise <code>noindex</code>, pas <code>robots.txt</code>.` },
+  { kind: "choose", question: `Une agence promet « la première place sur Google, garantie grâce à l'optimisation technique de votre site ». Que penses-tu de cette promesse ?`,
+    options: [
+      { text: `Elle est plausible : un site techniquement parfait est toujours premier`, why: `Le classement dépend aussi de la concurrence, du contenu et de la notoriété.` },
+      { text: `Elle est douteuse : la technique rend le site explorable et compréhensible, sans garantir une position`, why: `Correct : c'est une condition nécessaire, pas suffisante.` },
+      { text: `Elle est sans objet : la technique n'a aucune influence sur le référencement`, why: `La technique compte : sans elle, certaines pages ne seraient ni explorées ni comprises.` }
+    ], answer: "b", explain: `Le positionnement n'est jamais garanti, car il dépend de facteurs que le site ne contrôle pas entièrement.` },
   { question: `Accessibilité et SEO…`, options: [`sont sans rapport`, `se renforcent mutuellement`, `s'opposent : il faut choisir`], answer: "b", explain: `Sémantique, textes alternatifs, titres hiérarchisés, liens explicites : les mêmes pratiques servent les deux.` },
 ]} />
 
