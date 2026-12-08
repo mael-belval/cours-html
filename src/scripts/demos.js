@@ -230,7 +230,7 @@
     render();
   };
 
-  /* ===================== M3 — Testeur de sélecteurs ===================== */
+  /* ===================== M4 — Testeur de sélecteurs ===================== */
   DEMOS.selectors = (root) => {
     const sample = `<div id="page">
   <h1 class="titre">Du texte…</h1>
@@ -289,7 +289,7 @@
     run();
   };
 
-  /* ===================== M3 — Spécificité ===================== */
+  /* ===================== M4 — Spécificité ===================== */
   DEMOS.specificity = (root) => {
     const input = h("input", { type: "text", value: "#page .menu a:hover", spellcheck: "false" });
     const out = h("div", { class: "units-out", "aria-live": "polite" });
@@ -319,7 +319,7 @@
     run();
   };
 
-  /* ===================== M3 — Couleurs ===================== */
+  /* ===================== M4 — Couleurs ===================== */
   DEMOS.colors = (root) => {
     const r = range(0, 255, 11), g = range(0, 255, 87), b = range(0, 255, 208), a = range(0, 1, 1, 0.05);
     const outs = [r, g, b, a].map(() => h("output"));
@@ -352,7 +352,7 @@
     run();
   };
 
-  /* ===================== M3 — Ombres ===================== */
+  /* ===================== M4 — Ombres ===================== */
   DEMOS.shadow = (root) => {
     const x = range(-30, 30, 5), y = range(-30, 30, 5), blur = range(0, 40, 8), spread = range(-10, 20, 0);
     const col = h("input", { type: "color", value: "#888888" });
@@ -379,7 +379,7 @@
     run();
   };
 
-  /* ===================== M4 — Box model ===================== */
+  /* ===================== M5 — Box model ===================== */
   DEMOS["box-model"] = (root) => {
     const w = range(60, 300, 165), p = range(0, 60, 35), bd = range(0, 20, 3), m = range(0, 50, 20);
     const sizing = select(["content-box", "border-box"]);
@@ -420,7 +420,7 @@
     run();
   };
 
-  /* ===================== M4 — Position ===================== */
+  /* ===================== M5 — Position ===================== */
   DEMOS.position = (root) => {
     const pos = select(["static", "relative", "absolute", "fixed", "sticky"]);
     const top = range(0, 120, 20), left = range(0, 200, 30);
@@ -461,7 +461,7 @@
     run();
   };
 
-  /* ===================== M4 — Flexbox ===================== */
+  /* ===================== M5 — Flexbox ===================== */
   DEMOS.flexbox = (root) => {
     const props = {
       "flex-direction": ["row", "row-reverse", "column", "column-reverse"],
@@ -546,7 +546,7 @@
     syncChildControls();
   };
 
-  /* ===================== M4 — Grid ===================== */
+  /* ===================== M5 — Grid ===================== */
   DEMOS.grid = (root) => {
     const cols = h("input", { type: "text", value: "repeat(3, 1fr)", spellcheck: "false" });
     const rows = h("input", { type: "text", value: "minmax(60px, auto)", spellcheck: "false" });
@@ -608,7 +608,7 @@
     build();
   };
 
-  /* ===================== M5 — Grille Bootstrap simulée ===================== */
+  /* ===================== M7 — Grille Bootstrap simulée ===================== */
   DEMOS["bs-grid"] = (root) => {
     const bps = [["xs", 0], ["sm", 576], ["md", 768], ["lg", 992], ["xl", 1200], ["xxl", 1400]];
     const width = range(320, 1500, 800, 10);
@@ -729,7 +729,7 @@ aside{background:#fff4d6;border-radius:8px;padding:1rem}
     run();
   };
 
-  /* ===================== M7 — Simulateur de handicaps visuels ===================== */
+  /* ===================== M8 — Simulateur de handicaps visuels ===================== */
   DEMOS.vision = (root) => {
     // Matrices de simulation (Machado et al., 2009 — sévérité 1.0)
     const svgNS = "http://www.w3.org/2000/svg";
@@ -790,7 +790,7 @@ aside{background:#fff4d6;border-radius:8px;padding:1rem}
     run();
   };
 
-  /* ===================== M7 — Contraste ===================== */
+  /* ===================== M8 — Contraste ===================== */
   DEMOS.contrast = (root) => {
     const fg = h("input", { type: "color", value: "#999999" });
     const bg = h("input", { type: "color", value: "#ffffff" });
@@ -816,7 +816,7 @@ aside{background:#fff4d6;border-radius:8px;padding:1rem}
     run();
   };
 
-  /* ===================== M8 — Aperçu dans Google ===================== */
+  /* ===================== M9 — Aperçu dans Google ===================== */
   DEMOS.serp = (root) => {
     const url = h("input", { type: "text", value: "https://www.ma-boulangerie-amiens.fr/produits", spellcheck: "false" });
     const title = h("input", { type: "text", value: "Pains & viennoiseries artisanales à Amiens | La Mie Câline", spellcheck: "true" });
@@ -853,7 +853,7 @@ aside{background:#fff4d6;border-radius:8px;padding:1rem}
     run();
   };
 
-  /* ===================== M8 — robots.txt & sitemap ===================== */
+  /* ===================== M9 — robots.txt & sitemap ===================== */
   DEMOS.robots = (root) => {
     const domain = h("input", { type: "text", value: "https://www.mon-site.fr", spellcheck: "false" });
     const pages = h("textarea", { rows: 5, spellcheck: "false" });

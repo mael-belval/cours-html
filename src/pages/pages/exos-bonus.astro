@@ -254,7 +254,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
 
       <h2 id="bootstrap-responsive">Bootstrap et responsive</h2>
 
-      <Exercise name="bonus/navbar" id="exo-navbar"><Fragment slot="title">Une navbar Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/navbar" kind="autonomous" id="exo-navbar"><Fragment slot="title">Une navbar Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Construis la barre de navigation de l'atelier : la marque « Atelier vélo », quatre liens (Accueil — page courante —, Réparation, Boutique, Contact) et un bouton « Prendre RDV ». Elle se replie en menu burger sous la largeur <code>md</code>. Le script de Bootstrap n'est pas chargé dans l'aperçu : le burger ne s'ouvrira pas ici, mais la structure est vérifiée.</p>
         <Callout variant="tip" title="À chercher">
           <p>La page <a href="https://getbootstrap.com/docs/5.3/components/navbar/">Navbar</a> de la documentation Bootstrap contient un exemple complet. Le but n'est pas de le copier tel quel, mais de comprendre quelles classes servent à quoi : que se passe-t-il si tu enlèves <code>navbar-expand-md</code> ?</p>
@@ -283,7 +283,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/grille-maison" id="exo-grille-maison"><Fragment slot="title">Réinventer la grille Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/grille-maison" kind="autonomous" id="exo-grille-maison"><Fragment slot="title">Réinventer la grille Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Bootstrap n'est que du CSS. Sans Bootstrap, fais se comporter ce HTML exactement comme avec ses classes : trois colonnes côte à côte, espacées, à partir de 768 px de large ; empilées en dessous. Il s'agit de définir toi-même <code>.row</code> et <code>.col-md-4</code>.</p>
         <Playground id="bonus-grille-maison" tabs={["css", "html"]} html={`<div class="container">
   <div class="row">
@@ -369,7 +369,7 @@ nav a { display: block; padding: 0.75em 1em; }
         </svg>
         <figcaption>Maquette à reproduire : sur téléphone, les trois cartes s'empilent.</figcaption>
       </figure>
-      <Exercise name="bonus/synthese" id="exo-synthese"><Fragment slot="title">La page de l'atelier <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/synthese" kind="autonomous" id="exo-synthese"><Fragment slot="title">La page de l'atelier <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Page HTML sémantique, un seul <code>h1</code>, un <code>title</code>, un bouton d'appel à l'action coloré, un texte du bandeau lisible, aucun attribut <code>style</code>. Le tout responsive. Utilise l'onglet <em>CSS</em> pour le style.</p>
         <p>Pour que la vérification retrouve tes éléments, donne ces classes : <code>logo</code> (le nom de l'atelier, dans l'en-tête), <code>bandeau</code> (la zone d'accroche avec le <code>h1</code> et un paragraphe), <code>cta</code> (le bouton d'appel à l'action), <code>cartes</code> (le conteneur) et <code>carte</code> (chacune des trois cartes).</p>
         <Playground id="bonus-synthese" html={`<!DOCTYPE html>

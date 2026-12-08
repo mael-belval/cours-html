@@ -8,7 +8,7 @@ interface Props {
   id: string;
   /** Titre en texte brut ; utiliser le slot "title" pour du HTML */
   title?: string;
-  /** « guided » : étapes et code de départ fournis ; « autonomous » : énoncé et critères seulement, pas de code de départ */
+  /** « guided » : consigne pas à pas, avec du code de départ ; « autonomous » : énoncé, résultat attendu et critères, sans étapes détaillées ni solution partielle (le code de départ se limite au strict nécessaire) */
   kind?: 'guided' | 'autonomous';
   /** Indices progressifs, du plus discret au plus explicite (révélés un par un) */
   hints?: string[];

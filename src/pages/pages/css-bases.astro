@@ -8,7 +8,7 @@ import Exercise from '../../components/Exercise.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
-<Page id="css-bases" description={"Module 3 : lier une feuille de styles, sélecteurs, pseudo-classes, couleurs, texte, fonds, ombres et exercices du TD3."}>
+<Page id="css-bases" description={"Module 4 : lier une feuille de styles, sélecteurs, pseudo-classes, couleurs, texte, fonds, ombres et exercices du TD3."}>
   <Fragment slot="lead">CSS (<em>Cascading Style Sheets</em>) décrit l'apparence d'un document HTML : couleurs, typographie, espacements, disposition…</Fragment>
   <Fragment slot="sources">D'après l'Amphi 2 et le TD3.</Fragment>
       <h2 id="pourquoi">Séparer structure et apparence</h2>
@@ -125,7 +125,7 @@ a:active { color: red; }        /* pendant le clic */
 
 li:first-child { font-weight: bold; }
 li:nth-child(even) { background: #eef; }`} />
-      <p>La liste complète est sur <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Pseudo-classes">MDN</a>.</p>
+      <p>La liste complète est sur <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Selectors/Pseudo-classes">MDN</a>.</p>
 
       <Callout variant="tip" title="Accessibilité : garde le focus visible">
         <p>Les utilisateurs du clavier repèrent l'élément actif grâce à son contour de focus. Ne le supprime jamais (<code>outline: none</code>) sans le remplacer par un style au moins aussi visible, par exemple avec <code>:focus-visible</code>.</p>

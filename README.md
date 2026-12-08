@@ -27,7 +27,8 @@ CSS et JS sont traités par Vite (minifiés, noms avec empreinte dans `dist/_ast
 
 | Dossier / fichier | Rôle |
 |---|---|
-| `src/data/site.ts` | **registre des pages** : menu, cartes de l'accueil, pager précédent/suivant, titres, couleurs de module |
+| `src/data/site.ts` | **registre des pages** : menu, cartes de l'accueil, pager précédent/suivant, titres, numéros de module |
+| `src/data/modules.ts` | prérequis, objectifs (« Être capable de… »), synthèse et références MDN de chaque module : affichés par `Page.astro` et repris par les fiches de révision ; contient aussi la grille de compétences |
 | `src/layouts/Base.astro` | `<head>`, en-tête, navigation, pied de page (un seul endroit pour tout changement de design) |
 | `src/layouts/Page.astro` | page de contenu : sommaire, en-tête de module, pager |
 | `src/components/` | `Exercise`, `Playground`, `Disclosure`, `Callout`, `CodeBlock`, `Quiz`, `Demo` ; pour l'accueil : `HeroBuild` (page qui se construit à l'ouverture) et `StyleSwitch` |
@@ -64,6 +65,8 @@ Dans le contenu d'une page, le code s'écrit **brut** (pas besoin d'échapper `<
      <Playground id="module-nom" html={`…code de départ…`} css={`…`} />
    </Exercise>
    ```
+
+   Deux types d'exercice : `kind="guided"` (défaut : consigne pas à pas, code de départ) et `kind="autonomous"` (énoncé, résultat attendu et critères, sans étapes détaillées ni solution partielle). `hints={[…]}` ajoute des indices progressifs ; la solution se place dans le slot `solution`. Plusieurs solutions doivent passer : les critères portent sur le **résultat observable**, pas sur une écriture particulière.
 
 2. Dans `src/scripts/exercises.js`, ajouter ses critères dans `CHECKS["module/nom"]` : chaque critère a un `label` et une fonction `test(ctx)` qui inspecte l'aperçu (`ctx.$`, `ctx.$$`, `ctx.css(el, prop)`, `ctx.doc`). Ajouter `width: 400` pour tester le rendu à une largeur donnée (media queries).
 

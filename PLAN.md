@@ -35,17 +35,27 @@ src/
   components/              Exercise, Playground, Disclosure, Callout, CodeBlock, Quiz, Demo
   pages/index.astro        Accueil : parcours, modules, progression
   pages/pages/             Contenu des pages (URL /pages/<nom>.html)
-    internet-web.astro     M1 — Internet & Web (Amphi 1)
-    html.astro             M2 — HTML & DOM (Amphi 1 + TD2)
-    css-bases.astro        M3 — CSS : sélecteurs & apparence (Amphi 2 + TD3)
-    mise-en-page.astro     M4 — Box model, position, Flexbox, Grid (Amphi 3 + TD3)
-    bootstrap.astro        M5 — Bootstrap (Amphi 3)
-    responsive.astro       M6 — Responsive (Amphi 4)
-    accessibilite.astro    M7 — Accessibilité (Amphi 4)
-    seo.astro              M8 — SEO (Amphi 4)
+    internet-web.astro     Module 1 — Internet & Web (Amphi 1)
+    html.astro             Module 2 — HTML & DOM (Amphi 1 + TD2)
+    formulaires.astro      Module 3 — Formulaires (GET/POST, validation native)
+    css-bases.astro        Module 4 — CSS : sélecteurs, cascade, apparence (Amphi 2 + TD3)
+    mise-en-page.astro     Module 5 — Box model, position, Flexbox, Grid (Amphi 3 + TD3)
+    responsive.astro       Module 6 — Responsive (Amphi 4)
+    bootstrap.astro        Module 7 — Bootstrap 5.3 (Amphi 3)
+    accessibilite.astro    Module 8 — Accessibilité (Amphi 4)
+    seo.astro              Module 9 — SEO (Amphi 4)
+    debogage.astro         Complément : source/DOM, DevTools, validateurs, 3 exercices de diagnostic
+    conception.astro       Complément : besoin, persona, parcours, wireframe/maquette/prototype, test utilisateur
+    atelier-local.astro    Complément : exercice transversal dans l'éditeur local, sans correction automatique
+    exos-bonus.astro       Exercices bonus
+    bonnes-pratiques.astro Fiche de bonnes pratiques
     td.astro               Les TD pas à pas (TD1, TD2, TD3) + liens vers les exos
-    projet.astro           Consignes, architecture, checklist de rendu
-    ressources.astro       Outils, docs, mémo Emmet, glossaire
+    projet.astro           Consignes, exigences obligatoires/facultatives, livrables, critères, checklist
+    fiches.astro           Une fiche de révision imprimable par module
+    glossaire.astro        Termes et sigles, avec le module qui les enseigne
+    competences.astro      Grille d'auto-évaluation (compétences ↔ modules et exercices)
+    ressources.astro       Outils, documentation de référence, standards, mémo Emmet
+  data/modules.ts          Prérequis, objectifs, synthèse et références de chaque module (modules et fiches)
   styles/style.css         Design system (tokens, thème sombre), mise en page, composants
   scripts/main.js          Thème, menu mobile, sommaire, progression
   scripts/playground.js    Éditeur HTML/CSS live (iframe srcdoc)
@@ -58,7 +68,7 @@ supports/                  PDFs originaux (non versionnés)
 ## 4. Composants transverses
 
 - **Playground** `<div class="playground">` + `<template data-lang="html|css">` : onglets, édition, aperçu live, réinitialiser, ouvrir en plein écran.
-- **Exercice** `data-exercise="id"` : un playground + une liste de critères vérifiés sur le DOM de l'aperçu (`querySelector`, `getComputedStyle`). Bouton « Vérifier », solution dépliable.
+- **Exercice** `data-exercise="id"` (guidé ou autonome, indices progressifs facultatifs) : un playground + une liste de critères vérifiés sur le DOM de l'aperçu (`querySelector`, `getComputedStyle`). Bouton « Vérifier », solution dépliable.
 - **Quiz** `data-quiz` : questions en JSON inline, feedback immédiat et explication.
 - **Démo** `data-demo="nom"` : initialisée par `demos.js`.
 

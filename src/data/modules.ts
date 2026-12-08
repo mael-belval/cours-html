@@ -104,8 +104,8 @@ export const moduleInfo: Record<string, ModuleInfo> = {
     ],
     refs: [
       { label: "MDN — Les bases de CSS", href: `${MDN}/CSS` },
-      { label: "MDN — Cascade, spécificité et héritage", href: `${MDN}/CSS/CSS_cascade` },
-      { label: "MDN — Les sélecteurs CSS", href: `${MDN}/CSS/CSS_selectors` },
+      { label: "MDN — Cascade, spécificité et héritage", href: `${MDN}/CSS/Guides/Cascade` },
+      { label: "MDN — Les sélecteurs CSS", href: `${MDN}/CSS/Guides/Selectors` },
       { label: "Spécification CSS Cascade (W3C)", href: "https://www.w3.org/TR/css-cascade-4/" }
     ]
   },
@@ -126,9 +126,9 @@ export const moduleInfo: Record<string, ModuleInfo> = {
       "Des dimensions fixes en pixels cassent sur les écrans plus petits : préférer des mises en page <strong>flexibles</strong>."
     ],
     refs: [
-      { label: "MDN — Le modèle de boîte", href: `${MDN}/CSS/CSS_box_model/Introduction_to_the_CSS_box_model` },
-      { label: "MDN — Flexbox", href: `${MDN}/CSS/CSS_flexible_box_layout` },
-      { label: "MDN — CSS Grid", href: `${MDN}/CSS/CSS_grid_layout` },
+      { label: "MDN — Le modèle de boîte", href: `${MDN}/CSS/Guides/Box_model/Introduction` },
+      { label: "MDN — Flexbox", href: `${MDN}/CSS/Guides/Flexible_box_layout` },
+      { label: "MDN — CSS Grid", href: `${MDN}/CSS/Guides/Grid_layout` },
       { label: "Spécification Flexbox (W3C)", href: "https://www.w3.org/TR/css-flexbox-1/" }
     ]
   },
@@ -149,9 +149,9 @@ export const moduleInfo: Record<string, ModuleInfo> = {
       "Une mise en page à dimensions fixes provoque défilement horizontal et zones illisibles sur petit écran."
     ],
     refs: [
-      { label: "MDN — Le responsive design", href: `${MDN}/CSS/CSS_media_queries/Using_media_queries` },
-      { label: "MDN — Les unités CSS", href: `${MDN}/CSS/CSS_Values_and_Units` },
-      { label: "MDN — La balise meta viewport", href: `${MDN}/HTML/Viewport_meta_element` },
+      { label: "MDN — Le responsive design", href: `${MDN}/CSS/Guides/Media_queries/Using` },
+      { label: "MDN — Les unités CSS", href: `${MDN}/CSS/Guides/Values_and_units` },
+      { label: "MDN — La balise meta viewport", href: `${MDN}/HTML/Reference/Elements/meta/name/viewport` },
       { label: "Media Queries Level 4 (W3C)", href: "https://www.w3.org/TR/mediaqueries-4/" }
     ]
   },
