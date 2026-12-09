@@ -27,14 +27,17 @@
   //    ne peut tourner, donc aucun accès à localStorage ni à window.parent).
   //  - SANDBOX_TAB : aperçu ouvert dans un nouvel onglet. L'iframe est SANS `allow-same-origin` :
   //    origine opaque, aucun accès au stockage du site, et SANS `allow-scripts`.
+  //  - `allow-popups` seul (sans `allow-popups-to-escape-sandbox`) : un lien target="_blank" de
+  //    l'aperçu s'ouvre dans une fenêtre qui HÉRITE du bac à sable (pas de script, origine
+  //    opaque en onglet). Sans `escape`, la page ouverte ne retrouve jamais les droits du site.
   //  - CSP_META : défense en profondeur, interdit scripts, objets et envois de formulaire.
-  const SANDBOX_EMBED = "allow-same-origin allow-popups allow-popups-to-escape-sandbox";
-  const SANDBOX_TAB = "allow-popups allow-popups-to-escape-sandbox";
+  const SANDBOX_EMBED = "allow-same-origin allow-popups";
+  const SANDBOX_TAB = "allow-popups";
   //  - Exception documentée : `data-tab-scripts` (une seule démo, « source ou DOM ») autorise
   //    les scripts UNIQUEMENT dans l'onglet, en origine opaque (SANDBOX_TAB_SCRIPTS) : ils ne
   //    voient ni le stockage ni la page du site. L'aperçu intégré reste sans script.
-  const SANDBOX_TAB_SCRIPTS = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
-  const CSP_META = `<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">`;
+  const SANDBOX_TAB_SCRIPTS = "allow-scripts allow-popups";
+  const CSP_META = `<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'; frame-src 'none'">`;
 
   function escapeAttr(text) {
     return text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -251,6 +254,9 @@
     function render() {
       rendered = true;
       const c = code();
+      // Une iframe `loading=lazy` hors écran ne se charge jamais sous WebKit : dès qu'on rend, on la rend « eager »
+      // (sinon « Vérifier » ou « Ouvrir » attendraient indéfiniment l'événement load)
+      iframe.loading = "eager";
       iframe.srcdoc = buildDoc(c.html || "", c.css || "", root.dataset.head);
     }
     /** Rend l'aperçu s'il ne l'est pas encore ; la promesse se résout quand il est chargé. */

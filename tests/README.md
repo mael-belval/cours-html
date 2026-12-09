@@ -1,11 +1,11 @@
 # Tests automatisés
 
-Tests de bout en bout avec [Playwright](https://playwright.dev) (Chromium) sur le site **généré** (`dist/`), servi en local par `scripts/serve-dist.mjs` (port 4399, démarré par `playwright.config.js`). Le réseau extérieur est coupé pendant les tests (`offline()` dans `support/site.js`) : aucun test ne dépend d'Internet.
+Tests de bout en bout avec [Playwright](https://playwright.dev) (Chromium, Firefox, WebKit) sur le site **généré** (`dist/`), servi en local par `scripts/serve-dist.mjs` (port 4399, démarré par `playwright.config.js`). Le réseau extérieur est coupé pendant les tests (`offline()` dans `support/site.js`) : aucun test ne dépend d'Internet.
 
 ## Lancer
 
 ```bash
-npm run test:install   # une fois : installe Chromium
+npm run test:install   # une fois : installe Chromium, Firefox et WebKit
 npm test               # build + tous les tests
 npm run test:only      # sans reconstruire dist/
 npx playwright test tests/criteria.spec.js            # un seul fichier
@@ -37,7 +37,8 @@ npx playwright test --ui                              # mode interactif
 
 ## Limites connues
 
-- Un seul navigateur (Chromium). Firefox et WebKit ne sont pas exécutés.
+- Firefox n'a pas pu être lancé sur le poste de développement (Windows : `spawn UNKNOWN`) : il n'est validé que par la CI (Ubuntu). WebKit tourne en local ; sous charge, quelques tests d'exercices y sont instables (ils passent isolés ; la CI relance une fois).
+- Les iframes `loading=lazy` hors écran ne se chargent pas sous WebKit : les tests font défiler l'aperçu (`scrollIntoViewIfNeeded`) ou utilisent `fillPreview()` ; le site force `loading=eager` au rendu.
 - axe-core ne remplace ni un test au lecteur d'écran, ni un contrôle humain du zoom et de l'ordre de lecture.
 - Le message console « Blocked script execution » de l'exercice « source ou DOM » est attendu : c'est l'aperçu sans scripts qui le produit.
 - Pas de test visuel (comparaison de captures) : le rendu est vérifié par ses propriétés calculées, pas pixel par pixel.

@@ -102,7 +102,9 @@ npm audit
 - **Lighthouse** et **Nu Checker** non relancés : les chiffres de la première passe datent d'avant ces modifications.
 - **Lecteur d'écran** (NVDA, VoiceOver) : aucun test manuel. axe-core ne détecte qu'une partie des problèmes d'accessibilité.
 - **Zoom à 200 % et réduction de la fenêtre** : simulés par Playwright, pas essayés à la main sur un vrai poste.
-- **Navigateurs** : seul Chromium est testé.
+- **Navigateurs** : Chromium et WebKit exécutés en local ; Firefox ne se lance pas sur le poste de développement, il dépend de la CI.
+- **Sécurité des aperçus** : `allow-popups-to-escape-sandbox` supprimé ; les ressources distantes des aperçus (Bootstrap via jsDelivr, Google Fonts, picsum.photos) restent permises (CSP : `connect-src` et `frame-src` fermés) car l'exercice les exige ; risque limité à la divulgation de l'adresse IP à ces hébergeurs.
+- **Contrôles du 9 décembre** : liens internes 655 vérifiés, 0 erreur ; HTML 21 pages valides ; focus visible vérifié sur tous les éléments focalisables des 21 pages, deux thèmes.
 - **Styles** : `style.css` est découpé en fichiers thématiques, mais les styles ne sont pas déplacés dans les composants Astro et aucune règle inutilisée ou dupliquée n'a été supprimée (risque de régression visuelle sans test visuel).
 - **Classification des niveaux** (Fondamental / Complémentaire / Approfondissement) : proposition, à valider par l'équipe enseignante.
 - **Console** : le message « Blocked script execution » de l'exercice « source ou DOM » est attendu (aperçu sans scripts).

@@ -29,7 +29,11 @@ export function registerChecks(catalog) {
 }
 
 /** Vide l'attente : deux images d'animation, pour que mise en page et styles soient calculés. */
-const nextFrames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+// requestAnimationFrame est suspendu dans un onglet masqué ou non focalisé (WebKit) : un délai de secours évite le blocage.
+const nextFrames = () => new Promise((resolve) => {
+  const t = setTimeout(resolve, 250);
+  requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); resolve(); }));
+});
 
 /**
  * Rend un document dans une iframe masquée d'une largeur donnée (pour tester les media queries).

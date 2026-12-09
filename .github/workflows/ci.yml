@@ -22,8 +22,8 @@ jobs:
         run: npm run check:links
       - name: Validité du HTML généré
         run: npm run check:html
-      - name: Navigateur de test
-        run: npx playwright install --with-deps chromium
+      - name: Navigateurs de test (Chromium, Firefox, WebKit)
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Tests de bout en bout
         run: npm run test:only
       - name: Rapport Playwright

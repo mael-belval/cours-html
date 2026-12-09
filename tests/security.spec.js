@@ -1,6 +1,6 @@
 // P0 — Isolation des aperçus : le code saisi par l'étudiant ne doit jamais bénéficier des droits du site.
 import { test, expect } from "@playwright/test";
-import { open, offline, pageList } from "./support/site.js";
+import { open, offline, pageList, previewsMounted, fillPreview } from "./support/site.js";
 
 // Code « hostile » : tente de lire le stockage, de modifier ou de rediriger la page principale.
 const HOSTILE = `<h1 id="t">Aperçu</h1>
@@ -16,8 +16,7 @@ const HOSTILE = `<h1 id="t">Aperçu</h1>
 test("toutes les iframes de toutes les pages sont en bac à sable, sans scripts", async ({ page }) => {
   for (const name of pageList()) {
     await open(page, name);
-    // Laisse aux démos le temps de construire leurs iframes
-    await page.waitForTimeout(300);
+    await previewsMounted(page);
     const frames = await page.locator("iframe").evaluateAll((fs) => fs.map((f) => ({ sandbox: f.getAttribute("sandbox"), title: f.title })));
     for (const f of frames) {
       expect(f.sandbox, `iframe sans sandbox sur ${name}`).not.toBeNull();
@@ -34,8 +33,7 @@ test("toutes les iframes de toutes les pages sont en bac à sable, sans scripts"
 test("le code de l'aperçu intégré n'exécute aucun script et n'atteint ni la page ni le stockage", async ({ page }) => {
   await open(page, "html");
   const root = page.locator('[data-exercise="html/td2-exo1"]');
-  await root.locator("textarea").first().fill(HOSTILE);
-  await page.waitForTimeout(800);
+  await fillPreview(root, HOSTILE);
   expect(await page.evaluate(() => window.__pwned)).toBeUndefined();
   expect(await page.evaluate(() => localStorage.getItem("r102:pwned"))).toBeNull();
   expect(new URL(page.url()).pathname).toBe("/pages/html.html");
@@ -44,12 +42,16 @@ test("le code de l'aperçu intégré n'exécute aucun script et n'atteint ni la 
 test("liens, formulaires et redirections de l'aperçu ne font pas naviguer la page principale", async ({ page, context }) => {
   await open(page, "html");
   const root = page.locator('[data-exercise="html/td2-exo1"]');
-  await root.locator("textarea").first().fill(HOSTILE);
+  // Sans la redirection <meta refresh> (déjà couverte ailleurs) : elle ferait disparaître le contenu avant les clics
+  await root.locator("textarea").first().fill(HOSTILE.replace(/<meta[^>]*>/, ""));
+  // iframe en chargement paresseux : WebKit ne la charge que si elle est dans la fenêtre
+  await root.locator("iframe").scrollIntoViewIfNeeded();
   const frame = page.frameLocator('[data-exercise="html/td2-exo1"] iframe[title^="Aperçu"]');
   await frame.locator("#t").waitFor();
   await frame.locator("#top").click();
   await frame.locator("#send").click();
-  await page.waitForTimeout(500);
+  // Navigation éventuelle : on laisse la page se stabiliser sur un état observable (chargement terminé)
+  await page.waitForLoadState("load");
   expect(new URL(page.url()).pathname).toBe("/pages/html.html");
   // Un lien target=_blank s'ouvre dans un onglet sans relation avec la page (noopener)
   const popup = context.waitForEvent("page", { timeout: 3000 }).catch(() => null);
@@ -61,11 +63,40 @@ test("liens, formulaires et redirections de l'aperçu ne font pas naviguer la pa
   }
 });
 
+test("une fenêtre ouverte depuis un aperçu hérite du bac à sable : aucun script du site n'y tourne", async ({ page, context }) => {
+  await open(page, "html");
+  for (const mode of ["intégré", "onglet"]) {
+    const root = page.locator('[data-exercise="html/td2-exo1"]');
+    await root.locator("textarea").first().fill('<a id="p" href="/pages/td.html" target="_blank">popup</a>');
+    await root.locator("iframe").scrollIntoViewIfNeeded();
+    let frame = page.frameLocator('[data-exercise="html/td2-exo1"] iframe[title^="Aperçu"]');
+    let tab = null;
+    if (mode === "onglet") {
+      [tab] = await Promise.all([context.waitForEvent("page"), root.getByRole("button", { name: /Ouvrir/ }).click()]);
+      await tab.waitForLoadState();
+      frame = tab.frameLocator("iframe");
+    }
+    const [popup] = await Promise.all([context.waitForEvent("page"), frame.locator("#p").click()]);
+    await popup.waitForLoadState();
+    // Sans `allow-popups-to-escape-sandbox`, la fenêtre garde les restrictions : les scripts du site sont bloqués
+    expect(await popup.evaluate(() => typeof window.R102), `${mode} : scripts du site exécutés dans la fenêtre`).toBe("undefined");
+    // Onglet : origine opaque héritée ; intégré : même origine mais sans script, donc rien ne peut lire le stockage
+    if (mode === "onglet") expect(await popup.evaluate(() => { try { localStorage.getItem("x"); return "accessible"; } catch (e) { return e.name; } }), mode).toBe("SecurityError");
+    await popup.close();
+    if (tab) await tab.close();
+  }
+});
+
+test("aucune iframe d'aperçu ne porte allow-popups-to-escape-sandbox", async ({ page }) => {
+  await open(page, "html");
+  const flags = await page.locator("iframe").evaluateAll((fs) => fs.map((f) => f.getAttribute("sandbox") || ""));
+  for (const f of flags) expect(f.split(/\s+/)).not.toContain("allow-popups-to-escape-sandbox");
+});
+
 test("« Ouvrir » : l'onglet reçoit une enveloppe de confiance + iframe à origine opaque, sans scripts", async ({ page, context }) => {
   await open(page, "html");
   const root = page.locator('[data-exercise="html/td2-exo1"]');
-  await root.locator("textarea").first().fill(HOSTILE);
-  await page.waitForTimeout(500);
+  await fillPreview(root, HOSTILE);
   const [tab] = await Promise.all([context.waitForEvent("page"), root.getByRole("button", { name: /Ouvrir/ }).click()]);
   await tab.waitForLoadState();
   expect(tab.url()).toMatch(/^blob:/);
@@ -156,8 +187,7 @@ test("l'aperçu ne peut pas modifier la page principale : thème, titre et DOM r
   await open(page, "css-bases");
   const root = page.locator('[data-exercise="css/td3-exo1"]');
   const title = await page.title();
-  await root.locator("textarea").first().fill('<style>html,body{display:none}</style><script>document.title="pwn";parent.document.body.innerHTML=""</script><p>x</p>');
-  await page.waitForTimeout(600);
+  await fillPreview(root, '<style>html,body{display:none}</style><script>document.title="pwn";parent.document.body.innerHTML=""</script><p>x</p>');
   expect(await page.title()).toBe(title);
   await expect(page.locator("main h1, #contenu h1").first()).toBeVisible();
 });

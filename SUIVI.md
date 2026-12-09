@@ -33,7 +33,7 @@ Tests communs à tous les points : `npm run build` sans erreur ; validateur HTML
 
 # Fiabilisation technique et pédagogique (9 décembre 2026)
 
-Suivi de la demande « finaliser la fiabilité technique et pédagogique », par section de la demande (§1 à §11). **Aucun commit n'a encore été créé pour cette passe** : toutes les modifications sont dans l'arbre de travail ; la colonne « Commit » sera à compléter au moment de l'enregistrement. Contrôles détaillés : [AUDIT.md](AUDIT.md) ; tests : [tests/README.md](tests/README.md).
+Suivi de la demande « finaliser la fiabilité technique et pédagogique », par section de la demande (§1 à §11). Commits de cette passe : `c08a352` (fiabilisation) et `8cf80c7` (CI) ; passe suivante (sécurité des fenêtres ouvertes, multi-navigateurs, focus complet) : voir le commit « Sandbox sans escape… » du dépôt. Contrôles détaillés : [AUDIT.md](AUDIT.md) ; tests : [tests/README.md](tests/README.md).
 
 | § | Priorité | Description | Fichiers principaux | Tests | État |
 |---|---|---|---|---|---|
@@ -57,4 +57,5 @@ Suivi de la demande « finaliser la fiabilité technique et pédagogique », par
 - **Projet final** (proportionnalité de la charge), **grille d'auto-évaluation face aux objectifs**, **fiches centrées sur les fondamentaux** : relus, pas retravaillés en profondeur.
 - **Date de rendu du projet** : toujours `[date à renseigner après validation]`.
 - **Message console « Blocked script execution »** : attendu (aperçu sans scripts), pas un défaut.
-- **Firefox et WebKit** : non testés.
+- **Firefox et WebKit** : ajoutés à Playwright et à la CI ; WebKit validé en local, Firefox seulement par la CI.
+- **Fenêtres ouvertes depuis un aperçu** : `allow-popups-to-escape-sandbox` retiré (elles héritent du bac à sable) ; test dans `tests/security.spec.js`.

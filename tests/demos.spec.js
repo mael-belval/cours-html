@@ -68,7 +68,7 @@ test("une démo n'est jamais initialisée deux fois sur le même élément", asy
   await page.locator('[data-demo="serp"] .counter').first().waitFor();
   const before = await page.locator('[data-demo="serp"]').first().evaluate((e) => e.innerHTML.length);
   await page.evaluate(() => document.dispatchEvent(new Event("DOMContentLoaded")));
-  await page.waitForTimeout(300);
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const after = await page.locator('[data-demo="serp"]').first().evaluate((e) => e.innerHTML.length);
   expect(after).toBe(before);
 });

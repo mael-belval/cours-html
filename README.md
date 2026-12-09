@@ -10,7 +10,7 @@ Documents liés : [PLAN.md](PLAN.md) (plan et analyse des supports), [AUDIT.md](
 
 ## Prérequis
 
-Node.js **22.22 ou plus** (développé avec Node 24 et npm 11) et npm 9.6.5 ou plus. Les tests utilisent Chromium, installé par Playwright.
+Node.js **22.22 ou plus** (développé avec Node 24 et npm 11) et npm 9.6.5 ou plus. Les tests utilisent Chromium, Firefox et WebKit, installés par Playwright.
 
 ## Commandes
 
@@ -20,7 +20,7 @@ npm run dev          # http://localhost:4321, rechargement à chaud
 npm run build        # génère dist/
 npm run preview      # sert dist/
 
-npm run test:install # une fois : télécharge Chromium pour Playwright
+npm run test:install # une fois : télécharge Chromium, Firefox et WebKit pour Playwright
 npm test             # build puis tests de bout en bout
 npm run test:only    # tests seuls (dist/ déjà construit)
 npm run check:links  # liens internes et ancres de dist/
@@ -130,7 +130,7 @@ Documents liés : [PLAN.md](PLAN.md) (plan et analyse des supports), [AUDIT.md](
 
 ## Prérequis
 
-Node.js **22.22 ou plus** (développé avec Node 24 et npm 11) et npm 9.6.5 ou plus. Les tests utilisent Chromium, installé par Playwright.
+Node.js **22.22 ou plus** (développé avec Node 24 et npm 11) et npm 9.6.5 ou plus. Les tests utilisent Chromium, Firefox et WebKit, installés par Playwright.
 
 ## Commandes
 
@@ -140,7 +140,7 @@ npm run dev          # http://localhost:4321, rechargement à chaud
 npm run build        # génère dist/
 npm run preview      # sert dist/
 
-npm run test:install # une fois : télécharge Chromium pour Playwright
+npm run test:install # une fois : télécharge Chromium, Firefox et WebKit pour Playwright
 npm test             # build puis tests de bout en bout
 npm run test:only    # tests seuls (dist/ déjà construit)
 npm run check:links  # liens internes et ancres de dist/

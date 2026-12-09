@@ -94,3 +94,20 @@ export function criterion(r, startsWith) {
   if (!c) throw new Error(`Critère introuvable : « ${startsWith} »\nCritères : ${r.map((x) => x.label).join(" | ")}`);
   return c.pass;
 }
+
+/** Attend que les démos aient monté tous leurs éditeurs (une iframe d'aperçu par éditeur). */
+export const previewsMounted = (page) =>
+  page.waitForFunction(() => [...document.querySelectorAll("[data-playground]")].every((p) => p.querySelector("iframe")));
+
+/** Remplit le premier éditeur d'un exercice puis attend que l'aperçu affiche ce code (au lieu d'une temporisation fixe). */
+export async function fillPreview(root, code) {
+  await root.locator("textarea").first().fill(code);
+  const snippet = code.slice(0, 24);
+  await root.locator("iframe").first().evaluate(
+    (f, snip) => new Promise((resolve) => {
+      const ok = () => f.srcdoc.includes(snip) && f.contentDocument && f.contentDocument.readyState === "complete" && f.contentDocument.body && f.contentDocument.body.innerHTML.length > 0;
+      const t = setInterval(() => { if (ok()) { clearInterval(t); resolve(); } }, 25);
+    }),
+    snippet
+  );
+}

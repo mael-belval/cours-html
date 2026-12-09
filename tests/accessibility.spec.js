@@ -2,7 +2,7 @@
 // Ces contrôles complètent (sans les remplacer) les audits Lighthouse et les vérifications manuelles décrits dans AUDIT.md.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { open, pageList } from "./support/site.js";
+import { open, pageList, previewsMounted } from "./support/site.js";
 
 const pages = ["index", ...pageList()];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -26,7 +26,7 @@ for (const name of pages) {
 test("noms accessibles : boutons, liens et iframes", async ({ page }) => {
   for (const name of pages) {
     await open(page, name);
-    await page.waitForTimeout(250);
+    await previewsMounted(page);
     const bad = await page.evaluate(() => {
       const out = [];
       const nameOf = (el) => (el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") && document.getElementById(el.getAttribute("aria-labelledby").split(" ")[0])?.textContent || el.textContent || el.title || "").trim();
@@ -83,7 +83,7 @@ test("mouvement réduit : aucune animation en cours quand prefers-reduced-motion
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const name of ["index", "html", "css-bases"]) {
     await open(page, name);
-    await page.waitForTimeout(600);
+    await page.evaluate(() => document.fonts.ready);
     const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect && a.effect.getComputedTiming().iterations === Infinity).length);
     expect(running, `${name} : animations infinies`).toBe(0);
   }
@@ -155,23 +155,38 @@ test("menu mobile : s'ouvre au clavier, Échap le referme et rend le focus au bo
   await expect(toggle).toBeFocused();
 });
 
+// Parcourt TOUS les éléments focalisables au clavier (pas seulement les premiers) de chaque page et vérifie que
+// le focus change l'apparence de l'élément (contour, ombre, bordure ou fond), sans exemption par type d'élément.
 for (const theme of ["light", "dark"]) {
-  test(`focus visible (${theme}) : chaque élément atteint au clavier montre un indicateur`, async ({ page }) => {
-    await open(page, "formulaires");
-    await setTheme(page, theme);
-    await page.evaluate(() => window.scrollTo(0, 0));
+  test(`focus visible (${theme}) : tous les éléments atteints au clavier, sur toutes les pages, montrent un indicateur`, async ({ page }) => {
+    test.setTimeout(240_000);
     const missing = [];
-    for (let i = 0; i < 40; i++) {
-      await page.keyboard.press("Tab");
-      const r = await page.evaluate(() => {
-        const el = document.activeElement;
-        if (!el || el === document.body) return null;
-        const s = getComputedStyle(el);
-        const outline = s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0;
-        const shadow = s.boxShadow !== "none";
-        return { tag: el.tagName + (el.className ? "." + String(el.className).split(" ")[0] : ""), ok: outline || shadow || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.tagName === "INPUT" };
-      });
-      if (r && !r.ok) missing.push(r.tag);
+    for (const name of pages) {
+      await open(page, name);
+      await setTheme(page, theme);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const seen = new Set();
+      for (let i = 0; i < 700; i++) {
+        await page.keyboard.press("Tab");
+        const r = await page.evaluate(() => {
+          const el = document.activeElement;
+          if (!el || el === document.body || el.tagName === "IFRAME") return { skip: true };
+          const props = (e) => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor, s.textDecorationLine, s.color].join("|"); };
+          const key = el.tagName + "#" + el.id + "." + String(el.className) + "@" + Math.round(el.getBoundingClientRect().top + scrollY);
+          const focused = props(el);
+          const s = getComputedStyle(el);
+          const outline = s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0;
+          el.blur();
+          const plain = props(el);
+          el.focus({ focusVisible: true });
+          return { key, tag: el.tagName + (el.className ? "." + String(el.className).split(" ")[0] : ""), ok: outline || focused !== plain };
+        });
+        if (r.skip) continue;
+        if (seen.has(r.key)) break;
+        seen.add(r.key);
+        if (!r.ok) missing.push(`${name} : ${r.tag}`);
+      }
+      expect(seen.size, `${name} : aucun élément focalisable parcouru`).toBeGreaterThan(0);
     }
     expect(missing).toEqual([]);
   });

@@ -17,7 +17,11 @@ export default defineConfig({
     // Les aperçus d'exercices chargent parfois des images distantes : le réseau extérieur est coupé (voir tests/support/site.js)
     locale: "fr-FR"
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } }
+  ],
   // Sert le site GÉNÉRÉ (dist/) : `npm run build` doit avoir été exécuté (c'est le cas avec `npm test`)
   webServer: {
     command: `node scripts/serve-dist.mjs ${PORT}`,
