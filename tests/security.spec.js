@@ -63,29 +63,28 @@ test("liens, formulaires et redirections de l'aperçu ne font pas naviguer la pa
   }
 });
 
-test("une fenêtre ouverte depuis un aperçu hérite du bac à sable : aucun script du site n'y tourne", async ({ page, context }) => {
-  await open(page, "html");
-  for (const mode of ["intégré", "onglet"]) {
+for (const mode of ["intégré", "onglet"]) {
+  test(`une fenêtre ouverte depuis l'aperçu ${mode} hérite du bac à sable : aucun script du site n'y tourne`, async ({ page, context }) => {
+    await open(page, "html");
     const root = page.locator('[data-exercise="html/td2-exo1"]');
-    await root.locator("textarea").first().fill('<a id="p" href="/pages/td.html" target="_blank">popup</a>');
-    await root.locator("iframe").scrollIntoViewIfNeeded();
-    let frame = page.frameLocator('[data-exercise="html/td2-exo1"] iframe[title^="Aperçu"]');
+    await fillPreview(root, '<a id="p" href="/pages/td.html" target="_blank">popup</a>');
     let tab = null;
+    let frame = page.frameLocator('[data-exercise="html/td2-exo1"] iframe[title^="Aperçu"]');
     if (mode === "onglet") {
       [tab] = await Promise.all([context.waitForEvent("page"), root.getByRole("button", { name: /Ouvrir/ }).click()]);
       await tab.waitForLoadState();
       frame = tab.frameLocator("iframe");
     }
-    const [popup] = await Promise.all([context.waitForEvent("page"), frame.locator("#p").click()]);
+    const [popup] = await Promise.all([context.waitForEvent("page", { timeout: 15_000 }), frame.locator("#p").click()]);
     await popup.waitForLoadState();
     // Sans `allow-popups-to-escape-sandbox`, la fenêtre garde les restrictions : les scripts du site sont bloqués
-    expect(await popup.evaluate(() => typeof window.R102), `${mode} : scripts du site exécutés dans la fenêtre`).toBe("undefined");
+    expect(await popup.evaluate(() => typeof window.R102), "scripts du site exécutés dans la fenêtre").toBe("undefined");
     // Onglet : origine opaque héritée ; intégré : même origine mais sans script, donc rien ne peut lire le stockage
-    if (mode === "onglet") expect(await popup.evaluate(() => { try { localStorage.getItem("x"); return "accessible"; } catch (e) { return e.name; } }), mode).toBe("SecurityError");
+    if (mode === "onglet") expect(await popup.evaluate(() => { try { localStorage.getItem("x"); return "accessible"; } catch (e) { return e.name; } })).toBe("SecurityError");
     await popup.close();
     if (tab) await tab.close();
-  }
-});
+  });
+}
 
 test("aucune iframe d'aperçu ne porte allow-popups-to-escape-sandbox", async ({ page }) => {
   await open(page, "html");

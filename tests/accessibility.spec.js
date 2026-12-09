@@ -135,6 +135,8 @@ test("indices et correction : boutons accessibles au clavier, état annoncé", a
   // Résultats d'exercice : région de statut + texte « Validé / Non validé » (pas seulement la couleur)
   await ex.getByRole("button", { name: "Vérifier" }).click();
   await expect(ex.locator('[role="status"]')).toHaveCount(1);
+  // La vérification est asynchrone : attendre le premier résultat avant de lire tous les états
+  await expect(ex.locator(".exercise__checks li > .visually-hidden").first()).toHaveText(/^(Validé|Non validé)/);
   const states = await ex.locator(".exercise__checks li > .visually-hidden").allTextContents();
   expect(states.length).toBeGreaterThan(3);
   states.forEach((s) => expect(s).toMatch(/^(Validé|Non validé)/));

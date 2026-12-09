@@ -29,9 +29,10 @@ test("la réussite survit à l'actualisation et se reflète sur l'accueil et la 
   await expect(page.locator('[data-module-progress="html"]')).toContainText(/^1\/\d+ exercices? réussis?$/);
 });
 
-test("la réussite survit à la fermeture et à la réouverture du navigateur (contexte persistant)", async ({ browser }, testInfo) => {
+test("la réussite survit à la fermeture et à la réouverture du navigateur (contexte persistant)", async ({ browserName }, testInfo) => {
   const dir = testInfo.outputPath("profil");
-  const { chromium } = await import("@playwright/test");
+  const playwright = await import("@playwright/test");
+  const chromium = playwright[browserName]; // le navigateur du projet en cours (chromium, firefox ou webkit)
   let ctx = await chromium.launchPersistentContext(dir, { baseURL: testInfo.project.use.baseURL });
   let page = await ctx.newPage();
   await open(page, "html");
