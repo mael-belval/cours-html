@@ -7,8 +7,13 @@ on:
 
 jobs:
   verifier:
+    name: verifier (${{ matrix.browser }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,18 +24,20 @@ jobs:
       - name: Build
         run: npm run build
       - name: Liens internes et ancres
+        if: matrix.browser == 'chromium'
         run: npm run check:links
       - name: Validité du HTML généré
+        if: matrix.browser == 'chromium'
         run: npm run check:html
-      - name: Navigateurs de test (Chromium, Firefox, WebKit)
-        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Navigateur de test
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Tests de bout en bout
-        run: npm run test:only
+        run: npm run test:only -- --project=${{ matrix.browser }}
       - name: Rapport Playwright
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.browser }}
           path: |
             playwright-report/
             test-results/
