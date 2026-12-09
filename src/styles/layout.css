@@ -43,6 +43,16 @@
 
 /* Bouton Inspecter : la signature du site (scripts/inspect.js) */
 .inspect-toggle[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+/* Lien GitHub : icône + « Star » sur grand écran, icône seule sur mobile (le nom accessible reste complet) */
+.gh-link { color: var(--text); text-decoration: none; }
+/* À 320 px la place manque : le lien reste dans le pied de page */
+@media (max-width: 24rem) { .gh-link { display: none; } }
+.icon--fill { fill: currentColor; stroke: none; }
+@media (max-width: 44rem) {
+  .gh-link span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
 @media (max-width: 44rem) {
   .inspect-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
