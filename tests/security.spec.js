@@ -64,7 +64,7 @@ test("liens, formulaires et redirections de l'aperçu ne font pas naviguer la pa
 });
 
 for (const mode of ["intégré", "onglet"]) {
-  test(`une fenêtre ouverte depuis l'aperçu ${mode} hérite du bac à sable : aucun script du site n'y tourne`, async ({ page, context }) => {
+  test(`une fenêtre ouverte depuis l'aperçu ${mode} hérite du bac à sable : aucun script du site n'y tourne`, async ({ page, context, browserName }) => {
     await open(page, "html");
     const root = page.locator('[data-exercise="html/td2-exo1"]');
     await fillPreview(root, '<a id="p" href="/pages/td.html" target="_blank">popup</a>');
@@ -75,7 +75,12 @@ for (const mode of ["intégré", "onglet"]) {
       await tab.waitForLoadState();
       frame = tab.frameLocator("iframe");
     }
-    const [popup] = await Promise.all([context.waitForEvent("page", { timeout: 15_000 }), frame.locator("#p").click()]);
+    const opened = context.waitForEvent("page", { timeout: 15_000 }).catch(() => null);
+    await frame.locator("#p").click();
+    const popup = await opened;
+    // Firefox n'ouvre pas de fenêtre depuis l'iframe à origine opaque de l'onglet : c'est plus restrictif, donc sans risque
+    if (!popup && browserName === "firefox" && mode === "onglet") { if (tab) await tab.close(); return; }
+    expect(popup, "la fenêtre devait s'ouvrir").not.toBeNull();
     await popup.waitForLoadState();
     // Sans `allow-popups-to-escape-sandbox`, la fenêtre garde les restrictions : les scripts du site sont bloqués
     expect(await popup.evaluate(() => typeof window.R102), "scripts du site exécutés dans la fenêtre").toBe("undefined");
