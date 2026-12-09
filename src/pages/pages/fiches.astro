@@ -16,7 +16,7 @@ import { moduleInfo } from '../../data/modules';
         <h3>Prérequis</h3>
         <ul>{info.prereqs.map((t) => <li set:html={t} />)}</ul>
         <h3>À la fin, être capable de</h3>
-        <ul>{info.objectives.map((t) => <li set:html={t.replace(/^Être capable de /, '')} />)}</ul>
+        <ul>{info.objectives.map((t) => { const r = t.replace(/^Être capable (?:de |d')/, ''); return <li set:html={r.charAt(0).toUpperCase() + r.slice(1)} />; })}</ul>
         <h3>L'essentiel</h3>
         <ul>{info.summary.map((t) => <li set:html={t} />)}</ul>
         <h3>Références</h3>

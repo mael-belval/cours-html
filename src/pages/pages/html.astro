@@ -52,7 +52,7 @@ import Quiz from '../../components/Quiz.astro';
             <tr><td>Liens et médias</td><td><code>&lt;a&gt;</code> <code>&lt;img&gt;</code> <code>&lt;video&gt;</code> <code>&lt;audio&gt;</code> <code>&lt;iframe&gt;</code></td></tr>
             <tr><td>Tableaux</td><td><code>&lt;table&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code></td></tr>
             <tr><td>Formulaires</td><td><code>&lt;form&gt;</code> <code>&lt;label&gt;</code> <code>&lt;input&gt;</code> <code>&lt;select&gt;</code> <code>&lt;textarea&gt;</code> <code>&lt;button&gt;</code></td></tr>
-            <tr><td>Texte à valeur particulière</td><td><code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;u&gt;</code> <code>&lt;mark&gt;</code> <code>&lt;code&gt;</code> — ni obsolètes ni décoratives : voir <a href="#texte-sens">ci-dessous</a></td></tr>
+            <tr><td>Texte à valeur particulière</td><td><code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;u&gt;</code> <code>&lt;mark&gt;</code> <code>&lt;code&gt;</code> — voir <a href="#texte-sens">ci-dessous</a></td></tr>
             <tr><td>Obsolètes (retirées du standard)</td><td><del><code>&lt;font&gt;</code> <code>&lt;center&gt;</code></del> — on utilise le CSS à la place</td></tr>
           </tbody>
         </table>
@@ -131,7 +131,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
 
       <h3 id="texte-sens">Importance, emphase et mise en forme : <code>strong</code>, <code>em</code>, <code>b</code>, <code>i</code>, <code>u</code></h3>
-      <p>Aucune de ces balises n'est obsolète : le standard HTML leur donne à toutes un <strong>sens précis</strong>. Il suffit de ne pas les choisir pour leur apparence par défaut (gras, italique, souligné), qui se règle en CSS.</p>
+      <p>Chacune de ces balises a un <strong>sens précis</strong> dans le standard HTML. On la choisit pour ce sens, pas pour son apparence par défaut (gras, italique, souligné), qui se règle en CSS.</p>
       <div class="table-wrap">
         <table>
           <caption class="visually-hidden">Sens des balises de texte</caption>
@@ -180,7 +180,7 @@ import Quiz from '../../components/Quiz.astro';
           </tbody>
         </table>
       </div>
-      <h4 id="reparation">Quand le navigateur corrige ton HTML</h4>
+      <h4 id="reparation">Quand le navigateur corrige un HTML invalide</h4>
       <p>Face à un HTML invalide, le navigateur ne s'arrête pas : il applique des règles de réparation normalisées. Voici un code source invalide, et le DOM qui en résulte :</p>
       <div class="two-col">
         <CodeBlock code={`<!-- Code source -->
@@ -198,7 +198,7 @@ import Quiz from '../../components/Quiz.astro';
 <div>Boîte</div>`} />
       </div>
       <p>Autre exemple : un fichier sans <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> ni <code>&lt;body&gt;</code> obtient quand même ces trois éléments dans le DOM. L'affichage « marche », mais le code source reste faux : le validateur du W3C, lui, analyse le <em>source</em> (voir <a href="debogage.html">Débogage et DevTools</a>).</p>
-      <Callout variant="tip" title="Dans ton navigateur">
+      <Callout variant="tip" title="Dans le navigateur">
         <p>Clic droit sur une page → <em>Inspecter</em>. L'onglet <em>Éléments</em> (<em>Inspecteur</em> sous Firefox) montre le DOM réel de la page. C'est l'outil n°1 pour comprendre pourquoi un style ne s'applique pas.</p>
       </Callout>
       <Callout variant="tip" title="Accessibilité dès maintenant">
@@ -380,11 +380,11 @@ caption { font-weight: bold; margin-bottom: 6px; }`} />
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `Où place-t-on la balise &lt;title&gt; ?`, options: [`Dans &lt;body&gt;, en haut de la page`, `Dans &lt;header&gt;`, `Dans &lt;head&gt;`], answer: "c", explain: `&lt;title&gt; est une information sur la page (onglet, favoris, résultats Google) : elle va dans &lt;head&gt;. Ne pas confondre &lt;head&gt; (métadonnées) et &lt;header&gt; (en-tête visible).` },
-  { question: `Quel code est correctement imbriqué ?`, options: [`<code>&lt;p&gt;&lt;em&gt;texte&lt;/p&gt;&lt;/em&gt;</code>`, `<code>&lt;p&gt;&lt;em&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`, `<code>&lt;em&gt;&lt;p&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`], answer: "b", explain: `La dernière balise ouverte est la première fermée.` },
-  { question: `À quoi sert l'attribut alt d'une image ?`, options: [`À décrire l'image pour ceux qui ne la voient pas`, `À afficher une bulle au survol`, `À indiquer l'auteur de l'image`], answer: "a", explain: `Le texte alternatif est lu par les lecteurs d'écran, affiché si l'image ne charge pas, et utilisé par les moteurs de recherche. La bulle au survol, c'est l'attribut title.` },
-  { question: `Combien de &lt;h1&gt; par page, idéalement ?`, options: [`Autant que de sections`, `Aucun : la taille d'un h1 est trop grande`, `Un seul`], answer: "c", explain: `Un seul &lt;h1&gt; est une recommandation de structuration (le titre principal de la page), pas une obligation du standard. La taille se règle en CSS, jamais en choisissant un niveau de titre.` },
-  { question: `Les balises <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code> et <code>&lt;u&gt;</code> sont-elles obsolètes ?`, options: [`Oui : elles ont été retirées du standard au profit du CSS`, `Non : elles existent toujours, avec un sens défini par le standard`, `Seule <code>&lt;u&gt;</code> est obsolète`], answer: "b", explain: `Ce sont <code>&lt;font&gt;</code> et <code>&lt;center&gt;</code> qui sont obsolètes. <code>b</code>, <code>i</code> et <code>u</code> restent valides, avec une sémantique précise (mot-clé, texte à part, annotation).` },
+  { question: `Où place-t-on la balise &lt;title&gt; ?`, options: [{ text: `Dans &lt;body&gt;, en haut de la page`, why: `Le <code>body</code> contient ce qui s'affiche dans la page ; le titre de l'onglet est une métadonnée.` }, { text: `Dans &lt;header&gt;`, why: `<code>header</code> est l'en-tête visible de la page, pas la zone des métadonnées.` }, { text: `Dans &lt;head&gt;`, why: `Correct : <code>head</code> regroupe les métadonnées (titre, encodage, feuilles de style).` }], answer: "c", explain: `&lt;title&gt; est une information sur la page (onglet, favoris, résultats Google) : elle va dans &lt;head&gt;. Ne pas confondre &lt;head&gt; (métadonnées) et &lt;header&gt; (en-tête visible).` },
+  { question: `Quel code est correctement imbriqué ?`, options: [{ text: `<code>&lt;p&gt;&lt;em&gt;texte&lt;/p&gt;&lt;/em&gt;</code>`, why: `Les balises se croisent : <code>em</code> est ouverte après <code>p</code> mais <code>p</code> est fermée avant elle.` }, { text: `<code>&lt;p&gt;&lt;em&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`, why: `Correct : la dernière balise ouverte (<code>em</code>) est fermée en premier.` }, { text: `<code>&lt;em&gt;&lt;p&gt;texte&lt;/em&gt;&lt;/p&gt;</code>`, why: `Un <code>p</code> ne peut pas être placé dans un <code>em</code>, et les fermetures se croisent.` }], answer: "b", explain: `La dernière balise ouverte est la première fermée.` },
+  { question: `À quoi sert l'attribut alt d'une image ?`, options: [{ text: `À décrire l'image pour ceux qui ne la voient pas`, why: `Correct : il décrit l'image à ceux qui ne la voient pas (lecteur d'écran, image non chargée).` }, { text: `À afficher une bulle au survol`, why: `Cette bulle est produite par l'attribut <code>title</code>, pas par <code>alt</code>.` }, { text: `À indiquer l'auteur de l'image`, why: `L'auteur se mentionne dans une légende ou les crédits, pas dans <code>alt</code>.` }], answer: "a", explain: `Le texte alternatif est lu par les lecteurs d'écran, affiché si l'image ne charge pas, et utilisé par les moteurs de recherche. La bulle au survol, c'est l'attribut title.` },
+  { question: `Combien de &lt;h1&gt; par page, idéalement ?`, options: [{ text: `Autant que de sections`, why: `Recommandation inverse : plusieurs <code>h1</code> brouillent le plan de la page, même si le standard ne l'interdit pas.` }, { text: `Aucun : la taille d'un h1 est trop grande`, why: `La taille d'un titre se règle en CSS ; le niveau exprime la structure, pas l'apparence.` }, { text: `Un seul`, why: `Correct : un <code>h1</code> pour le titre principal, c'est la recommandation de structuration.` }], answer: "c", explain: `Un seul &lt;h1&gt; est une recommandation de structuration (le titre principal de la page), pas une obligation du standard. La taille se règle en CSS, jamais en choisissant un niveau de titre.` },
+  { question: `Quelle balise convient pour un mot qui change le sens de la phrase : « Je n'ai <em>pas</em> dit ça » ?`, options: [{ text: `<code>&lt;em&gt;</code> : elle marque l'emphase`, why: `Correct : l'emphase modifie le sens de la phrase.` }, { text: `<code>&lt;i&gt;</code> : elle met le mot en italique`, why: `<code>i</code> désigne un texte « à part » (terme technique, mot étranger), pas une insistance.` }, { text: `<code>&lt;strong&gt;</code> : elle marque une forte importance`, why: `<code>strong</code> signale une importance ou une urgence, pas une emphase sur un mot.` }], answer: "a", explain: `<code>em</code> marque une emphase qui modifie le sens de la phrase. <code>i</code> désigne un texte « à part » (terme technique, mot étranger) et <code>strong</code> une forte importance ou une urgence ; ni l'un ni l'autre ne convient ici.` },
   { kind: "predict", question: `Le navigateur reçoit ce code source. Quel est le parent <em>direct</em> de l'élément <code>tr</code> dans le DOM ?`, code: `<table>
   <tr><td>Pomme</td></tr>
 </table>`,

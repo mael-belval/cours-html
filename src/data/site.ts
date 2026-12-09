@@ -180,7 +180,7 @@ export const pages: PageInfo[] = [
   {
     id: "atelier-local",
     title: "Atelier en local",
-    h1: "Atelier : un site dans ton éditeur",
+    h1: "Atelier : un site dans un éditeur local",
     headTitle: "Atelier en local — R1.02",
     complement: true,
     nav: "complements",

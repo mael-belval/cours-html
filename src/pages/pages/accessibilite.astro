@@ -140,19 +140,30 @@ import Quiz from '../../components/Quiz.astro';
   padding: 0.5em 1em;
 }`} />
         <Disclosure summary="Voir une solution">
-          <CodeBlock code={`<img class="info" src="…" alt="-20 % pour les inscrits">
-<img class="deco" src="…" alt="">
-<p class="aide">…</p>
+          <p>Onglet <em>HTML</em> :</p>
+          <CodeBlock code={`<h2>Inscription à la newsletter</h2>
+<img class="info" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='70'%3E%3Crect width='300' height='70' fill='%230f766e'/%3E%3Ctext x='150' y='44' font-size='24' font-family='Arial' fill='white' text-anchor='middle'%3E-20 %25 pour les inscrits%3C/text%3E%3C/svg%3E" alt="-20 % pour les inscrits">
+<img class="deco" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='6'%3E%3Crect width='300' height='6' fill='%23ccc'/%3E%3C/svg%3E" alt="">
+<p class="aide">Les champs marqués d'un astérisque sont obligatoires. Nous ne partagerons jamais votre adresse avec des tiers.</p>
 <form>
   <label for="nom">Nom *</label> <input type="text" id="nom">
   <label for="email">E-mail *</label> <input type="email" id="email">
   <button class="bouton">S'inscrire</button>
 </form>
-<p>Lire notre <a href="#">politique de confidentialité</a>.</p>
-
-/* CSS */
-.aide { color: #555; text-align: left; }
-.bouton { border: none; … }`} />
+<p>Lire notre <a href="#">politique de confidentialité</a>.</p>`} />
+          <p>Onglet <em>CSS</em> :</p>
+          <CodeBlock code={`.aide {
+  color: #555;
+  text-align: left;
+}
+.bouton {
+  background: #0f766e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.5em 1em;
+}`} />
         </Disclosure>
       </Exercise>
 
@@ -177,9 +188,9 @@ import Quiz from '../../components/Quiz.astro';
 
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `Une image purement décorative doit avoir…`, options: [`aucun attribut alt`, `un attribut alt vide : <code>alt=""</code>`, `<code>alt="image décorative"</code>`], answer: "b", explain: `alt="" indique au lecteur d'écran d'ignorer l'image. Sans attribut alt, il lirait souvent le nom du fichier.` },
-  { question: `Quel ratio de contraste minimum pour du texte courant (niveau AA) ?`, options: [`2:1`, `3:1`, `4,5:1`], answer: "c", explain: `4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,66 px en gras).` },
-  { question: `Le RGAA est…`, options: [`le référentiel français d'accessibilité, basé sur les WCAG`, `un logiciel de lecture d'écran`, `une norme européenne de sécurité`], answer: "a", explain: `Référentiel Général d'Amélioration de l'Accessibilité, obligatoire pour les services publics.` },
+  { question: `Une image purement décorative doit avoir…`, options: [{ text: `aucun attribut alt`, why: `Sans <code>alt</code>, le lecteur d'écran lit souvent le nom du fichier.` }, { text: `un attribut alt vide : <code>alt=""</code>`, why: `Correct : <code>alt=""</code> indique d'ignorer l'image.` }, { text: `<code>alt="image décorative"</code>`, why: `Le lecteur annoncerait « image décorative », information inutile.` }], answer: "b", explain: `alt="" indique au lecteur d'écran d'ignorer l'image. Sans attribut alt, il lirait souvent le nom du fichier.` },
+  { question: `Quel ratio de contraste minimum pour du texte courant (niveau AA) ?`, options: [{ text: `2:1`, why: `2:1 est inférieur au minimum du niveau AA.` }, { text: `3:1`, why: `3:1 ne vaut que pour le grand texte.` }, { text: `4,5:1`, why: `Correct : 4,5:1 pour le texte courant.` }], answer: "c", explain: `4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,66 px en gras).` },
+  { question: `Le RGAA est…`, options: [{ text: `le référentiel français d'accessibilité, basé sur les WCAG`, why: `Correct : référentiel français, basé sur les WCAG.` }, { text: `un logiciel de lecture d'écran`, why: `Un lecteur d'écran est un logiciel (NVDA, VoiceOver), pas un référentiel.` }, { text: `une norme européenne de sécurité`, why: `Le RGAA concerne l'accessibilité, pas la sécurité.` }], answer: "a", explain: `Référentiel Général d'Amélioration de l'Accessibilité, obligatoire pour les services publics.` },
   { kind: "predict", question: `Combien d'éléments de ce code reçoivent le focus quand on appuie sur <kbd>Tab</kbd> ?`, code: `<a href="/panier.html">Panier</a>
 <div class="btn" onclick="ajouter()">Ajouter</div>
 <button type="button">Acheter</button>`,
@@ -218,7 +229,7 @@ import Quiz from '../../components/Quiz.astro';
       { text: `<code>&lt;div role="button"&gt;×&lt;/div&gt;</code>`, why: `Un <code>div</code> n'est pas focusable au clavier sans autre ajout : mieux vaut le bouton natif.` },
       { text: `Rien : « × » se lit très bien`, why: `Selon le lecteur d'écran, le symbole est ignoré ou lu de façon imprévisible.` }
     ], answer: "a", explain: `Un bouton natif avec <code>aria-label</code> cumule la bonne balise et un nom explicite.` },
-  { question: `Pour une action « Ajouter au panier », on utilise…`, options: [`<code>&lt;div class="btn" onclick="…"&gt;</code>`, `<code>&lt;button&gt;</code>`, `<code>&lt;a href="#"&gt;</code>`], answer: "b", explain: `Une action = un bouton. Il est focusable, activable au clavier et annoncé comme « bouton » par les lecteurs d'écran, sans rien ajouter.` },
+  { question: `Pour une action « Ajouter au panier », on utilise…`, options: [{ text: `<code>&lt;div class="btn" onclick="…"&gt;</code>`, why: `Un <code>div</code> n'est pas focusable ni annoncé comme bouton sans ajouts.` }, { text: `<code>&lt;button&gt;</code>`, why: `Correct : <code>button</code> est focusable, activable au clavier et annoncé comme bouton.` }, { text: `<code>&lt;a href="#"&gt;</code>`, why: `Un lien sert à naviguer ; ici on déclenche une action.` }], answer: "b", explain: `Une action = un bouton. Il est focusable, activable au clavier et annoncé comme « bouton » par les lecteurs d'écran, sans rien ajouter.` },
 ]} />
 
       

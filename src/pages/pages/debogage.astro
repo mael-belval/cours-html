@@ -146,11 +146,17 @@ import Quiz from '../../components/Quiz.astro';
         <Fragment slot="solution">
           <p>Les règles <code>#panneau button</code> et <code>#panneau p</code> ont une spécificité de (1, 0, 1) ; les classes seules valent (0, 1, 0). Leurs déclarations gagnent donc, quel que soit l'ordre. Deux corrections possibles :</p>
           <CodeBlock code={`/* Solution 1 : aligner la spécificité */
-#panneau .danger { background: #b91c1c; }
-#panneau .alerte { color: #b91c1c; }
+#panneau button { background: #6b7280; color: white; padding: .5rem 1rem; border: 0; }
+#panneau p { color: #6b7280; }
 
-/* Solution 2 : abandonner les identifiants dans les règles de base */
-.panneau-bouton { … } /* ou simplement : button { … } et p { … } */`} />
+#panneau .danger { background: #b91c1c; }
+#panneau .alerte { color: #b91c1c; font-weight: bold; }`} />
+          <CodeBlock code={`/* Solution 2 : abandonner les identifiants dans les règles de base */
+button { background: #6b7280; color: white; padding: .5rem 1rem; border: 0; }
+p { color: #6b7280; }
+
+.danger { background: #b91c1c; }
+.alerte { color: #b91c1c; font-weight: bold; }`} />
         </Fragment>
       </Exercise>
 
@@ -184,7 +190,7 @@ code { overflow-wrap: anywhere; }`} />
 
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `Quel raccourci affiche le code source tel que le serveur l'a envoyé ?`, options: [`<kbd>Ctrl</kbd> + <kbd>U</kbd>`, `<kbd>F12</kbd>`, `<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd>`], answer: "a", explain: `<kbd>Ctrl</kbd> + <kbd>U</kbd> montre le fichier source ; <kbd>F12</kbd> ouvre les outils de développement (DOM) ; <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd> le mode appareil.` },
+  { question: `Quel raccourci affiche le code source tel que le serveur l'a envoyé ?`, options: [{ text: `<kbd>Ctrl</kbd> + <kbd>U</kbd>`, why: `Correct : <kbd>Ctrl</kbd> + <kbd>U</kbd> montre le fichier source reçu.` }, { text: `<kbd>F12</kbd>`, why: `<kbd>F12</kbd> ouvre les outils de développement et montre le DOM, pas le source.` }, { text: `<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd>`, why: `Ce raccourci active le mode appareil des outils de développement.` }], answer: "a", explain: `<kbd>Ctrl</kbd> + <kbd>U</kbd> montre le fichier source ; <kbd>F12</kbd> ouvre les outils de développement (DOM) ; <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd> le mode appareil.` },
   { kind: "predict", question: `Le fichier HTML contient seulement <code>&lt;div id="app"&gt;&lt;/div&gt;</code> et un script qui y ajoute un paragraphe au chargement. Que voit-on ?`,
     options: [
       { text: `Le paragraphe dans <kbd>Ctrl</kbd> + <kbd>U</kbd> et dans l'onglet Éléments`, why: `Le code source est le fichier d'origine : le paragraphe ajouté par le script n'y figure pas.` },

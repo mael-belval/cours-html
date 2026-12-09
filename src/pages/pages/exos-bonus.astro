@@ -10,7 +10,7 @@ import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="exos-bonus" description={"Exercices d'entraînement supplémentaires pour le cours R1.02 : formulaires, chemins relatifs, DevTools, Flexbox, Grid, Bootstrap, responsive. Ils se corrigent automatiquement."}>
   <Fragment slot="lead">Des exercices en plus, pour s'entraîner sur ce qui sera utile au projet. Ils ne sont pas obligatoires et se corrigent automatiquement, comme les autres.</Fragment>
-      <h2 id="methode">Ici, tu cherches par toi-même</h2>
+      <h2 id="methode">Ici, on cherche par soi-même</h2>
       <p>Dans ces exercices, la consigne dit <strong>ce qu'il faut obtenir</strong>, pas quelles balises ou quelles propriétés employer. C'est volontaire : dans le projet, personne ne te donnera la liste. Le réflexe à acquérir :</p>
       <ol>
         <li>Reformule le besoin avec des mots simples (« un champ où on ne peut taper qu'une adresse e-mail »).</li>
@@ -247,19 +247,25 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
 .badge-promo { background: #dc2626; color: #fff; padding: 0.25em 0.6em; border-radius: 99px; font-weight: bold; }
 .legende { margin: 0.5rem; }`} />
         <Disclosure summary="Voir une solution">
-          <CodeBlock code={`.vignette { position: relative; … }
-.badge-promo { position: absolute; top: 8px; right: 8px; … }`} />
+          <CodeBlock code={`.vignette { width: 240px; border: 1px solid #ccc; position: relative; }
+.visuel { height: 150px; background: #d1d5db; display: grid; place-items: center; }
+.badge-promo { background: #dc2626; color: #fff; padding: 0.25em 0.6em; border-radius: 99px; font-weight: bold; position: absolute; top: 8px; right: 8px; }
+.legende { margin: 0.5rem; }`} />
         </Disclosure>
       </Exercise>
 
       <h2 id="bootstrap-responsive">Bootstrap et responsive</h2>
 
-      <Exercise name="bonus/navbar" kind="autonomous" id="exo-navbar"><Fragment slot="title">Une navbar Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/navbar" kind="autonomous" id="exo-navbar" hints={[
+          `Cherche dans la documentation Bootstrap 5.3 la page « Navbar » : repère la classe qui replie le menu sous un breakpoint.`,
+          `Le bouton d'ouverture a besoin d'un nom accessible et d'une cible qui pointe vers l'identifiant du menu replié.`,
+          `Le lien de la page courante se signale par une classe et par un attribut destiné aux technologies d'assistance.`
+        ]}><Fragment slot="title">Une navbar Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Construis la barre de navigation de l'atelier : la marque « Atelier vélo », quatre liens (Accueil — page courante —, Réparation, Boutique, Contact) et un bouton « Prendre RDV ». Elle se replie en menu burger sous la largeur <code>md</code>. Le script de Bootstrap n'est pas chargé dans l'aperçu : le burger ne s'ouvrira pas ici, mais la structure est vérifiée.</p>
         <Callout variant="tip" title="À chercher">
           <p>La page <a href="https://getbootstrap.com/docs/5.3/components/navbar/">Navbar</a> de la documentation Bootstrap contient un exemple complet. Le but n'est pas de le copier tel quel, mais de comprendre quelles classes servent à quoi : que se passe-t-il si tu enlèves <code>navbar-expand-md</code> ?</p>
         </Callout>
-        <Playground id="bonus-navbar" height="14rem" stacked bootstrap html={`<!-- La navbar -->`} />
+        <Playground id="bonus-navbar" height="14rem" stacked bootstrap html={``} />
         <Disclosure summary="Voir une solution">
           <CodeBlock code={`<nav class="navbar navbar-expand-md bg-body-tertiary">
   <div class="container-fluid">
@@ -283,7 +289,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/grille-maison" kind="autonomous" id="exo-grille-maison"><Fragment slot="title">Réinventer la grille Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/grille-maison" kind="guided" id="exo-grille-maison"><Fragment slot="title">Réinventer la grille Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Bootstrap n'est que du CSS. Sans Bootstrap, fais se comporter ce HTML exactement comme avec ses classes : trois colonnes côte à côte, espacées, à partir de 768 px de large ; empilées en dessous. Il s'agit de définir toi-même <code>.row</code> et <code>.col-md-4</code>.</p>
         <Playground id="bonus-grille-maison" tabs={["css", "html"]} html={`<div class="container">
   <div class="row">
@@ -369,41 +375,50 @@ nav a { display: block; padding: 0.75em 1em; }
         </svg>
         <figcaption>Maquette à reproduire : sur téléphone, les trois cartes s'empilent.</figcaption>
       </figure>
-      <Exercise name="bonus/synthese" kind="autonomous" id="exo-synthese"><Fragment slot="title">La page de l'atelier <span class="section-kind section-kind--exo">Exercice</span></Fragment>
-        <p>Page HTML sémantique, un seul <code>h1</code>, un <code>title</code>, un bouton d'appel à l'action coloré, un texte du bandeau lisible, aucun attribut <code>style</code>. Le tout responsive. Utilise l'onglet <em>CSS</em> pour le style.</p>
+      <Exercise name="bonus/synthese" kind="autonomous" id="exo-synthese" hints={[
+          `Commence par le plan : quelles zones (en-tête, accroche, contenu, pied de page) et quelles balises sémantiques ?`,
+          `Écris d'abord le HTML complet, puis le CSS : le HTML seul doit déjà être lisible.`,
+          `Vérifie le contraste du texte du bandeau et du bouton avec l'outil de la démo du module Accessibilité.`
+        ]}><Fragment slot="title">La page de l'atelier <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+        <p>Page HTML sémantique, un seul <code>h1</code>, un <code>title</code>, un bouton d'appel à l'action coloré, un texte du bandeau lisible, aucun attribut <code>style</code>. Le tout responsive. Utilise l'onglet <em>CSS</em> pour le style. Aucun code de départ : écris le document complet.</p>
         <p>Pour que la vérification retrouve tes éléments, donne ces classes : <code>logo</code> (le nom de l'atelier, dans l'en-tête), <code>bandeau</code> (la zone d'accroche avec le <code>h1</code> et un paragraphe), <code>cta</code> (le bouton d'appel à l'action), <code>cartes</code> (le conteneur) et <code>carte</code> (chacune des trois cartes).</p>
-        <Playground id="bonus-synthese" html={`<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <title></title>
-  </head>
-  <body>
-    <!-- à toi -->
-  </body>
-</html>`} css={`/* à toi */`} />
+        <Playground id="bonus-synthese" html={``} css={``} />
         <Disclosure summary="Voir une solution">
-          <CodeBlock code={`<body>
+          <p>Onglet <em>HTML</em> :</p>
+          <CodeBlock code={`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier vélo</title>
+</head>
+<body>
   <header>
     <span class="logo">Atelier vélo</span>
     <nav><a href="#">Accueil</a> <a href="#">Services</a> <a href="#">Contact</a></nav>
   </header>
   <main>
     <section class="bandeau">
-      <h1>Atelier vélo</h1><p>Réparation et vente depuis 2008.</p>
+      <h1>Atelier vélo</h1>
+      <p>Réparation et vente depuis 2008.</p>
       <a class="cta" href="#">Prendre rendez-vous</a>
     </section>
     <section class="cartes">
-      <article class="carte">…</article> (×3)
+      <article class="carte"><h2>Réparation</h2><p>Toutes marques, devis gratuit.</p></article>
+      <article class="carte"><h2>Vente</h2><p>Vélos neufs et d'occasion.</p></article>
+      <article class="carte"><h2>Location</h2><p>À la journée ou à la semaine.</p></article>
     </section>
   </main>
-  <footer>…</footer>
+  <footer>
+    <p>Atelier vélo, 12 rue des Lilas</p>
+  </footer>
 </body>
-
-header { display: flex; justify-content: space-between; align-items: center; }
+</html>`} />
+          <p>Onglet <em>CSS</em> :</p>
+          <CodeBlock code={`header { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 1rem; }
 .bandeau { background: #1e3a8a; color: #fff; padding: 2rem 1rem; }
 .cta { display: inline-block; background: #f59e0b; color: #1f2937; padding: 0.6em 1.2em; border-radius: 6px; }
-.cartes { display: grid; gap: 1rem; }
+.cartes { display: grid; gap: 1rem; padding: 1rem; }
 @media (min-width: 768px) { .cartes { grid-template-columns: repeat(3, 1fr); } }`} />
         </Disclosure>
       </Exercise>

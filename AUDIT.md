@@ -16,6 +16,7 @@ Audit réalisé le 8 décembre 2026 sur le site généré (`dist/`, 21 pages). O
 | Lighthouse performance | 81 à 100 (plus bas : pages à nombreux éditeurs et démos) |
 | Liens internes et ancres | Aucun lien cassé dans le contenu (les « liens » détectés dans le code d'exemple sont des extraits à afficher) |
 | URL externes (90) | 9 adresses MDN obsolètes corrigées ; 403/406 = sites qui refusent les requêtes automatiques |
+| Navigation au clavier : aucun `tabindex` positif ; `:focus-visible` global (contour 3 px) ; seule exception, le titre du sommaire, couverte par `:focus-within` sur la ligne | Conforme (lecture du CSS et du DOM des 20 pages) |
 | Éditeurs de code : pas de piège clavier | Échap puis Tab, ou Maj + Tab, quitte l'éditeur ; aide affichée sous chaque éditeur |
 | Résultat des exercices sans la couleur seule | Texte masqué « Validé : » / « Non validé : » + icône + message d'état |
 | Quiz | Marqueurs textuels « Bonne réponse » / « Réponse incorrecte » |

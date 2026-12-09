@@ -43,15 +43,15 @@ const info = moduleInfo[id];
 
       {info && (
         <section class="module-intro" aria-label="Avant de commencer">
-          <div>
-            <h2 id="prerequis" class="module-intro__title">Prérequis</h2>
+          <details class="disclosure">
+            <summary>Prérequis</summary>
             <ul>{info.prereqs.map((t) => <li set:html={t} />)}</ul>
-          </div>
-          <div>
-            <h2 id="objectifs" class="module-intro__title">Objectifs du module</h2>
+          </details>
+          <details class="disclosure">
+            <summary>Objectifs du module</summary>
             <p class="module-intro__lead">À la fin du module, tu seras capable de :</p>
-            <ul>{info.objectives.map((t) => <li set:html={t.replace(/^Être capable de /, '')} />)}</ul>
-          </div>
+            <ul>{info.objectives.map((t) => { const r = t.replace(/^Être capable (?:de |d')/, ''); return <li set:html={r.charAt(0).toUpperCase() + r.slice(1)} />; })}</ul>
+          </details>
         </section>
       )}
 

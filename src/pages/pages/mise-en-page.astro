@@ -282,9 +282,9 @@ main {
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `<code>width: 200px; padding: 10px; border: 2px solid;</code> en content-box. Largeur occupée ?`, options: [`200 px`, `212 px`, `224 px`], answer: "c", explain: `200 + 2×10 + 2×2 = 224 px. En border-box, ce serait 200 px.` },
-  { question: `Dans un conteneur flex en <code>flex-direction: row</code>, quelle propriété centre verticalement ?`, options: [`<code>align-items: center</code>`, `<code>justify-content: center</code>`, `<code>vertical-align: middle</code>`], answer: "a", explain: `En row, l'axe principal est horizontal (justify-content) ; l'axe perpendiculaire est vertical (align-items).` },
-  { question: `Un élément en <code>position: absolute</code> se place par rapport…`, options: [`à sa position normale dans le flux`, `au premier ancêtre positionné (ou à la page)`, `à la fenêtre, même quand on défile`], answer: "b", explain: `La réponse A décrit relative, la C décrit fixed.` },
+  { question: `<code>width: 200px; padding: 10px; border: 2px solid;</code> en content-box. Largeur occupée ?`, options: [{ text: `200 px`, why: `C'est la largeur du contenu seul : le padding et la bordure s'y ajoutent en content-box.` }, { text: `212 px`, why: `Le calcul ne compte la bordure et le padding que d'un seul côté.` }, { text: `224 px`, why: `Correct : 200 + 2×10 + 2×2 = 224 px.` }], answer: "c", explain: `200 + 2×10 + 2×2 = 224 px. En border-box, ce serait 200 px.` },
+  { question: `Dans un conteneur flex en <code>flex-direction: row</code>, quelle propriété centre verticalement ?`, options: [{ text: `<code>align-items: center</code>`, why: `Correct : en <code>row</code>, l'axe perpendiculaire est vertical, géré par <code>align-items</code>.` }, { text: `<code>justify-content: center</code>`, why: `<code>justify-content</code> agit sur l'axe principal, ici horizontal.` }, { text: `<code>vertical-align: middle</code>`, why: `<code>vertical-align</code> ne s'applique pas aux éléments flex.` }], answer: "a", explain: `En row, l'axe principal est horizontal (justify-content) ; l'axe perpendiculaire est vertical (align-items).` },
+  { question: `Un élément en <code>position: absolute</code> se place par rapport…`, options: [{ text: `à sa position normale dans le flux`, why: `C'est le comportement de <code>relative</code> : décalage depuis sa place normale.` }, { text: `au premier ancêtre positionné (ou à la page)`, why: `Correct : le premier ancêtre positionné, sinon la page.` }, { text: `à la fenêtre, même quand on défile`, why: `C'est le comportement de <code>fixed</code>.` }], answer: "b", explain: `La réponse A décrit relative, la C décrit fixed.` },
   { kind: "predict", question: `Quelle largeur totale occupe cet élément à l'écran ?`, code: `.carte {
   box-sizing: border-box;
   width: 300px;
@@ -321,7 +321,7 @@ main {
       { text: `<code>float: left</code> sur chaque photo`, why: `Cela fonctionne mais exige du calcul et des corrections pour la dernière ligne ; Grid fait cela directement.` },
       { text: `Des éléments en <code>position: absolute</code>`, why: `Chaque photo devrait être placée à la main : aucune adaptation à la taille de l'écran.` }
     ], answer: "a", explain: `Grid pour les dispositions à deux dimensions ; Flexbox pour une ligne ou une colonne.` },
-  { question: `<code>grid-template-columns: 1fr 2fr</code> crée…`, options: [`2 colonnes de 1 px et 2 px`, `3 colonnes égales`, `2 colonnes, la seconde deux fois plus large`], answer: "c", explain: `fr = fraction de l'espace disponible : 1 part et 2 parts sur 3.` },
+  { question: `<code>grid-template-columns: 1fr 2fr</code> crée…`, options: [{ text: `2 colonnes de 1 px et 2 px`, why: `<code>fr</code> est une fraction de l'espace, pas des pixels.` }, { text: `3 colonnes égales`, why: `Deux valeurs créent deux colonnes, pas trois.` }, { text: `2 colonnes, la seconde deux fois plus large`, why: `Correct : deux colonnes, la seconde prenant 2 parts sur 3.` }], answer: "c", explain: `fr = fraction de l'espace disponible : 1 part et 2 parts sur 3.` },
 ]} />
 
       

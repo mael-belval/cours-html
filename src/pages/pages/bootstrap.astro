@@ -349,9 +349,9 @@ article a {
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `En combien de portions une .row Bootstrap est-elle découpée ?`, options: [`10`, `12`, `16`], answer: "b", explain: `12, car divisible par 2, 3, 4 et 6.` },
-  { question: `Sur un écran de 600 px, comment s'affichent trois .col-md-4 ?`, options: [`Côte à côte, un tiers chacune`, `Cachées`, `Empilées, pleine largeur`], answer: "c", explain: `md commence à 768 px. En dessous, aucune classe col ne s'applique : les colonnes prennent 100 %.` },
-  { question: `Dans quel ordre charger les feuilles de styles ?`, options: [`Bootstrap, puis la mienne`, `La mienne, puis Bootstrap`, `Peu importe`], answer: "a", explain: `À spécificité égale, la dernière règle gagne : ta feuille doit venir après pour pouvoir surcharger Bootstrap.` },
+  { question: `En combien de portions une .row Bootstrap est-elle découpée ?`, options: [{ text: `10`, why: `La grille de Bootstrap n'est pas découpée en 10.` }, { text: `12`, why: `Correct : 12, divisible par 2, 3, 4 et 6.` }, { text: `16`, why: `16 n'est pas le découpage retenu par Bootstrap.` }], answer: "b", explain: `12, car divisible par 2, 3, 4 et 6.` },
+  { question: `Sur un écran de 600 px, comment s'affichent trois .col-md-4 ?`, options: [{ text: `Côte à côte, un tiers chacune`, why: `En dessous de 768 px, <code>col-md-4</code> ne s'applique pas encore.` }, { text: `Côte à côte mais plus étroites`, why: `Les colonnes restent visibles : seule leur disposition change.` }, { text: `Empilées, pleine largeur`, why: `Correct : sous le breakpoint <code>md</code>, elles s'empilent à 100 %.` }], answer: "c", explain: `md commence à 768 px. En dessous, aucune classe col ne s'applique : les colonnes prennent 100 %.` },
+  { question: `Dans quel ordre charger les feuilles de styles ?`, options: [{ text: `Bootstrap, puis la mienne`, why: `Correct : à spécificité égale, la dernière règle gagne, donc ta feuille vient après.` }, { text: `La mienne, puis Bootstrap`, why: `Ta feuille serait écrasée par celle de Bootstrap à spécificité égale.` }, { text: `Peu importe`, why: `L'ordre compte : il détermine quelle règle l'emporte.` }], answer: "a", explain: `À spécificité égale, la dernière règle gagne : ta feuille doit venir après pour pouvoir surcharger Bootstrap.` },
   { kind: "predict", question: `Combien de cartes par ligne voit-on dans une fenêtre de 800 px de large ?`, code: `<div class="row">
   <div class="col-6 col-lg-3">A</div>
   <div class="col-6 col-lg-3">B</div>

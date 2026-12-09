@@ -369,6 +369,11 @@ button:hover {
   background-color: #333;
   color: white;
 }`} />
+          <p>Et dans le HTML, l'attribut <code>disabled</code> est supprimé :</p>
+          <CodeBlock code={`<header class="entete">
+  <h1 id="titre">Mon site</h1>
+  <button>Connexion</button>
+</header>`} />
         </Disclosure>
       </Exercise>
 
@@ -583,10 +588,10 @@ body   { background: var(--couleur-fond); }`} />
       </Callout>
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `Quel sélecteur cible l'élément &lt;div id="menu"&gt; ?`, options: [`<code>.menu</code>`, `<code>#menu</code>`, `<code>menu</code>`], answer: "b", explain: `# pour un id, . pour une classe, rien pour un nom de balise.` },
-  { question: `<code>nav &gt; a</code> cible…`, options: [`tous les liens situés dans nav, à n'importe quelle profondeur`, `le lien placé juste après nav`, `les liens enfants directs de nav`], answer: "c", explain: `&gt; = enfant direct. Un simple espace (nav a) = descendant à n'importe quelle profondeur. + = frère immédiatement suivant.` },
-  { question: `<code>#C3C</code> équivaut à…`, options: [`<code>#CC33CC</code>`, `<code>#C3C000</code>`, `<code>#C3CC3C</code>`], answer: "a", explain: `En notation courte, chaque chiffre est doublé : C→CC, 3→33, C→CC.` },
-  { question: `Quelle est la méthode recommandée pour lier du CSS ?`, options: [`L'attribut style sur chaque balise`, `Un fichier .css lié par &lt;link&gt; dans le &lt;head&gt;`, `Une balise &lt;style&gt; dans le &lt;body&gt;`], answer: "b", explain: `Un fichier séparé est partagé par toutes les pages et mis en cache par le navigateur.` },
+  { question: `Quel sélecteur cible l'élément &lt;div id="menu"&gt; ?`, options: [{ text: `<code>.menu</code>`, why: `<code>.menu</code> cible une classe, pas un identifiant.` }, { text: `<code>#menu</code>`, why: `Correct : <code>#</code> désigne un <code>id</code>.` }, { text: `<code>menu</code>`, why: `<code>menu</code> sélectionnerait des balises <code>&lt;menu&gt;</code>.` }], answer: "b", explain: `# pour un id, . pour une classe, rien pour un nom de balise.` },
+  { question: `<code>nav &gt; a</code> cible…`, options: [{ text: `tous les liens situés dans nav, à n'importe quelle profondeur`, why: `C'est la description du sélecteur avec un espace (descendant), pas de <code>&gt;</code>.` }, { text: `le lien placé juste après nav`, why: `Le frère suivant s'écrit avec <code>+</code>.` }, { text: `les liens enfants directs de nav`, why: `Correct : <code>&gt;</code> désigne un enfant direct.` }], answer: "c", explain: `&gt; = enfant direct. Un simple espace (nav a) = descendant à n'importe quelle profondeur. + = frère immédiatement suivant.` },
+  { question: `<code>#C3C</code> équivaut à…`, options: [{ text: `<code>#CC33CC</code>`, why: `Correct : chaque chiffre est doublé (C→CC, 3→33, C→CC).` }, { text: `<code>#C3C000</code>`, why: `Ajouter des zéros ne correspond pas à la notation courte.` }, { text: `<code>#C3CC3C</code>`, why: `Les chiffres ne sont pas répétés dans cet ordre : chacun est doublé sur place.` }], answer: "a", explain: `En notation courte, chaque chiffre est doublé : C→CC, 3→33, C→CC.` },
+  { question: `Quelle est la méthode recommandée pour lier du CSS ?`, options: [{ text: `L'attribut style sur chaque balise`, why: `Le style dans chaque balise est difficile à maintenir et ne se partage pas entre pages.` }, { text: `Un fichier .css lié par &lt;link&gt; dans le &lt;head&gt;`, why: `Correct : un fichier partagé par toutes les pages, mis en cache par le navigateur.` }, { text: `Une balise &lt;style&gt; dans le &lt;body&gt;`, why: `Une balise <code>style</code> reste propre à une page et n'a pas sa place dans le <code>body</code>.` }], answer: "b", explain: `Un fichier séparé est partagé par toutes les pages et mis en cache par le navigateur.` },
   { kind: "predict", question: `De quelle couleur est le texte du paragraphe, et a-t-il une bordure ?`, code: `<div class="boite"><p>Bonjour</p></div>
 
 .boite { color: red; border: 1px solid black; }`,

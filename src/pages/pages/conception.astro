@@ -253,7 +253,7 @@ input { width: 16rem; }
 
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `Qu'est-ce qu'un persona ?`, options: [`Un utilisateur type fictif, construit à partir d'observations`, `Un compte de test créé dans la base de données`, `Le portrait du développeur dans la page « À propos »`], answer: "a", explain: `Un persona rend les besoins concrets : on conçoit pour une personne précise plutôt que pour « tout le monde ».` },
+  { question: `Qu'est-ce qu'un persona ?`, options: [{ text: `Un utilisateur type fictif, construit à partir d'observations`, why: `Correct : un utilisateur type fictif, construit à partir d'observations.` }, { text: `Un compte de test créé dans la base de données`, why: `Un compte de test est un outil technique, sans lien avec les besoins des utilisateurs.` }, { text: `Le portrait du développeur dans la page « À propos »`, why: `Le portrait de l'équipe est une page de contenu, pas un outil de conception.` }], answer: "a", explain: `Un persona rend les besoins concrets : on conçoit pour une personne précise plutôt que pour « tout le monde ».` },
   { kind: "choose", question: `Parmi ces phrases, laquelle exprime un <em>besoin utilisateur</em> et non une solution technique ?`,
     options: [
       { text: `« Ajouter un carrousel en page d'accueil. »`, why: `C'est une solution : un carrousel n'est qu'une des façons possibles de répondre à un besoin.` },

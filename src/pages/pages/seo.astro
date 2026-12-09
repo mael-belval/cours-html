@@ -150,8 +150,8 @@ import Quiz from '../../components/Quiz.astro';
 
       <h2 id="quiz">Quiz</h2>
       <Quiz questions={[
-  { question: `À quoi sert le fichier robots.txt ?`, options: [`À lister toutes les pages du site`, `À bloquer les pirates`, `À indiquer aux robots ce qu'ils peuvent explorer`], answer: "c", explain: `La liste des pages, c'est le sitemap. Et robots.txt n'est pas une protection : c'est une consigne que les robots honnêtes respectent.` },
-  { question: `Quel élément est le plus souvent affiché comme titre cliquable dans Google ?`, options: [`Le contenu de &lt;title&gt;`, `Le premier &lt;h2&gt;`, `Le nom du fichier`], answer: "a", explain: `D'où l'importance d'un title unique et descriptif sur chaque page.` },
+  { question: `À quoi sert le fichier robots.txt ?`, options: [{ text: `À lister toutes les pages du site`, why: `Lister les pages est le rôle du sitemap.` }, { text: `À empêcher l'accès aux pages privées`, why: `Ce n'est pas une protection : c'est une consigne que les robots respectueux suivent.` }, { text: `À indiquer aux robots ce qu'ils peuvent explorer`, why: `Correct : il indique aux robots ce qu'ils peuvent explorer.` }], answer: "c", explain: `La liste des pages, c'est le sitemap. Et robots.txt n'est pas une protection : c'est une consigne que les robots honnêtes respectent.` },
+  { question: `Quel élément est le plus souvent affiché comme titre cliquable dans Google ?`, options: [{ text: `Le contenu de &lt;title&gt;`, why: `Correct : le contenu de <code>title</code> sert de titre cliquable.` }, { text: `Le premier &lt;h2&gt;`, why: `Un <code>h2</code> n'est pas utilisé en priorité comme titre de résultat.` }, { text: `Le nom du fichier`, why: `Le nom du fichier n'est pas affiché comme titre.` }], answer: "a", explain: `D'où l'importance d'un title unique et descriptif sur chaque page.` },
   { kind: "predict", question: `Que garantit ce fichier <code>robots.txt</code> ?`, code: `User-agent: *
 Disallow: /prive/`,
     options: [
@@ -188,7 +188,7 @@ Disallow: /prive/`,
       { text: `Elle est douteuse : la technique rend le site explorable et compréhensible, sans garantir une position`, why: `Correct : c'est une condition nécessaire, pas suffisante.` },
       { text: `Elle est sans objet : la technique n'a aucune influence sur le référencement`, why: `La technique compte : sans elle, certaines pages ne seraient ni explorées ni comprises.` }
     ], answer: "b", explain: `Le positionnement n'est jamais garanti, car il dépend de facteurs que le site ne contrôle pas entièrement.` },
-  { question: `Accessibilité et SEO…`, options: [`sont sans rapport`, `se renforcent mutuellement`, `s'opposent : il faut choisir`], answer: "b", explain: `Sémantique, textes alternatifs, titres hiérarchisés, liens explicites : les mêmes pratiques servent les deux.` },
+  { question: `Accessibilité et SEO…`, options: [{ text: `sont sans rapport`, why: `Ils partagent beaucoup de pratiques (sémantique, textes alternatifs).` }, { text: `se renforcent mutuellement`, why: `Correct : les mêmes pratiques servent les deux.` }, { text: `s'opposent : il faut choisir`, why: `Elles ne s'opposent pas : un site accessible est généralement mieux compris des moteurs.` }], answer: "b", explain: `Sémantique, textes alternatifs, titres hiérarchisés, liens explicites : les mêmes pratiques servent les deux.` },
 ]} />
 
       

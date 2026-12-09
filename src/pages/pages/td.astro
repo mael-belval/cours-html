@@ -51,8 +51,8 @@ import Disclosure from '../../components/Disclosure.astro';
       <p>Avant de dessiner, écris en quelques lignes <strong>qui</strong> utilisera le site, <strong>ce qu'il veut y faire</strong> et dans quelle situation (un persona et un scénario). Le besoin n'est pas une solution technique : « le visiteur veut trouver les horaires », pas « ajouter un carrousel ». Méthode détaillée : <a href="conception.html#besoin">Concevoir une interface</a>.</p>
 
       <h3>4. Réaliser la maquette (1 h)</h3>
-      <p>Une maquette est une représentation visuelle précise du site : zones de contenu, design global (couleurs, logo, visuels), fonctionnalités. Elle sert à se faire une idée précise, à gagner du temps (moins de changements pendant le développement) et à réfléchir au parcours utilisateur.</p>
-      <p>Elle se compose d'éléments simples : rectangles, ronds, lignes. Par exemple :</p>
+      <p>Une maquette sert à se faire une idée précise du site, à gagner du temps (moins de changements pendant le développement) et à réfléchir au parcours utilisateur. Le niveau de détail est <strong>à ta main</strong> : commence par un <em>wireframe</em> (zones de contenu et fonctionnalités), puis, si tu le souhaites, enrichis-le jusqu'à une maquette plus aboutie. La différence entre les deux est expliquée dans <a href="conception.html">Concevoir une interface</a>.</p>
+      <p><strong>Étape de départ : le wireframe.</strong> Il se compose d'éléments simples (rectangles, ronds, lignes). Par exemple :</p>
       <div class="wireframe" aria-label="Exemple de maquette fil de fer" role="img">
         <div>LOGO</div>
         <div class="wf-nav">NAVBAR</div>
@@ -62,7 +62,14 @@ import Disclosure from '../../components/Disclosure.astro';
         <div class="wf-full wf-grey">ACTUS (div)</div>
         <div class="wf-full wf-nav">FOOTER</div>
       </div>
-      <p>Charte graphique de l'exemple : <span class="swatch swatch--jaune"></span>jaune <code>#FFFFCC</code> · <span class="swatch swatch--bleu"></span>bleu <code>#000A6A</code> · <span class="swatch swatch--gris"></span>gris <code>#EEEEEE</code>.</p>
+      <p><strong>Pour aller plus loin (facultatif).</strong> Tu peux détailler ta maquette autant que tu le souhaites :</p>
+      <ul>
+        <li>une <strong>typographie</strong> choisie (police, tailles, graisses) ;</li>
+        <li>de <strong>vraies images</strong> et de <strong>vrais textes</strong> à la place des zones grises et du faux texte ;</li>
+        <li>une <strong>charte graphique</strong> (couleurs, logo, boutons) ;</li>
+        <li>une version <strong>mobile</strong>, des états (survol, erreur) ou un prototype cliquable.</li>
+      </ul>
+      <p>Exemple de charte graphique : <span class="swatch swatch--jaune"></span>jaune <code>#FFFFCC</code> · <span class="swatch swatch--bleu"></span>bleu <code>#000A6A</code> · <span class="swatch swatch--gris"></span>gris <code>#EEEEEE</code>.</p>
       <div class="two-col">
         <Callout variant="tip" title="Comment faire ?">
           <ul>
@@ -70,6 +77,7 @@ import Disclosure from '../../components/Disclosure.astro';
             <li>Chaque élément doit avoir un objectif pour le visiteur.</li>
             <li>Choisir des couleurs agréables et lisibles (<a href="https://colorhunt.co/">Color Hunt</a>).</li>
             <li>Une navigation logique.</li>
+            <li>Un wireframe suffit pour rendre le TD ; un rendu plus détaillé est un plus, jamais une obligation.</li>
           </ul>
         </Callout>
         <Callout title="Quels outils ?">
