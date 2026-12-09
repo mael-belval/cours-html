@@ -64,6 +64,8 @@ test("chargement à la demande : une page n'embarque que les modules de ses dém
 
 test("une démo n'est jamais initialisée deux fois sur le même élément", async ({ page }) => {
   await open(page, "seo");
+  // La démo se construit après un import dynamique : attendre qu'elle existe avant de mesurer
+  await page.locator('[data-demo="serp"] .counter').first().waitFor();
   const before = await page.locator('[data-demo="serp"]').first().evaluate((e) => e.innerHTML.length);
   await page.evaluate(() => document.dispatchEvent(new Event("DOMContentLoaded")));
   await page.waitForTimeout(300);

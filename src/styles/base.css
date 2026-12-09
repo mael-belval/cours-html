@@ -72,6 +72,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .table-wrap table { margin: 0; }
 
 button, input, select, textarea { font: inherit; color: inherit; }
+/* Fond et texte explicites : le rendu natif d'un select varie selon le système et peut rendre le texte clair sur fond clair en thème sombre */
+select { background-color: var(--surface); color: var(--text); }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
