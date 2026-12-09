@@ -33,7 +33,7 @@ Tests communs à tous les points : `npm run build` sans erreur ; validateur HTML
 
 # Fiabilisation technique et pédagogique (9 décembre 2026)
 
-Suivi de la demande « finaliser la fiabilité technique et pédagogique », par section de la demande (§1 à §11). Commits de cette passe : `c08a352` (fiabilisation) et `8cf80c7` (CI) ; passe suivante (sécurité des fenêtres ouvertes, multi-navigateurs, focus complet) : voir le commit « Sandbox sans escape… » du dépôt. Contrôles détaillés : [AUDIT.md](AUDIT.md) ; tests : [tests/README.md](tests/README.md).
+Suivi de la demande « finaliser la fiabilité technique et pédagogique », par section de la demande (§1 à §11). Commits de cette passe : `c08a352` (fiabilisation) et `8cf80c7` (CI) ; passe suivante : `1153306` (sécurité des fenêtres ouvertes, CSP, Playwright Firefox/WebKit, focus complet, attentes observables), `e5618fb` (CI : un job par navigateur), `376f79c` et `13b8f3e` (correctifs de tests multi-navigateurs). CI verte sur Chromium, Firefox et WebKit : [exécution 48380249090](https://github.com/mael-belval/cours-html/actions/runs/48380249090). Contrôles détaillés : [AUDIT.md](AUDIT.md) ; tests : [tests/README.md](tests/README.md).
 
 | § | Priorité | Description | Fichiers principaux | Tests | État |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Suivi de la demande « finaliser la fiabilité technique et pédagogique », par
 | 7 | P1 | **Accessibilité** : axe-core dans les deux thèmes, clavier, focus, noms accessibles, 320 px, zoom 200 %, mouvement réduit | `tests/accessibility.spec.js`, `accessibilite.astro` (`data-a11y-demo`) | idem | Fait pour l'automatisable ; **pas de test lecteur d'écran** |
 | 8 | P2 | **Maintenabilité** : `exercises.js` → `exercises/`, `demos.js` → `demos/` (import dynamique), `style.css` → 9 fichiers (sortie identique) | `src/scripts/`, `src/styles/` | Sortie CSS comparée octet pour octet ; tests complets | Partiel : styles non déplacés dans les composants, aucune règle supprimée |
 | 9 | P2 | **Robustesse et performance** : aperçus rendus à l'approche de l'écran, démos chargées à la demande, stockage tolérant | `playground.js`, `demos/index.js` | `tests/demos.spec.js`, `scripts/measure-load.mjs` | Fait ; Lighthouse non relancé |
-| 10 | P2 | **Contrôles avant déploiement et CI** : `check-links`, `check-html`, scripts npm, workflow CI, versions de Node déclarées (`engines`), Astro 7.4.14 (0 vulnérabilité), licences des ressources locales présentes | `scripts/`, `.github/workflows/ci.yml`, `package.json` | `npm run check` | Fait ; **workflow CI non exécuté sur GitHub** (écrit, non éprouvé) |
+| 10 | P2 | **Contrôles avant déploiement et CI** : `check-links`, `check-html`, scripts npm, workflow CI, versions de Node déclarées (`engines`), Astro 7.4.14 (0 vulnérabilité), licences des ressources locales présentes | `scripts/`, `.github/workflows/ci.yml`, `package.json` | `npm run check` | Fait ; workflow CI exécuté avec succès sur GitHub (trois navigateurs) |
 | 11 | P2 | **Documentation** : README (architecture, ajout de module, quiz, exercice, critère, démo, stockage, isolation, `window.R102`), `tests/README.md`, AUDIT.md, SUIVI.md | `README.md`, `tests/README.md`, `AUDIT.md`, `SUIVI.md` | — | Fait |
 
 ## Non fait, ou fait partiellement
@@ -57,5 +57,5 @@ Suivi de la demande « finaliser la fiabilité technique et pédagogique », par
 - **Projet final** (proportionnalité de la charge), **grille d'auto-évaluation face aux objectifs**, **fiches centrées sur les fondamentaux** : relus, pas retravaillés en profondeur.
 - **Date de rendu du projet** : toujours `[date à renseigner après validation]`.
 - **Message console « Blocked script execution »** : attendu (aperçu sans scripts), pas un défaut.
-- **Firefox et WebKit** : ajoutés à Playwright et à la CI ; WebKit validé en local, Firefox seulement par la CI.
+- **Firefox et WebKit** : ajoutés à Playwright et à la CI ; CI verte sur les trois navigateurs (un job par navigateur). Écarts : test de contexte persistant ignoré sous WebKit (limite de Playwright) ; sous Firefox, le popup depuis l'aperçu « onglet » ne s'ouvre pas (toléré, plus restrictif).
 - **Fenêtres ouvertes depuis un aperçu** : `allow-popups-to-escape-sandbox` retiré (elles héritent du bac à sable) ; test dans `tests/security.spec.js`.
