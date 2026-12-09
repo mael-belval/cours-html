@@ -1,0 +1,48 @@
+/* ---------- 5. Inspecteur (scripts/inspect.js) ---------- */
+.insp-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; } /* sous l'en-tête collant (z-index 50) */
+.insp-box { position: absolute; border-style: solid; border-color: transparent; }
+.insp-box--margin { border-color: color-mix(in srgb, var(--bx-margin) 70%, transparent); }
+.insp-box--border { border-color: color-mix(in srgb, var(--bx-border) 85%, transparent); }
+.insp-box--padding { border-color: color-mix(in srgb, var(--bx-padding) 70%, transparent); }
+.insp-box--content { background: color-mix(in srgb, var(--bx-content) 55%, transparent); }
+.insp-tag {
+  position: absolute; max-width: min(28rem, calc(100vw - 1rem)); padding: .2rem .5rem; border-radius: var(--radius-sm);
+  background: #14202b; color: #e6ecf1; font: .75rem/1.5 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border: 1px solid #2e3d4a;
+}
+.insp-tag b { color: var(--bx-margin); font-weight: 700; }
+.insp-tag i { color: var(--bx-content); font-style: normal; }
+.insp-tag span { color: #a3b3c1; margin-left: .6rem; }
+.insp-panel {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 91;
+  display: grid; gap: .35rem 2rem; align-items: center; grid-template-columns: minmax(0, 1fr);
+  padding: .6rem 1rem; background: #14202b; color: #e6ecf1; font-size: .8rem; line-height: 1.5;
+  border-top: 1px solid #2e3d4a;
+}
+.insp-panel[hidden] { display: none; }
+.insp-path { margin: 0; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+.insp-path bdi { direction: ltr; }
+.insp-dims { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; font-family: var(--mono); }
+.insp-dims li { display: flex; align-items: center; gap: .4rem; margin: 0; }
+.insp-dims li::before { content: ""; width: .7rem; height: .7rem; border-radius: 2px; background: var(--c); }
+.insp-help { margin: 0; color: #a3b3c1; }
+@media (min-width: 60rem) {
+  .insp-panel { grid-template-columns: minmax(0, 1fr) auto auto; }
+}
+html[data-inspect] body { padding-bottom: 5.5rem; }
+html[data-inspect] main, html[data-inspect] .site-footer, html[data-inspect] .toc { cursor: crosshair; }
+@media (max-width: 59.99rem) {
+  .insp-help { display: none; }
+  html[data-inspect] body { padding-bottom: 7rem; }
+}
+/* La planche annotée : en mode Inspecter, les sections montrent leur balise */
+html[data-inspect] .content > h2[id], html[data-inspect] .exercise[id] { position: relative; }
+html[data-inspect] .content > h2[id]::before {
+  content: "<h2 id=\"" attr(id) "\">"; position: absolute; left: 0; top: .9rem; z-index: 45; padding: 0 .3rem; background: var(--bg);
+  font: 400 .75rem/1.4 var(--mono); letter-spacing: 0; color: var(--note);
+}
+html[data-inspect] .exercise[id]::before {
+  content: "<article id=\"" attr(id) "\">"; position: absolute; left: 0; top: .1rem; z-index: 45; padding: 0 .3rem; background: var(--bg);
+  font: 400 .75rem/1.4 var(--mono); color: var(--note);
+}
+html[data-inspect] :focus-visible { outline-color: var(--note); }

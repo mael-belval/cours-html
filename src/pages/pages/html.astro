@@ -5,13 +5,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="html" description={"Module 2 : balises HTML, structure d'une page, sémantique, arbre DOM et exercices du TD2 corrigés automatiquement."}>
   <Fragment slot="lead">HTML (<em>HyperText Markup Language</em>) décrit le contenu d'une page et sa structure. Pas son apparence : ça, c'est le rôle du CSS.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 1 et le TD2.</Fragment>
-      <h2 id="balise">Anatomie d'une balise</h2>
+      <h2 id="balise">Anatomie d'une balise <Level level="core" /></h2>
       <p>Un document HTML est un fichier texte dont le contenu est encadré par des <strong>balises</strong>. Une balise est un nom entouré de chevrons <code>&lt; &gt;</code>. Elle peut avoir des <strong>attributs</strong> qui précisent ses propriétés.</p>
       <CodeBlock code={`<a href="https://www.iut-amiens.fr" target="_blank">Site de l'IUT</a>`} />
       <ul>
@@ -58,7 +59,7 @@ import Quiz from '../../components/Quiz.astro';
         </table>
       </div>
 
-      <h2 id="structure">Structure d'une page</h2>
+      <h2 id="structure">Structure d'une page <Level level="core" /></h2>
       <p>Toute page HTML suit le même squelette. Dans VS Code, tape <code>html:5</code> puis <kbd>Tab</kbd> (Emmet) pour le générer.</p>
       <CodeBlock code={`<!DOCTYPE html>                 ← « ce document est en HTML5 »
 <html lang="fr">                ← langue du contenu (lecteurs d'écran, Google)
@@ -94,7 +95,7 @@ import Quiz from '../../components/Quiz.astro';
         </Disclosure>
       </Exercise>
 
-      <h2 id="semantique">Le HTML sémantique</h2>
+      <h2 id="semantique">Le HTML sémantique <Level level="core" /></h2>
       <p>HTML5 propose des balises qui disent <strong>ce qu'est</strong> le contenu, et pas seulement « une boîte » (<code>&lt;div&gt;</code>). Elles aident les lecteurs d'écran, les moteurs de recherche… et les développeurs qui relisent le code.</p>
       <div class="two-col">
         <CodeBlock code={`<body>
@@ -147,7 +148,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>La différence se voit à l'oral et dans un lecteur d'écran : <code>strong</code> et <code>em</code> peuvent être <em>annoncés</em> (ton, insistance), alors que <code>b</code> et <code>i</code> ne changent que la présentation. Si l'on veut seulement du gras ou de l'italique décoratif, on utilise <code>font-weight</code> ou <code>font-style</code> en CSS.</p>
 
-      <h2 id="dom">Le DOM <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="dom">Le DOM <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Quand le navigateur lit le HTML, il construit un <strong>arbre d'objets</strong> : le <strong>DOM</strong> (<em>Document Object Model</em>). Chaque balise devient un nœud, ses enfants sont les balises qu'elle contient. CSS s'applique à ces nœuds, et JavaScript peut les créer, les déplacer, les modifier.</p>
       <p>Modifie le code ci-dessous : l'arbre se met à jour. Essaie de casser l'imbrication pour voir comment le navigateur « répare » le code.</p>
       <Demo name="dom-tree" code={`<body>
@@ -205,7 +206,7 @@ import Quiz from '../../components/Quiz.astro';
         <p>Quatre habitudes à prendre dès le premier fichier HTML : un attribut <code>lang</code> sur <code>&lt;html&gt;</code> ; un <code>alt</code> sur chaque image (vide si elle est purement décorative) ; des titres hiérarchisés et des balises sémantiques (<code>nav</code>, <code>main</code>…) ; des liens dont le texte se comprend seul (« Voir la carte » plutôt que « cliquez ici »). Le <a href="accessibilite.html">module Accessibilité</a> les approfondit.</p>
       </Callout>
 
-      <h2 id="bonnes-pratiques">Bonnes pratiques</h2>
+      <h2 id="bonnes-pratiques">Bonnes pratiques <Level level="core" /></h2>
       <ul class="checklist">
         <li>✔ Code lisible : indenté, commenté (<code>&lt;!-- commentaire --&gt;</code>), cohérent.</li>
         <li>✔ Un attribut <code>lang</code> sur <code>&lt;html&gt;</code> et <code>&lt;meta charset="utf-8"&gt;</code>.</li>
@@ -359,7 +360,7 @@ caption { font-weight: bold; margin-bottom: 6px; }`} />
         </Fragment>
       </Exercise>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure><Fragment slot="summary">Les chemins relatifs : <code>./</code>, <code>../</code> et <code>/</code></Fragment>
         <p>Depuis <code>pages/contact.html</code> :</p>
         <ul>

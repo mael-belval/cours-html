@@ -28,3 +28,33 @@ Tests communs à tous les points : `npm run build` sans erreur ; validateur HTML
 - **Date de rendu du projet** : l'ancienne date (15/01/2026, « à confirmer ») était dépassée. La page affiche maintenant la mention `[date à renseigner après validation]` ; aucune date n'a été inventée.
 - **Barème** : la page du projet liste des critères vérifiables mais n'invente aucune pondération.
 - **Console du navigateur** : l'exercice « source ou DOM » de la page Débogage contient un `<script>` que l'aperçu bloque volontairement (aperçu sans scripts) ; le message « Blocked script execution » apparaît donc dans la console de cette page. Le bouton « Ouvrir ↗ » exécute le script.
+
+---
+
+# Fiabilisation technique et pédagogique (9 décembre 2026)
+
+Suivi de la demande « finaliser la fiabilité technique et pédagogique », par section de la demande (§1 à §11). **Aucun commit n'a encore été créé pour cette passe** : toutes les modifications sont dans l'arbre de travail ; la colonne « Commit » sera à compléter au moment de l'enregistrement. Contrôles détaillés : [AUDIT.md](AUDIT.md) ; tests : [tests/README.md](tests/README.md).
+
+| § | Priorité | Description | Fichiers principaux | Tests | État |
+|---|---|---|---|---|---|
+| 1 | P0 | **Isolation des aperçus** : aperçu intégré sans scripts (CSP + `sandbox` sans `allow-scripts`) ; « Ouvrir » via un `Blob` enveloppant un `iframe` en origine opaque, `noopener`, `revokeObjectURL` ; scripts autorisés dans l'onglet uniquement pour l'exercice « source ou DOM » (`tabScripts`) | `src/scripts/playground.js`, `src/components/Playground.astro`, `src/pages/pages/debogage.astro` | `tests/security.spec.js` | Fait |
+| 2 | P1 | **Critères d'auto-correction** : six faux positifs corrigés, solutions alternatives valides acceptées, critère qui plante = échec, résultat sur l'observable ; moteur et critères séparés par module | `src/scripts/exercises/` (`engine.js`, `validators/`, `modules/`) | `tests/criteria.spec.js`, `tests/exercises.spec.js` | Fait |
+| 3 | P1 | **Progression** : première réussite mémorisée distincte du résultat courant ; quiz comptés ; version de format et migration ; repli en mémoire ; synchronisation entre onglets ; réinitialisation confirmée ; mention « données locales » sur l'accueil | `src/scripts/main.js`, `src/scripts/quiz.js`, `src/pages/index.astro`, `Exercise.astro` | `tests/progress.spec.js`, `tests/quiz.spec.js` | Fait |
+| 4 | P1 | **Corrections éditoriales** : histoire d'Internet, HTTP/HTTPS, cache, validation de formulaires, formulations absolues nuancées | `internet-web.astro`, `formulaires.astro`, `glossaire.astro`, `debogage.astro`, `src/data/modules.ts` | Relecture ; tests de navigation et de quiz | Fait (relecture enseignante souhaitable) |
+| 5 | P1 | **Niveaux de connaissance** Fondamental / Complémentaire / Approfondissement : composant `Level`, légende, étiquettes dans les modules, périmètre signalé sur les exercices (`requires`) | `src/components/Level.astro`, `src/layouts/Page.astro`, pages de module | Pas de test dédié (les pages passent axe et la navigation) | Fait, **classification à valider** par l'équipe enseignante |
+| 6 | P1 | **Tests Playwright** : 8 fichiers, 356 tests sur le site généré | `playwright.config.js`, `tests/`, `scripts/serve-dist.mjs` | `npm run test:only` : 356 réussis | Fait |
+| 7 | P1 | **Accessibilité** : axe-core dans les deux thèmes, clavier, focus, noms accessibles, 320 px, zoom 200 %, mouvement réduit | `tests/accessibility.spec.js`, `accessibilite.astro` (`data-a11y-demo`) | idem | Fait pour l'automatisable ; **pas de test lecteur d'écran** |
+| 8 | P2 | **Maintenabilité** : `exercises.js` → `exercises/`, `demos.js` → `demos/` (import dynamique), `style.css` → 9 fichiers (sortie identique) | `src/scripts/`, `src/styles/` | Sortie CSS comparée octet pour octet ; tests complets | Partiel : styles non déplacés dans les composants, aucune règle supprimée |
+| 9 | P2 | **Robustesse et performance** : aperçus rendus à l'approche de l'écran, démos chargées à la demande, stockage tolérant | `playground.js`, `demos/index.js` | `tests/demos.spec.js`, `scripts/measure-load.mjs` | Fait ; Lighthouse non relancé |
+| 10 | P2 | **Contrôles avant déploiement et CI** : `check-links`, `check-html`, scripts npm, workflow CI, versions de Node déclarées (`engines`), Astro 7.4.14 (0 vulnérabilité), licences des ressources locales présentes | `scripts/`, `.github/workflows/ci.yml`, `package.json` | `npm run check` | Fait ; **workflow CI non exécuté sur GitHub** (écrit, non éprouvé) |
+| 11 | P2 | **Documentation** : README (architecture, ajout de module, quiz, exercice, critère, démo, stockage, isolation, `window.R102`), `tests/README.md`, AUDIT.md, SUIVI.md | `README.md`, `tests/README.md`, `AUDIT.md`, `SUIVI.md` | — | Fait |
+
+## Non fait, ou fait partiellement
+
+- **Styles dans les composants Astro** et suppression des règles CSS inutilisées ou dupliquées : non faits. Sans test visuel, le risque de régression l'emportait sur le gain ; le découpage en fichiers thématiques préserve l'ordre de la cascade.
+- **Lighthouse, Nu Checker** : non relancés dans cette passe (html-validate les remplace pour la validité).
+- **Lecteur d'écran, zoom réel à 200 %** : aucun essai manuel.
+- **Projet final** (proportionnalité de la charge), **grille d'auto-évaluation face aux objectifs**, **fiches centrées sur les fondamentaux** : relus, pas retravaillés en profondeur.
+- **Date de rendu du projet** : toujours `[date à renseigner après validation]`.
+- **Message console « Blocked script execution »** : attendu (aperçu sans scripts), pas un défaut.
+- **Firefox et WebKit** : non testés.

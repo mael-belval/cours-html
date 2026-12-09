@@ -7,32 +7,71 @@
   "use strict";
 
   // ---- Stockage : localStorage peut être indisponible (navigation privée…) ----
+  // Toutes les données sont LOCALES au navigateur et au profil : aucune synchronisation entre appareils.
+  // Sans localStorage, un stockage en mémoire prend le relais : la page courante fonctionne, rien ne survit au rechargement.
   const PREFIX = "r102:";
+  const SCHEMA = 2; // incrémenter quand le format des données change (voir migrate)
+  const memory = new Map();
+  let persistent = true;
   const store = {
     get(key, fallback) {
       try {
-        const raw = localStorage.getItem(PREFIX + key);
+        const raw = persistent ? localStorage.getItem(PREFIX + key) : memory.get(key) ?? null;
         return raw === null ? fallback : JSON.parse(raw);
       } catch (e) {
+        // Valeur illisible (JSON invalide) ou stockage inaccessible : on repart de la valeur par défaut
         return fallback;
       }
     },
     set(key, value) {
+      const raw = JSON.stringify(value);
       try {
-        localStorage.setItem(PREFIX + key, JSON.stringify(value));
-      } catch (e) { /* tant pis : la page fonctionne sans */ }
+        if (persistent) localStorage.setItem(PREFIX + key, raw);
+        else memory.set(key, raw);
+      } catch (e) {
+        persistent = false; // quota dépassé, accès refusé… : mode mémoire
+        memory.set(key, raw);
+      }
     },
     remove(key) {
+      memory.delete(key);
       try { localStorage.removeItem(PREFIX + key); } catch (e) { /* idem */ }
-    }
+    },
+    // Efface toutes les données du site, sauf le thème
+    clear() {
+      memory.clear();
+      try {
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith(PREFIX) && k !== PREFIX + "theme")
+          .forEach((k) => localStorage.removeItem(k));
+      } catch (e) { /* rien */ }
+    },
+    get persistent() { return persistent; }
   };
+  try { localStorage.getItem(PREFIX + "probe"); } catch (e) { persistent = false; }
 
-  // ---- Progression : liste des identifiants d'exercices réussis ----
+  // Anciennes versions du site : on garde ce qui est exploitable, on écarte le reste
+  const ID_RE = /^[a-z0-9-]+\/[a-z0-9-]+$/;
+  function migrate() {
+    const version = store.get("schema", 0);
+    if (version >= SCHEMA) return;
+    const raw = store.get("done", []);
+    store.set("done", Array.isArray(raw) ? [...new Set(raw.filter((id) => typeof id === "string" && ID_RE.test(id)))] : []);
+    store.set("schema", SCHEMA);
+  }
+  migrate();
+
+  // ---- Progression ----
+  // Deux listes distinctes, toutes deux stables (identifiants figés dans le code des pages) :
+  //   - « done »  : identifiants d'EXERCICES (« module/nom », attribut name de <Exercise>) ;
+  //   - « quiz »  : identifiants de QUIZ (« page#numéro », voir quiz.js).
+  // Règle : on mémorise la PREMIÈRE réussite. Modifier ensuite une solution ne retire rien ;
+  // le résultat courant s'affiche sur l'exercice (voir exercises/engine.js).
   const progress = {
-    // Le stockage peut avoir été modifié à la main : on ne garde que des chaînes
+    // Le stockage peut avoir été modifié à la main : on ne garde que des identifiants valides
     all() {
       const raw = store.get("done", []);
-      return Array.isArray(raw) ? raw.filter((id) => typeof id === "string") : [];
+      return Array.isArray(raw) ? raw.filter((id) => typeof id === "string" && ID_RE.test(id)) : [];
     },
     isDone(id) { return progress.all().includes(id); },
     markDone(id) {
@@ -43,8 +82,32 @@
         document.dispatchEvent(new CustomEvent("r102:progress"));
       }
     },
-    reset() { store.remove("done"); }
+    quizzes() {
+      const raw = store.get("quiz", []);
+      return Array.isArray(raw) ? raw.filter((id) => typeof id === "string" && /^[\w-]+#\d+$/.test(id)) : [];
+    },
+    isQuizDone(id) { return progress.quizzes().includes(id); },
+    markQuizDone(id) {
+      const list = progress.quizzes();
+      if (!list.includes(id)) {
+        list.push(id);
+        store.set("quiz", list);
+        document.dispatchEvent(new CustomEvent("r102:progress"));
+      }
+    },
+    // Efface progression ET brouillons (le thème est conservé)
+    reset() {
+      store.clear();
+      store.set("schema", SCHEMA);
+    }
   };
+
+  // Autre onglet du même navigateur : la progression a changé, on met à jour jauges et pastilles
+  window.addEventListener("storage", (e) => {
+    if (e.key === null || e.key === PREFIX + "done" || e.key === PREFIX + "quiz") {
+      document.dispatchEvent(new CustomEvent("r102:progress"));
+    }
+  });
 
   // ---- Couleurs : utilitaires partagés (exercices, démos d'accessibilité) ----
   const color = {
@@ -310,12 +373,8 @@
     const resetBtn = document.querySelector("[data-reset-progress]");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        if (window.confirm("Effacer ta progression et tes brouillons sur ce navigateur ?")) {
-          try {
-            Object.keys(localStorage)
-              .filter((k) => k.startsWith(PREFIX) && k !== PREFIX + "theme")
-              .forEach((k) => localStorage.removeItem(k));
-          } catch (e) { /* rien */ }
+        if (window.confirm("Effacer ta progression et tes brouillons sur ce navigateur ? Cette action est définitive.")) {
+          progress.reset();
           location.reload();
         }
       });

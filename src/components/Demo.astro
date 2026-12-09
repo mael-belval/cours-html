@@ -1,5 +1,5 @@
 ---
-// Démo interactive (js/demos.js) : `name` désigne DEMOS[name].
+// Démo interactive (scripts/demos/index.js) : `name` désigne DEMOS[name].
 interface Props {
   name: string;
   /** Clé de stockage (data-key) quand la démo mémorise un état */
@@ -15,5 +15,5 @@ const { name, storeKey, code } = Astro.props;
 </div>
 
 <script>
-  import '../scripts/demos.js';
+  import '../scripts/demos/index.js';
 </script>

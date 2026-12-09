@@ -1,0 +1,11 @@
+---
+// Niveau de connaissance d'une section (voir README, « Niveaux de connaissance »).
+//   core  → Fondamental       : à connaître et à savoir appliquer
+//   extra → Complémentaire    : à comprendre, sans maîtrise approfondie exigée
+//   plus  → Approfondissement : facultatif, pour aller plus loin
+// La classification est une proposition, à valider par l'équipe enseignante (voir la légende de Page.astro).
+interface Props { level: 'core' | 'extra' | 'plus' }
+const { level } = Astro.props;
+const LABELS = { core: 'Fondamental', extra: 'Complémentaire', plus: 'Approfondissement' } as const;
+---
+<span class={`section-kind section-level section-level--${level}`}><span class="visually-hidden"> — niveau : </span>{LABELS[level]}</span>

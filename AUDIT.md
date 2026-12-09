@@ -43,3 +43,66 @@ Audit réalisé le 8 décembre 2026 sur le site généré (`dist/`, 21 pages). O
 - **Console** : les exercices de débogage et bonus utilisent des images dont le chemin est volontairement faux (erreurs 404 attendues) et un `<script>` bloqué par l'aperçu sans scripts. Un message de proxy apparaît sur la page CSS quand le réseau de test bloque une ressource externe.
 - **Performance** : pages avec plusieurs éditeurs ; non traité.
 - Validité du code des exemples : les solutions des exercices sont vérifiées par leurs critères ; les extraits de cours n'ont pas été validés un à un par un outil.
+
+---
+
+# Fiabilisation technique et pédagogique (passe du 9 décembre 2026)
+
+Cette seconde passe ajoute des contrôles **automatisés et rejouables**. Elle complète l'audit ci-dessus sans le remplacer : les mesures Lighthouse et Nu Checker de la première passe n'ont **pas** été refaites (voir « Non réalisé »).
+
+## Conditions
+
+| Élément | Valeur |
+|---|---|
+| Environnement | Windows 11, Node 24.12.0, npm 11.12.1 |
+| Navigateur des tests | Chromium 159.0.8154.6 (headless, via Playwright 1.65.2) |
+| Site testé | `dist/` généré par `npm run build` (Astro 7.4.14), servi par `scripts/serve-dist.mjs` |
+| Réseau | Extérieur coupé pendant les tests (images distantes remplacées par un pixel) |
+
+## Résultats
+
+| Contrôle | Commande | Résultat |
+|---|---|---|
+| Tests de bout en bout | `npm run test:only` | **356 tests réussis**, 0 échec (8 fichiers dans `tests/`) |
+| Isolation des aperçus | `tests/security.spec.js` | Aucun script de l'étudiant dans l'aperçu intégré ; onglet « Ouvrir » en origine opaque (`SecurityError` sur `localStorage` et `window.parent`) ; `noopener` ; URL `blob:` libérées |
+| Critères des exercices | `tests/exercises.spec.js`, `tests/criteria.spec.js` | Pour chaque exercice : initial en échec, solution officielle validée, réinitialisation, code invalide sans blocage. Six faux positifs corrigés et verrouillés par des tests de non-régression |
+| Progression | `tests/progress.spec.js` | Première réussite mémorisée, deux onglets synchronisés, stockage indisponible ou corrompu toléré, migration du format, réinitialisation |
+| Accessibilité automatisée | `tests/accessibility.spec.js` | axe-core WCAG 2.2 AA sans violation, thèmes clair et sombre ; pas de défilement horizontal à 320 px ; zoom 200 % ; mouvement réduit |
+| HTML généré | `npm run check:html` | 21 pages, 0 erreur (html-validate, règles de validité ; les règles de style d'écriture sont désactivées) |
+| Liens internes et ancres | `npm run check:links` | 21 pages, 655 liens vérifiés, 0 erreur (exemples de code affichés exclus ; maquette décorative de l'accueil exclue) |
+| Dépendances | `npm audit` | 0 vulnérabilité (Astro 7.4.0 → 7.4.14 corrige les avis signalés) |
+| CSS | `node scripts/css-coverage.mjs` | 56 499 caractères générés, 71 % utilisés sur au moins une page à l'ouverture |
+| Coût de chargement | `node scripts/measure-load.mjs` | Aperçus d'éditeurs rendus à l'approche de l'écran : 0 sur 6 à 12 rendus à l'ouverture ; temps de blocage entre 40 et 78 ms sur les pages à nombreux éditeurs |
+| Découpage | — | Sortie CSS **identique octet pour octet** avant et après découpage de `style.css` ; démos chargées à la demande |
+
+## Anomalies trouvées pendant cette passe
+
+| Anomalie | Correction |
+|---|---|
+| Critères trop permissifs ou trop stricts (six cas : faux positifs et solutions valides refusées) | Critères réécrits sur le résultat observable ; tests de non-régression |
+| Un critère qui lève une exception pouvait être pris pour une réussite | Compté en échec, erreur journalisée |
+| Réussite mémorisée puis exercice modifié : l'affichage mélangeait première réussite et résultat courant | Deux états distincts (`is-done` et `is-passing`) |
+| Quiz absents de la progression | Identifiants `page#numéro`, mémorisés sur un score parfait |
+| Données de stockage invalides ou anciennes | `migrate()` et filtrage des identifiants |
+| Brouillon non enregistré par `setCode` | `setCode` déclenche les écouteurs de changement |
+
+## Reproduire
+
+```bash
+npm ci
+npm run test:install
+npm run check        # build + liens + HTML + tests, comme la CI
+node scripts/css-coverage.mjs
+node scripts/measure-load.mjs
+npm audit
+```
+
+## Non réalisé ou partiel
+
+- **Lighthouse** et **Nu Checker** non relancés : les chiffres de la première passe datent d'avant ces modifications.
+- **Lecteur d'écran** (NVDA, VoiceOver) : aucun test manuel. axe-core ne détecte qu'une partie des problèmes d'accessibilité.
+- **Zoom à 200 % et réduction de la fenêtre** : simulés par Playwright, pas essayés à la main sur un vrai poste.
+- **Navigateurs** : seul Chromium est testé.
+- **Styles** : `style.css` est découpé en fichiers thématiques, mais les styles ne sont pas déplacés dans les composants Astro et aucune règle inutilisée ou dupliquée n'a été supprimée (risque de régression visuelle sans test visuel).
+- **Classification des niveaux** (Fondamental / Complémentaire / Approfondissement) : proposition, à valider par l'équipe enseignante.
+- **Console** : le message « Blocked script execution » de l'exercice « source ou DOM » est attendu (aperçu sans scripts).

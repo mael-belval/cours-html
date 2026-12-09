@@ -1,0 +1,72 @@
+/* ---------- Transitions entre pages (navigateurs compatibles ; l'en-tête reste en place) ---------- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+.form-demo { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-bottom: 1rem; }
+.form-demo > p, .form-demo > .quiz__actions { grid-column: 1 / -1; margin: 0; }
+.request { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Pédagogie : prérequis, objectifs, synthèse, type d'exercice, indices, quiz ---------- */
+.module-intro { margin: 0 0 2.5rem; }
+.module-intro__lead { margin: 0 0 .35rem; color: var(--text-muted); font-size: .95rem; }
+.module-intro ul { margin: 0; padding-left: 1.2rem; }
+.module-intro li { margin-bottom: .35rem; }
+.module-recap { margin: 3rem 0 2rem; padding: 1.25rem 1.5rem; background: var(--surface-2); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.module-recap h2 { margin-top: 0; font-size: 1.25rem; }
+.module-recap ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.module-recap li { margin-bottom: .4rem; }
+.module-recap__links { font-size: .9rem; color: var(--text-muted); margin: 0; }
+
+.exercise__kind {
+  font-size: .8rem; font-weight: 700; padding: .1rem .55rem; border-radius: 99px;
+  border: 1.5px solid var(--text-muted); color: var(--text); white-space: nowrap;
+}
+.exercise__kind--autonomous { border-style: dashed; border-color: var(--accent); }
+.hints { margin: 1rem 0; }
+.hints__list { margin: 0 0 .75rem; padding-left: 1.4rem; }
+.hints__list li { margin-bottom: .4rem; }
+
+.quiz__kind {
+  display: inline-block; margin-right: .5rem; padding: .05rem .5rem; font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; border: 1.5px solid var(--text-muted); border-radius: 99px;
+}
+.quiz label { align-items: flex-start; }
+.quiz__text { display: block; }
+.quiz__mark { display: block; font-size: .85rem; margin-bottom: .15rem; }
+.quiz .why { display: block; font-size: .9rem; color: var(--text-muted); margin-top: .25rem; }
+.quiz .why[hidden] { display: none; }
+.quiz .why::before { content: "→ "; }
+
+/* Glossaire, fiches de révision, auto-évaluation */
+.glossary dt { font-weight: 700; margin-top: 1rem; }
+.glossary dd { margin: .15rem 0 0; }
+.glossary .where { font-size: .85rem; color: var(--text-muted); }
+.skills-table td, .skills-table th { vertical-align: top; }
+.skills-table select { max-width: 100%; }
+.fiche { break-inside: avoid; margin: 0 0 2.5rem; padding-top: 1rem; border-top: 3px solid var(--accent); }
+.fiche h2 { margin-top: 0; }
+.fiche h3 { font-size: 1rem; margin: 1rem 0 .35rem; }
+.fiche ul { margin: 0; padding-left: 1.2rem; }
+@media print {
+  .fiche { page-break-after: always; border-top-color: #000; }
+  .skip-link, .site-header, .site-footer, .toc, .pager, .no-print, .nav-toggle { display: none !important; }
+  .page--toc { display: block; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .75em; word-break: break-all; }
+}
+
+/* Mention à compléter : bien visible tant qu'elle n'est pas renseignée */
+.todo { background: #fef3c7; color: #78350f; border: 1px dashed #b45309; border-radius: .25rem; padding: 0 .35rem; font-weight: 600; }
+
+/* Très petits écrans (320 px) : l'en-tête ne doit pas dépasser de la fenêtre */
+@media (max-width: 24rem) {
+  .site-header__inner { gap: .4rem; padding-inline: .6rem; }
+  .brand { font-size: .95rem; gap: .4rem; min-width: 0; }
+  .brand small { display: none; }
+  .nav-toggle, .icon-btn { padding-inline: .5rem; }
+}
+
+/* Une URL longue dans un lien se coupe au lieu de déborder de la page */
+.content a { overflow-wrap: anywhere; }
+
+.playground__hint { margin: 0; padding: .3rem .75rem; font-size: .8rem; color: var(--text-muted); border-top: 1px solid var(--border); }

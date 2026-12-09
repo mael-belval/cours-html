@@ -5,6 +5,7 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
@@ -12,7 +13,7 @@ import Quiz from '../../components/Quiz.astro';
   <Fragment slot="lead">Un formulaire permet à l'utilisateur d'envoyer des données au serveur : inscription, recherche, message. Aucun JavaScript ni langage serveur n'est nécessaire pour comprendre comment il est construit.</Fragment>
   <Fragment slot="sources">Prolonge l'Amphi 1 et le TD2 (balises de formulaire).</Fragment>
 
-      <h2 id="anatomie">Anatomie d'un formulaire</h2>
+      <h2 id="anatomie">Anatomie d'un formulaire <Level level="core" /></h2>
       <p>La balise <code>&lt;form&gt;</code> regroupe des <strong>contrôles</strong> (champs, boutons). Quand l'utilisateur valide, le navigateur rassemble leurs valeurs et envoie une requête HTTP à l'adresse indiquée.</p>
       <CodeBlock code={`<form action="/inscription" method="post">
   <label for="prenom">Prénom</label>
@@ -45,7 +46,7 @@ import Quiz from '../../components/Quiz.astro';
 </select>`} />
       <p>Le texte affiché (« Débutant ») peut différer de la <code>value</code> envoyée au serveur (<code>debutant</code>).</p>
 
-      <h2 id="champs">Les champs et leurs attributs</h2>
+      <h2 id="champs">Les champs et leurs attributs <Level level="core" /></h2>
       <div class="table-wrap">
         <table>
           <caption class="visually-hidden">Les attributs principaux d'un champ</caption>
@@ -79,7 +80,7 @@ import Quiz from '../../components/Quiz.astro';
         <p>Un code postal, un numéro de téléphone ou un numéro de sécurité sociale sont des <em>identifiants</em>, pas des quantités : on n'additionne pas deux codes postaux et un zéro initial (<code>06000</code>) serait perdu. On les saisit avec <code>type="text"</code> (ou <code>tel</code>) et, si besoin, un attribut <code>pattern</code> (voir plus bas).</p>
       </Callout>
 
-      <h2 id="labels">Le label : relier un texte à son champ</h2>
+      <h2 id="labels">Le label : relier un texte à son champ <Level level="core" /></h2>
       <p>Chaque champ doit avoir un <code>&lt;label&gt;</code>. Il est <strong>cliquable</strong> (cliquer sur le texte active le champ, très utile pour les petites cases à cocher) et c'est lui que lit un <strong>lecteur d'écran</strong> quand le champ prend le focus. Deux écritures valent l'association :</p>
       <div class="two-col">
         <CodeBlock code={`<!-- 1. Avec for et id -->
@@ -96,7 +97,7 @@ import Quiz from '../../components/Quiz.astro';
         <p>Le <code>placeholder</code> disparaît dès qu'on tape, son contraste est souvent faible et beaucoup de lecteurs d'écran ne l'annoncent pas de façon fiable. Il peut compléter le label (un exemple de saisie), jamais le remplacer.</p>
       </Callout>
 
-      <h2 id="groupes">Regrouper des champs : fieldset et legend</h2>
+      <h2 id="groupes">Regrouper des champs : fieldset et legend <Level level="core" /></h2>
       <p>Pour un groupe de choix liés (boutons radio, cases à cocher), on utilise <code>&lt;fieldset&gt;</code> et <code>&lt;legend&gt;</code> : la légende est lue avant chaque choix, ce qui donne le contexte (« Niveau : débutant »).</p>
       <CodeBlock code={`<fieldset>
   <legend>Votre niveau</legend>
@@ -108,7 +109,7 @@ import Quiz from '../../components/Quiz.astro';
         <li>Les cases à cocher d'un groupe peuvent aussi partager un <code>name</code> ; le serveur reçoit alors une valeur par case cochée.</li>
       </ul>
 
-      <h2 id="envoi">Envoyer les données : <code>action</code> et <code>method</code> <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="envoi">Envoyer les données : <code>action</code> et <code>method</code> <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <ul>
         <li><code>action</code> : l'URL qui recevra la requête. Sans <code>action</code>, le formulaire est envoyé à la page courante.</li>
         <li><code>method</code> : <code>get</code> (par défaut) ou <code>post</code>, les deux méthodes vues dans <a href="internet-web.html#get-post">le module Internet &amp; Web</a>.</li>
@@ -122,7 +123,7 @@ import Quiz from '../../components/Quiz.astro';
         <li>Pour une liste déroulante, c'est la <code>value</code> de l'option qui part, pas son texte.</li>
       </ul>
 
-      <h2 id="validation">La validation native</h2>
+      <h2 id="validation">La validation native <Level level="core" /></h2>
       <p>Le navigateur peut contrôler les champs <strong>avant</strong> d'envoyer le formulaire, sans une ligne de JavaScript, grâce à des attributs :</p>
       <div class="table-wrap">
         <table>
@@ -138,8 +139,8 @@ import Quiz from '../../components/Quiz.astro';
         </table>
       </div>
       <p>Si une contrainte n'est pas respectée, le navigateur bloque l'envoi et affiche un message près du champ. L'attribut <code>title</code> sert à expliquer le format attendu d'un <code>pattern</code>. L'attribut <code>novalidate</code> sur <code>&lt;form&gt;</code> désactive ces contrôles.</p>
-      <Callout variant="warn" title="La validation côté client ne remplace jamais la validation côté serveur">
-        <p>Les attributs HTML améliorent le confort de l'utilisateur honnête, mais n'importe qui peut les contourner : désactiver la validation, modifier le HTML dans les outils de développement ou envoyer la requête sans formulaire. Le <strong>serveur</strong> doit donc revérifier chaque donnée reçue. Essaie :</p>
+      <Callout variant="warn" title="La validation côté client ne remplace pas la validation côté serveur">
+        <p>Les attributs HTML améliorent le confort de l'utilisateur honnête, mais ils peuvent être contournés : désactiver la validation, modifier le HTML dans les outils de développement ou envoyer la requête sans formulaire. Le <strong>serveur</strong> doit donc revérifier chaque donnée reçue : cette validation côté serveur est indispensable. Elle contrôle la <em>forme</em> des données (validation syntaxique : un e-mail ressemble à un e-mail, un nombre est dans l'intervalle) et leurs <em>règles métier</em> (validation métier : la date de réservation est libre, le code promotionnel existe). Même complète, elle ne garantit pas que l'information soit <em>vraie</em> : une adresse e-mail bien formée peut être celle de quelqu'un d'autre. Essaie :</p>
       </Callout>
       <Demo name="form-validation" />
 
@@ -239,7 +240,7 @@ import Quiz from '../../components/Quiz.astro';
         </Fragment>
       </Exercise>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="L'attribut autocomplete">
         <p>Avec <code>autocomplete="email"</code>, <code>"given-name"</code>, <code>"postal-code"</code>…, le navigateur propose de remplir le champ à la place de l'utilisateur. C'est une aide à l'accessibilité (WCAG 1.3.5) et un gain de temps sur mobile.</p>
       </Disclosure>
@@ -306,8 +307,8 @@ import Quiz from '../../components/Quiz.astro';
     options: [
       { text: `Oui : le navigateur bloque l'envoi`, why: `Il ne bloque que ceux qui passent par le formulaire du navigateur.` },
       { text: `Oui, si on ajoute aussi <code>required</code>`, why: `Cela rend le champ obligatoire mais ne change rien au contournement possible.` },
-      { text: `Non : le serveur doit revérifier la valeur reçue`, why: `Correct : la validation HTML est une aide, pas une protection.` }
-    ], answer: "c", explain: `La requête peut être modifiée ou envoyée sans le formulaire. La validation côté client améliore l'expérience ; seule la validation côté serveur garantit les données.` },
+      { text: `Non : le serveur doit revérifier la valeur reçue`, why: `Correct : la validation HTML est une aide au confort, pas une protection.` }
+    ], answer: "c", explain: `La requête peut être modifiée ou envoyée sans le formulaire. La validation côté client améliore l'expérience ; la validation côté serveur est indispensable pour contrôler les données reçues (forme et règles métier), sans pour autant garantir qu'elles soient vraies.` },
   { kind: "choose", question: `Pour chacun de ces cas, quelle méthode est la plus adaptée ? Un moteur de recherche interne ; un formulaire de commande.`,
     options: [
       { text: `Recherche en <code>get</code>, commande en <code>post</code>`, why: `Correct : une recherche se partage par son URL ; une commande modifie des données.` },

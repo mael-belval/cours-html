@@ -5,13 +5,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="responsive" description={"Module 6 : responsive design, mobile-first, viewport, media queries et unités relatives (em, rem, %, vw, vh)."}>
   <Fragment slot="lead">Un site responsive adapte son apparence au support : smartphone, tablette, écran large… Une seule page HTML, plusieurs mises en page grâce au CSS.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
-      <h2 id="principes">Les principes</h2>
+      <h2 id="principes">Les principes <Level level="core" /></h2>
       <p>Comment gérer la multitude de tailles d'écran, d'orientations, de résolutions ? En adaptant le CSS à ces paramètres, et en pensant à :</p>
       <ul>
         <li><strong>l'outil de pointage</strong> : un doigt est moins précis qu'une souris → des zones cliquables assez grandes (44 × 44 px minimum recommandé) ;</li>
@@ -28,12 +29,12 @@ import Quiz from '../../components/Quiz.astro';
         <p><kbd>F12</kbd> puis <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd> active le mode « appareil » : tu peux simuler n'importe quel téléphone ou redimensionner librement.</p>
       </Callout>
 
-      <h2 id="viewport">Le viewport</h2>
+      <h2 id="viewport">Le viewport <Level level="core" /></h2>
       <p>Le <strong>viewport</strong> est la zone d'affichage de l'appareil. Sans indication, un smartphone fait comme s'il avait un écran de 980 px et dézoome : tout est minuscule. Cette balise, à mettre dans <strong>chaque page</strong>, lui demande d'utiliser sa vraie largeur :</p>
       <CodeBlock code={`<meta name="viewport" content="width=device-width, initial-scale=1">`} />
       <p><code>initial-scale=1</code> fixe le niveau de zoom initial à 100 %.</p>
 
-      <h2 id="media-queries">Les media queries <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="media-queries">Les media queries <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Une media query applique un bloc de règles seulement si une condition est vraie :</p>
       <CodeBlock code={`/* Mobile-first : styles de base pour tous */
 .cartes { display: grid; grid-template-columns: 1fr; }
@@ -116,7 +117,7 @@ nav a { display: block; margin: 0; padding: .75em 0; }
 .colonnes { display: flex; flex-wrap: wrap; gap: 1rem; }
 .colonne { flex: 1 1 15rem; }                 /* passe à la ligne si trop étroit */`} />
 
-      <h2 id="unites">Les unités de mesure <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="unites">Les unités de mesure <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Unité</th><th scope="col">Relative à…</th><th scope="col">Usage typique</th></tr></thead>
@@ -197,10 +198,10 @@ nav a { display: block; margin: 0; padding: .75em 0; }
         </Fragment>
       </Exercise>
 
-      <h2 id="compatibilite">Compatibilité et frameworks</h2>
+      <h2 id="compatibilite">Compatibilité et frameworks <Level level="extra" /></h2>
       <p>Les navigateurs n'implémentent pas toujours les normes CSS exactement de la même façon. Pour vérifier qu'une propriété est utilisable : <a href="https://caniuse.com/">caniuse.com</a>. Les frameworks (Bootstrap, Tailwind…) proposent des grilles et des composants déjà responsives et testés sur tous les navigateurs.</p>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="Des images responsives">
         <CodeBlock code={`img { max-width: 100%; height: auto; }   /* l'image ne déborde jamais de son parent */`} />
         <p>Pour envoyer une image plus légère aux petits écrans, l'attribut <code>srcset</code> propose plusieurs fichiers ; le navigateur choisit :</p>

@@ -1,0 +1,117 @@
+/* ==========================================================================
+   R1.02 Internet et Web — feuille de styles du site de support
+   Organisation : 1. Tokens  2. Base  3. Layout  4. Composants  5. Inspecteur  6. Démos
+   Identité « planche annotée » : voir DESIGN.md
+   ========================================================================== */
+
+/* Police de titre servie par le site (public/fonts/, licence OFL) : aucune requête externe */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #e8ecf0;
+  --text: #14202b;
+  --text-muted: #4d5c6a;
+  --border: #cfd7de;
+  --code-bg: #e9edf1;
+
+  /* Les quatre couleurs du box model, telles que les dessine l'inspecteur du navigateur */
+  --bx-margin: #f9cc9d;
+  --bx-border: #fddd9b;
+  --bx-padding: #c3d08b;
+  --bx-content: #8cb6c0;
+
+  /* Chacune a un travail : contenu = action, padding = exercice et validé, bordure = mise en garde, marge = note en marge */
+  --accent: #0b6278;
+  --accent-soft: #d9e9ee;
+  --accent-text: #ffffff;
+  --ok: #4a6410;
+  --ok-soft: #e7edd0;
+  --warn: #775600;
+  --warn-soft: #fcefc6;
+  --note: #96470a;
+  --ko: #b3261e;
+  --ko-soft: #fbe5e3;
+
+  /* Huit teintes de série, réservées aux démos (boîtes, barres, colonnes) : jamais à l'interface */
+  --m1: #077291; /* Internet */
+  --m2: #a94e00; /* HTML */
+  --m3: #ab3d8d; /* CSS */
+  --m4: #7e4fbf; /* Mise en page */
+  --m5: #816501; /* Bootstrap */
+  --m6: #077567; /* Responsive */
+  --m7: #bd3743; /* Accessibilité */
+  --m8: #4b7403; /* SEO */
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --leading: 1.65;
+  --radius: 4px;
+  --radius-sm: 3px;
+  --shadow: 0 2px 4px rgb(20 32 43 / .08), 0 12px 28px rgb(20 32 43 / .12);
+  --content: 44rem;
+  --rail: 13rem;
+  --margin-w: 15rem;
+  --wide: 80rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10171d;
+    --surface: #17212a;
+    --surface-2: #1f2c37;
+    --text: #e6ecf1;
+    --text-muted: #a3b3c1;
+    --border: #2e3d4a;
+    --code-bg: #1a2630;
+    --accent: #84cbdb;
+    --accent-soft: #16323b;
+    --accent-text: #06202a;
+    --ok: #b9cf70;
+    --ok-soft: #263214;
+    --warn: #f0cf72;
+    --warn-soft: #3a3010;
+    --note: #f2b27a;
+    --ko: #f2b8b5;
+    --ko-soft: #3a1c1b;
+    --m1: #29c9fa; --m2: #fe9b61; --m3: #f292d3; --m4: #c4a4fe;
+    --m5: #dab33a; --m6: #0fd4bb; --m7: #ff9595; --m8: #99c965;
+    --shadow: 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px rgb(0 0 0 / .4);
+    --leading: 1.72; /* texte clair sur fond sombre : un peu plus d'air */
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10171d;
+  --surface: #17212a;
+  --surface-2: #1f2c37;
+  --text: #e6ecf1;
+  --text-muted: #a3b3c1;
+  --border: #2e3d4a;
+  --code-bg: #1a2630;
+  --accent: #84cbdb;
+  --accent-soft: #16323b;
+  --accent-text: #06202a;
+  --ok: #b9cf70;
+  --ok-soft: #263214;
+  --warn: #f0cf72;
+  --warn-soft: #3a3010;
+  --note: #f2b27a;
+  --ko: #f2b8b5;
+  --ko-soft: #3a1c1b;
+  --m1: #29c9fa; --m2: #fe9b61; --m3: #f292d3; --m4: #c4a4fe;
+  --m5: #dab33a; --m6: #0fd4bb; --m7: #ff9595; --m8: #99c965;
+  --shadow: 0 2px 4px rgb(0 0 0 / .3), 0 12px 28px rgb(0 0 0 / .4);
+  --leading: 1.72;
+  color-scheme: dark;
+}

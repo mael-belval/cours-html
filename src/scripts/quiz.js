@@ -26,7 +26,16 @@
     scope.querySelectorAll(".quiz__mark").forEach((m) => m.remove());
   }
 
+  // Identifiant stable d'un quiz : « nom-de-page#numéro » (numéro = rang du quiz dans la page, à partir de 1).
+  // Il n'est mémorisé qu'en cas de score parfait (« réussi »), jamais retiré ensuite : voir window.R102.progress.
+  function quizId(form) {
+    const page = (location.pathname.match(/([^/]+?)(?:\.html)?$/) || [])[1] || "index";
+    const n = [...document.querySelectorAll("[data-quiz]")].indexOf(form) + 1;
+    return `${page.replace(/[^\w-]/g, "-")}#${n}`;
+  }
+
   function init(form) {
+    const id = quizId(form);
     const questions = [...form.querySelectorAll("fieldset[data-answer]")];
     const score = form.querySelector(".quiz__score");
 
@@ -50,6 +59,7 @@
         const ratio = good / questions.length;
         const word = ratio === 1 ? "Parfait !" : ratio >= 0.6 ? "Bien joué." : "Relis la partie concernée et retente.";
         score.textContent = `Score : ${good} / ${questions.length} — ${word}`;
+        if (ratio === 1 && window.R102) window.R102.progress.markQuizDone(id);
       }
     });
 

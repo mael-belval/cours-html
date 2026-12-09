@@ -4,6 +4,7 @@ import Callout from '../../components/Callout.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
@@ -11,7 +12,7 @@ import Quiz from '../../components/Quiz.astro';
   <Fragment slot="lead">Une page qui ne s'affiche pas comme prévu n'est pas un mystère : le navigateur sait dire pourquoi. Il suffit d'apprendre où regarder.</Fragment>
   <Fragment slot="sources">Complément transversal : utile dès le module 2 et indispensable pour le projet.</Fragment>
 
-      <h2 id="methode">La démarche</h2>
+      <h2 id="methode">La démarche <Level level="core" /></h2>
       <ol class="steps">
         <li><strong>Observer</strong> : qu'est-ce qui est attendu ? Qu'est-ce qui s'affiche ?</li>
         <li><strong>Localiser</strong> : quel élément, quelle règle, quelle requête est en cause ?</li>
@@ -21,7 +22,7 @@ import Quiz from '../../components/Quiz.astro';
       </ol>
       <p>Les outils de développement s'ouvrent avec <kbd>F12</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>I</kbd>, clic droit → <em>Inspecter</em>).</p>
 
-      <h2 id="source-dom">Code source ou DOM ?</h2>
+      <h2 id="source-dom">Code source ou DOM ? <Level level="core" /></h2>
       <p>Il y a deux façons de regarder une page, et elles ne montrent pas la même chose :</p>
       <div class="table-wrap">
         <table>
@@ -36,8 +37,8 @@ import Quiz from '../../components/Quiz.astro';
           </tbody>
         </table>
       </div>
-      <p>Essaie : clique sur « Ouvrir ↗ » pour voir cette page dans un nouvel onglet (où le JavaScript s'exécute), puis compare <kbd>Ctrl</kbd> + <kbd>U</kbd> et l'onglet <em>Éléments</em>. Le tableau et le paragraphe ajouté par le script n'existent que dans l'un des deux.</p>
-      <Playground height="9rem" tabs={["html"]} html={`<table>
+      <p>Essaie : clique sur « Ouvrir ↗ » pour voir cette page dans un nouvel onglet (où le JavaScript s'exécute, dans un espace isolé qui n'a aucun accès au site), puis compare <kbd>Ctrl</kbd> + <kbd>U</kbd> et l'onglet <em>Éléments</em>. Le tableau et le paragraphe ajouté par le script n'existent que dans l'un des deux.</p>
+      <Playground height="9rem" tabs={["html"]} tabScripts html={`<table>
   <tr><td>Une ligne mal construite</td></tr>
 </table>
 <p id="cible">Texte écrit dans le fichier.</p>
@@ -46,7 +47,7 @@ import Quiz from '../../components/Quiz.astro';
 </script>`} />
       <p>Le code source te dit ce que tu as écrit ; le DOM te dit ce que le navigateur en a fait. C'est le DOM qu'il faut regarder pour comprendre un affichage.</p>
 
-      <h2 id="elements">L'onglet Éléments</h2>
+      <h2 id="elements">L'onglet Éléments <Level level="core" /></h2>
       <p>Il affiche le DOM à gauche et les informations de style de l'élément sélectionné à droite. Sélectionne un élément avec la flèche en haut du panneau, puis regarde les sous-onglets :</p>
       <h3 id="styles">Styles : appliqués, surchargés, calculés</h3>
       <ul>
@@ -60,7 +61,7 @@ import Quiz from '../../components/Quiz.astro';
       <h3 id="appareil">Simuler un mobile</h3>
       <p><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>M</kbd> active le <strong>mode appareil</strong> : la page est rendue dans une fenêtre de la taille choisie (modèle prédéfini ou largeur libre). Tu y testes les breakpoints, l'orientation et le comportement tactile. Recharge la page après avoir changé de taille si un script dépend de la largeur. Teste au moins aux largeurs de 320, 375, 768 et 1 024 px.</p>
 
-      <h2 id="reseau">L'onglet Réseau</h2>
+      <h2 id="reseau">L'onglet Réseau <Level level="core" /></h2>
       <p>Il liste toutes les requêtes émises pour charger la page (rappel : <a href="internet-web.html#http">le dialogue HTTP</a>). Ouvre-le <em>avant</em> de recharger la page. Chaque ligne indique le nom de la ressource, son <strong>statut</strong>, son type, sa taille et sa durée.</p>
       <div class="table-wrap">
         <table>
@@ -77,12 +78,12 @@ import Quiz from '../../components/Quiz.astro';
       <ul>
         <li>Les lignes en erreur (statut <code>4xx</code> ou <code>5xx</code>) sont signalées en rouge <em>et</em> par leur code : on les repère aussi en filtrant ou en triant sur la colonne <em>Statut</em>.</li>
         <li>Un <code>404</code> sur une feuille de styles ou une image est presque toujours un <strong>chemin relatif faux</strong> : l'adresse affichée dans la colonne <em>Nom</em> ou en cliquant sur la ligne (<em>Request URL</em>) montre ce que le navigateur a réellement demandé, à comparer avec l'emplacement du fichier.</li>
-        <li>Un statut <code>304</code> ou la mention « mémoire cache » indique que la copie locale a été réutilisée.</li>
+        <li>La mention « mémoire cache » indique qu'une copie encore fraîche a été utilisée sans requête ; un statut <code>304</code> indique une requête de revalidation, après laquelle la copie locale a été réutilisée.</li>
         <li>Cocher <em>Désactiver le cache</em> force de nouveaux téléchargements : utile quand une modification de CSS « ne passe pas ».</li>
         <li>L'onglet <em>Console</em> signale aussi ces erreurs (« Failed to load resource: 404 ») et les erreurs JavaScript.</li>
       </ul>
 
-      <h2 id="validateurs">Les validateurs du W3C</h2>
+      <h2 id="validateurs">Les validateurs du W3C <Level level="extra" /></h2>
       <p>Les outils précédents montrent l'effet d'un problème ; les <strong>validateurs</strong> vérifient que ton code respecte la syntaxe des standards :</p>
       <ul>
         <li>le <a href="https://validator.w3.org/">validateur HTML</a> accepte une adresse, un fichier ou du code collé (onglets <em>Validate by URI</em>, <em>File Upload</em>, <em>Direct Input</em>) ;</li>
@@ -128,7 +129,7 @@ import Quiz from '../../components/Quiz.astro';
         </Fragment>
       </Exercise>
 
-      <Exercise name="debug/specificite" id="exo-specificite" title="Résoudre un conflit de spécificité CSS"
+      <Exercise name="debug/specificite" requires="la cascade et la spécificité (module 4)" id="exo-specificite" title="Résoudre un conflit de spécificité CSS"
         hints={[
           `Dans le panneau Styles, quelle déclaration est barrée ? Quelle règle l'emporte à sa place ?`,
           `Calcule la spécificité des deux sélecteurs en conflit : un identifiant pèse plus qu'une classe.`,
@@ -160,7 +161,7 @@ p { color: #6b7280; }
         </Fragment>
       </Exercise>
 
-      <Exercise name="debug/debordement" id="exo-debordement" title="Diagnostiquer un débordement horizontal sur mobile"
+      <Exercise name="debug/debordement" requires="les images et unités adaptables (module 6)" id="exo-debordement" title="Diagnostiquer un débordement horizontal sur mobile"
         hints={[
           `Ouvre l'aperçu dans un onglet, passe en mode appareil à 360 px de large : une barre de défilement horizontal apparaît. Qui est plus large que l'écran ?`,
           `Dans la console, cette commande liste les éléments qui dépassent : [...document.querySelectorAll("*")].filter(e => e.getBoundingClientRect().right > innerWidth)`,

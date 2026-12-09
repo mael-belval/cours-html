@@ -5,13 +5,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="mise-en-page" description={"Module 5 : box model, flux, position, float, Flexbox et CSS Grid avec des démos interactives et des exercices."}>
   <Fragment slot="lead">Chaque élément est une boîte. Ce module explique comment ces boîtes se dimensionnent, puis comment les placer : flux normal, position, float, et surtout Flexbox et Grid.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 3 et le TD3.</Fragment>
-      <h2 id="box-model">Le box model <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="box-model">Le box model <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Un élément HTML est une boîte composée, de l'intérieur vers l'extérieur :</p>
       <ul>
         <li>du <strong>contenu</strong>, dont on fixe la taille avec <code>width</code> / <code>height</code> ;</li>
@@ -40,7 +41,7 @@ import Quiz from '../../components/Quiz.astro';
         </Disclosure>
       </Exercise>
 
-      <h2 id="flux">Le flux : block et inline</h2>
+      <h2 id="flux">Le flux : block et inline <Level level="core" /></h2>
       <p>Sans CSS, le navigateur affiche les éléments dans l'ordre du code, c'est le <strong>flux normal</strong> :</p>
       <div class="two-col">
         <div class="card">
@@ -68,14 +69,14 @@ import Quiz from '../../components/Quiz.astro';
   width: 120px;
 }`} />
 
-      <h2 id="position">La propriété position <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="position">La propriété position <span class="section-kind section-kind--demo">Démo</span> <Level level="extra" /></h2>
       <p>On peut sortir un élément de sa place dans le flux avec <code>position</code>, puis le placer avec <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>.</p>
       <Demo name="position" />
       <Callout variant="warn" title="Le duo à retenir">
         <p>Parent en <code>position: relative</code> (sans décalage) + enfant en <code>position: absolute</code> = l'enfant se place par rapport au parent. Pratique pour un badge sur une image, une croix de fermeture… Mais pas pour construire toute la mise en page : on utilise Flexbox ou Grid.</p>
       </Callout>
 
-      <h2 id="float">Les flottants</h2>
+      <h2 id="float">Les flottants <Level level="extra" /></h2>
       <p><code>float: left</code> (ou <code>right</code>) colle un élément d'un côté et laisse le contenu suivant « couler » autour. Historiquement utilisé pour faire des colonnes, il sert aujourd'hui surtout à habiller une image avec du texte.</p>
       <Playground height="13rem" tabs={["css", "html"]} html={`<img src="https://picsum.photos/id/237/240/180" alt="Un chiot noir">
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur.</p>`} css={`img {
@@ -84,7 +85,7 @@ import Quiz from '../../components/Quiz.astro';
   width: 120px;
 }`} />
 
-      <h2 id="flexbox">Flexbox <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="flexbox">Flexbox <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Placer des éléments à coups de largeurs, marges et flottants atteint vite ses limites (« s'arracher les cheveux » pour centrer verticalement…). <strong>Flexbox</strong> place des éléments <strong>sur un axe</strong> (une ligne ou une colonne). On l'active sur le <strong>parent</strong> :</p>
       <CodeBlock code={`.conteneur { display: flex; }   /* tous les enfants directs deviennent des « flex items » */`} />
       <ul>
@@ -143,7 +144,7 @@ header nav a { color: white; margin-left: 1em; }
         </Disclosure>
       </Exercise>
 
-      <h2 id="grid">CSS Grid <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="grid">CSS Grid <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Là où Flexbox gère <strong>un axe</strong>, Grid découpe l'espace en <strong>deux dimensions</strong> : lignes et colonnes, comme un tableau. Supporté par tous les navigateurs depuis 2017.</p>
       <CodeBlock code={`.wrapper {
   display: grid;
@@ -198,7 +199,7 @@ footer { grid-area: pied; }`} />
         </Disclosure>
       </Exercise>
 
-      <h2 id="choisir">Quel outil choisir ?</h2>
+      <h2 id="choisir">Quel outil choisir ? <Level level="core" /></h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Besoin</th><th scope="col">Outil</th></tr></thead>
@@ -258,7 +259,7 @@ main {
         </Fragment>
       </Exercise>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure><Fragment slot="summary">Le reset <code>box-sizing</code> universel</Fragment>
         <p>Beaucoup de projets (dont Bootstrap) commencent par cette règle, pour que <code>width</code> inclue toujours padding et bordure :</p>
         <CodeBlock code={`*, *::before, *::after { box-sizing: border-box; }`} />

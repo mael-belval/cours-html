@@ -5,9 +5,24 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "npm run build && playwright test",
+    "test:only": "playwright test",
+    "test:install": "playwright install chromium",
+    "check:links": "node scripts/check-links.mjs",
+    "check:html": "node scripts/check-html.mjs",
+    "check": "npm run build && npm run check:links && npm run check:html && playwright test"
   },
   "dependencies": {
     "astro": "^7.4.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "html-validate": "^11.27.0"
+  },
+  "engines": {
+    "node": ">=22.22.0",
+    "npm": ">=9.6.5"
   }
 }

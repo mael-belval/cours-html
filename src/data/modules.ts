@@ -70,14 +70,14 @@ export const moduleInfo: Record<string, ModuleInfo> = {
       "Être capable de choisir le <code>type</code> de champ adapté à une donnée (e-mail, nombre, date, choix unique, choix multiple).",
       "Être capable de prédire l'URL ou le corps de la requête envoyée selon <code>method</code>, <code>action</code> et les attributs <code>name</code>.",
       "Être capable de poser les contraintes de validation native adaptées (<code>required</code>, <code>min</code>, <code>pattern</code>…).",
-      "Être capable d'expliquer pourquoi la validation côté client ne suffit pas."
+      "Être capable d'expliquer pourquoi la validation côté client ne suffit pas, et la différence entre validation syntaxique et validation métier."
     ],
     summary: [
       "<code>&lt;form&gt;</code> regroupe des champs ; <code>action</code> donne l'URL cible, <code>method</code> la méthode (<code>get</code> par défaut).",
       "Seuls les champs ayant un attribut <strong><code>name</code></strong> sont envoyés, sous la forme <code>name=value</code>.",
       "<code>&lt;label for&gt;</code> ou un label englobant relie le texte au champ : zone cliquable plus grande et champ annoncé par les lecteurs d'écran. Le <code>placeholder</code> ne remplace pas le label.",
       "<code>fieldset</code> + <code>legend</code> regroupent des champs liés (boutons radio, cases à cocher).",
-      "La validation native (<code>required</code>, <code>type</code>, <code>min</code>, <code>max</code>, <code>pattern</code>…) aide l'utilisateur mais <strong>ne remplace jamais</strong> la validation côté serveur."
+      "La validation native (<code>required</code>, <code>type</code>, <code>min</code>, <code>max</code>, <code>pattern</code>…) aide l'utilisateur mais <strong>ne remplace pas</strong> la validation côté serveur, qui reste indispensable (forme des données, puis règles métier)."
     ],
     refs: [
       { label: "MDN — Guide des formulaires web", href: `${LEARN}/Extensions/Forms` },

@@ -5,13 +5,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="bootstrap" description={"Module 7 : le framework CSS Bootstrap 5.3, rôle d'un framework, correspondance classes et CSS, grille à 12 colonnes, composants, avantages et limites."}>
   <Fragment slot="lead">Un framework CSS fournit des styles prêts à l'emploi : on compose sa page avec des classes plutôt que d'écrire tout le CSS soi-même. Bootstrap est le plus répandu, et il est demandé dans le projet.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 3.</Fragment>
-      <h2 id="role">À quoi sert un framework CSS ?</h2>
+      <h2 id="role">À quoi sert un framework CSS ? <Level level="core" /></h2>
       <p>Écrire tout le CSS d'un site à la main est possible, mais on retombe souvent sur les mêmes problèmes. Un framework CSS en propose une solution déjà testée :</p>
       <ul>
         <li><strong>Une base cohérente</strong> : typographie, espacements, couleurs et boutons identiques sur toutes les pages.</li>
@@ -24,7 +25,7 @@ import Quiz from '../../components/Quiz.astro';
         <p>Tout ce module, les aperçus du site et les exercices utilisent <strong>Bootstrap 5.3</strong> (version 5.3.3). Les noms de classes ont changé entre versions : un tutoriel écrit pour Bootstrap 4 ou 3 contient des classes qui ne marchent plus (<code>ml-3</code> devient <code>ms-3</code>, <code>data-toggle</code> devient <code>data-bs-toggle</code>…). Consulte toujours la <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">documentation de la version 5.3</a>, et vérifie l'adresse : <code>/docs/5.3/</code>.</p>
       </Callout>
 
-      <h2 id="installation">Installation</h2>
+      <h2 id="installation">Installation <Level level="extra" /></h2>
       <p>Le plus simple : lier la feuille de styles depuis un CDN (<em>Content Delivery Network</em>, un réseau de serveurs qui distribue des fichiers), dans le <code>&lt;head&gt;</code>, <strong>avant</strong> ta propre feuille (pour pouvoir surcharger ses styles).</p>
       <CodeBlock code={`<head>
   <meta charset="utf-8">
@@ -39,7 +40,7 @@ import Quiz from '../../components/Quiz.astro';
 </body>`} />
       <p>Tu peux aussi <a href="https://getbootstrap.com/docs/5.3/getting-started/download/">télécharger les fichiers</a> et les placer dans ton dossier <code>css/</code> et <code>js/</code> : le site fonctionnera alors hors ligne.</p>
 
-      <h2 id="correspondance">Des classes, c'est du CSS</h2>
+      <h2 id="correspondance">Des classes, c'est du CSS <Level level="core" /></h2>
       <p>Une classe Bootstrap n'est pas magique : c'est une règle CSS écrite à l'avance. Tu peux le vérifier dans les outils de développement (onglet <em>Éléments</em>, panneau <em>Styles</em>).</p>
       <div class="table-wrap">
         <table>
@@ -62,7 +63,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>Les classes utilitaires (<code>p-3</code>, <code>d-flex</code>…) se terminent par <code>!important</code> dans Bootstrap : c'est ce qui leur permet de passer devant presque toutes les autres règles (voir <a href="css-bases.html#conflits">la cascade</a>).</p>
 
-      <h2 id="breakpoints">Les breakpoints</h2>
+      <h2 id="breakpoints">Les breakpoints <Level level="core" /></h2>
       <p>Bootstrap définit des largeurs d'écran standard, les <strong>points de rupture</strong>. Ils servent à changer le comportement d'un élément selon le support.</p>
       <div class="table-wrap">
         <table>
@@ -79,7 +80,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>Une classe avec un infixe s'applique <strong>à partir de</strong> ce breakpoint et au-delà (approche <em>mobile-first</em>).</p>
 
-      <h2 id="grille">Containers et grille <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="grille">Containers et grille <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Dans la structure standard, trois niveaux s'emboîtent : <code>.container</code> → <code>.row</code> → <code>.col-*</code>.</p>
       <ul>
         <li><code>.container</code> centre le contenu et limite sa largeur selon le breakpoint ; <code>.container-fluid</code> occupe toujours 100 %.</li>
@@ -105,7 +106,7 @@ import Quiz from '../../components/Quiz.astro';
 }`} />
       <p>Les <strong>gutters</strong> (gouttières) règlent l'espace entre colonnes : <code>g-0</code> à <code>g-5</code>, ou seulement horizontal (<code>gx-*</code>) / vertical (<code>gy-*</code>), sur la <code>.row</code>.</p>
 
-      <h2 id="composants">Composants</h2>
+      <h2 id="composants">Composants <Level level="extra" /></h2>
       <p>Bootstrap fournit une bibliothèque de composants : boutons, cartes, barres de navigation, alertes, formulaires… Ici, Bootstrap est réellement chargé dans l'aperçu : modifie les classes (<code>btn-primary</code> → <code>btn-outline-danger</code>, <code>bg-dark</code> → <code>bg-success</code>…).</p>
       <Playground height="14rem" stacked bootstrap html={`<nav class="navbar navbar-expand bg-dark" data-bs-theme="dark">
   <div class="container">
@@ -188,7 +189,7 @@ import Quiz from '../../components/Quiz.astro';
         </Disclosure>
       </Exercise>
 
-      <h2 id="comparaison">Même interface, deux méthodes</h2>
+      <h2 id="comparaison">Même interface, deux méthodes <Level level="core" /></h2>
       <p>Pour mesurer ce qu'apporte un framework, réalise <strong>deux fois</strong> la même interface : une page « Nos offres » avec deux cartes qui s'empilent sur mobile et se placent côte à côte à partir de 768 px. D'abord en CSS natif, puis avec Bootstrap.</p>
 
       <Exercise name="bootstrap/natif" id="exo-comparaison-natif" title="Exercice — Étape 1 : en CSS natif"
@@ -289,7 +290,7 @@ article a {
         <p>Le framework fait gagner du temps pour les cas courants. Le CSS natif donne un contrôle total et allège la page : les deux se complètent, et il faut comprendre le CSS pour bien utiliser Bootstrap.</p>
       </Disclosure>
 
-      <h2 id="conclusion">Avantages et limites d'un framework CSS</h2>
+      <h2 id="conclusion">Avantages et limites d'un framework CSS <Level level="core" /></h2>
       <div class="two-col">
         <div class="card">
           <h3>CSS « à la main »</h3>
@@ -324,7 +325,7 @@ article a {
       </ul>
       <p>Dans le projet : utilise Bootstrap pour la structure et quelques composants, et ta propre feuille de styles pour la charte graphique.</p>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="Les classes utilitaires">
         <p>Bootstrap propose des classes pour presque chaque propriété : marges (<code>mt-3</code>, <code>px-2</code>, <code>mx-auto</code>), affichage (<code>d-none d-md-block</code> : caché sur mobile, visible à partir de md), flex (<code>d-flex justify-content-between align-items-center</code>), texte (<code>text-center</code>, <code>fw-bold</code>), couleurs (<code>bg-light</code>, <code>text-primary</code>).</p>
         <p>Échelle des espacements : 0 = 0, 1 = 0,25rem, 2 = 0,5rem, 3 = 1rem, 4 = 1,5rem, 5 = 3rem. Côtés : <code>t</code> top, <code>b</code> bottom, <code>s</code> start (gauche), <code>e</code> end (droite), <code>x</code> horizontal, <code>y</code> vertical.</p>

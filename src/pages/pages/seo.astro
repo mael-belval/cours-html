@@ -5,17 +5,18 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="seo" description={"Module 9 : le référencement naturel (SEO), exploration, indexation et positionnement, balises title et meta description, sémantique, sitemap.xml, robots.txt et PageSpeed Insights."}>
   <Fragment slot="lead">Le <em>Search Engine Optimization</em> regroupe les techniques qui améliorent la visibilité d'un site dans les résultats des moteurs de recherche, sans payer de publicité.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
-      <h2 id="principe">Le principe</h2>
+      <h2 id="principe">Le principe <Level level="core" /></h2>
       <p>Les moteurs de recherche envoient des robots (<em>crawlers</em>) qui parcourent le Web de lien en lien, lisent le code des pages et les classent. Ils ne « voient » pas la page comme toi : ils analysent d'abord son HTML (certains exécutent aussi le JavaScript, mais plus tard et de façon moins fiable). Un HTML clair, sémantique et rapide à charger est donc la base du référencement.</p>
       <p>Le SEO est un travail de long terme : les effets se mesurent en semaines, voire en mois. Un bon point de départ : le <a href="https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/referencement/guide-du-debutant-en-referencement">guide du débutant de France Num</a>.</p>
 
-      <h2 id="trois-etapes">Explorer, indexer, positionner</h2>
+      <h2 id="trois-etapes">Explorer, indexer, positionner <Level level="core" /></h2>
       <p>On parle souvent du « référencement » comme d'une seule chose. Il y a en réalité trois étapes distinctes, qui n'ont pas les mêmes leviers :</p>
       <div class="table-wrap">
         <table>
@@ -33,7 +34,7 @@ import Quiz from '../../components/Quiz.astro';
         <p>Un site correctement construit (HTML propre, rapide, sitemap, titres soignés) remplit les <em>conditions nécessaires</em> pour être exploré et compris. Mais le classement dépend aussi de la concurrence, de la qualité du contenu et de la notoriété du site. Personne ne peut garantir une première place : méfie-toi des promesses contraires.</p>
       </Callout>
 
-      <h2 id="bonnes-pratiques">Les bonnes pratiques</h2>
+      <h2 id="bonnes-pratiques">Les bonnes pratiques <Level level="core" /></h2>
       <ul class="checklist">
         <li>✔ Un code source épuré, et un site navigable même sans JavaScript.</li>
         <li>✔ Un temps de chargement faible (images optimisées, peu de scripts).</li>
@@ -45,11 +46,11 @@ import Quiz from '../../components/Quiz.astro';
       </ul>
       <p>Retrouve l'ensemble des bonnes pratiques de code, d'accessibilité et de performance dans la page <a href="bonnes-pratiques.html">Bonnes pratiques</a>, en particulier <a href="bonnes-pratiques.html#performance">soigner la performance</a>.</p>
 
-      <h2 id="title-description">Titre et description <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="title-description">Titre et description <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Le <code>&lt;title&gt;</code> et la <code>&lt;meta name="description"&gt;</code> sont souvent repris tels quels dans la page de résultats. Ils doivent donner envie de cliquer. Au-delà d'environ 60 et 160 caractères, ils sont tronqués.</p>
       <Demo name="serp" />
 
-      <h2 id="semantique">La sémantique</h2>
+      <h2 id="semantique">La sémantique <Level level="core" /></h2>
       <div class="two-col">
         <div>
           <h3>✗ Illisible pour un robot</h3>
@@ -76,7 +77,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>Les deux versions peuvent avoir exactement le même rendu. Mais seule la seconde dit au moteur ce qui est le titre principal, la navigation, le contenu.</p>
 
-      <h2 id="sitemap-robots">sitemap.xml et robots.txt <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="sitemap-robots">sitemap.xml et robots.txt <span class="section-kind section-kind--demo">Démo</span> <Level level="extra" /></h2>
       <ul>
         <li><strong><code>sitemap.xml</code></strong> recense principalement les <strong>URL</strong> du site, avec parfois des métadonnées (date de dernière modification <code>lastmod</code>…). Il aide les robots à découvrir les pages, sans garantir qu'elles seront explorées ni indexées.</li>
         <li><strong><code>robots.txt</code></strong>, placé à la racine du site, indique aux robots ce qu'ils peuvent ou ne peuvent pas <em>explorer</em>. Ce n'est ni une protection (n'importe qui peut ouvrir l'URL), ni un moyen fiable d'empêcher l'<em>indexation</em> : une URL bloquée peut rester dans l'index si d'autres sites pointent vers elle. Pour exclure une page de l'index, on utilise <code>&lt;meta name="robots" content="noindex"&gt;</code> sur une page que le robot peut explorer.</li>
@@ -85,7 +86,7 @@ import Quiz from '../../components/Quiz.astro';
       <Demo name="robots" />
       <p>D'autres fichiers « à la racine » existent (<code>security.txt</code>, <code>humans.txt</code>, <code>ads.txt</code>…) : voir <a href="https://robots-txt.com/">robots-txt.com</a>.</p>
 
-      <h2 id="pagespeed">Mesurer : PageSpeed Insights</h2>
+      <h2 id="pagespeed">Mesurer : PageSpeed Insights <Level level="extra" /></h2>
       <p><a href="https://pagespeed.web.dev/">PageSpeed Insights</a> (Google) analyse une page en ligne et donne quatre scores sur 100, en version mobile et ordinateur : <strong>performances</strong>, <strong>accessibilité</strong>, <strong>bonnes pratiques</strong> et <strong>SEO</strong>, avec des explications et des conseils pour les améliorer.</p>
       <p>Le même outil, appelé <strong>Lighthouse</strong>, est intégré à Chrome : <kbd>F12</kbd> → onglet <em>Lighthouse</em>. Il fonctionne aussi sur un fichier local : idéal pour tester ton projet avant le rendu.</p>
 
@@ -134,7 +135,7 @@ import Quiz from '../../components/Quiz.astro';
         </Disclosure>
       </Exercise>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="Des URL lisibles">
         <p><code>/produits/pain-au-levain.html</code> est plus parlant (pour l'humain comme pour le robot) que <code>/page.php?id=482</code>. Dans le projet : des noms de fichiers en minuscules, sans espaces ni accents, avec des tirets.</p>
       </Disclosure>

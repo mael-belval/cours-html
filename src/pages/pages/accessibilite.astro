@@ -5,13 +5,14 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
 <Page id="accessibilite" description={"Module 8 : accessibilité numérique, cadre légal, RGAA, simulation de handicaps visuels, contrastes, navigation clavier et ARIA."}>
   <Fragment slot="lead">Rendre un site utilisable par tous, y compris les personnes en situation de handicap. Une obligation légale… et surtout une marque de qualité : ce qui est accessible est plus simple à utiliser pour tout le monde.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 4.</Fragment>
-      <h2 id="definition">Définition</h2>
+      <h2 id="definition">Définition <Level level="core" /></h2>
       <p>Un site accessible respecte quatre principes (issus des WCAG, <em>Web Content Accessibility Guidelines</em>) :</p>
       <div class="two-col">
         <div class="card"><h3>Perceptible</h3><p>L'information est perçue par au moins un sens : texte alternatif pour les images, sous-titres pour les vidéos, contrastes suffisants.</p></div>
@@ -21,7 +22,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>Les handicaps concernés sont variés : daltonisme, malvoyance, cécité, surdité, handicap moteur, troubles cognitifs… et aussi les situations temporaires (bras cassé, soleil sur l'écran, environnement bruyant).</p>
 
-      <h2 id="loi">Ce que dit la loi</h2>
+      <h2 id="loi">Ce que dit la loi <Level level="extra" /></h2>
       <ol class="timeline">
         <li><time datetime="2005-02-11">2005</time><button type="button" data-toggle aria-expanded="false">Loi pour l'égalité des droits et des chances<span class="tl-detail">Article 47 : les services de communication en ligne des services publics (puis des entreprises au-delà d'un certain chiffre d'affaires) doivent être accessibles.</span></button></li>
         <li><time datetime="2012">2012</time><button type="button" data-toggle aria-expanded="false">Le RGAA devient la référence<span class="tl-detail">Les sites publics doivent suivre le Référentiel Général d'Amélioration de l'Accessibilité.</span></button></li>
@@ -34,15 +35,15 @@ import Quiz from '../../components/Quiz.astro';
         <li>Au travail aussi : l'article L5213-6 du Code du travail impose à l'employeur que les logiciels utilisés par les personnes handicapées soient accessibles.</li>
       </ul>
 
-      <h2 id="simulation">Se mettre à la place <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="simulation">Se mettre à la place <span class="section-kind section-kind--demo">Démo</span> <Level level="extra" /></h2>
       <p>Environ 8 % des hommes et 0,5 % des femmes ont une forme de daltonisme. Choisis une simulation et regarde ce qui devient illisible :</p>
       <Demo name="vision" />
 
-      <h2 id="contraste">Les contrastes <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="contraste">Les contrastes <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Les WCAG mesurent le contraste entre texte et fond par un ratio de 1:1 (aucun contraste) à 21:1 (noir sur blanc). Le niveau <strong>AA</strong>, visé par le RGAA, exige au moins <strong>4,5:1</strong> pour le texte courant et <strong>3:1</strong> pour le grand texte. Le gris clair sur blanc, très à la mode, échoue souvent !</p>
       <Demo name="contrast" />
 
-      <h2 id="clavier">La navigation au clavier</h2>
+      <h2 id="clavier">La navigation au clavier <Level level="core" /></h2>
       <p>Beaucoup de personnes n'utilisent pas de souris (handicap moteur, lecteur d'écran, utilisateurs avancés). Clique dans l'aperçu, puis navigue avec <kbd>Tab</kbd> et active avec <kbd>Entrée</kbd> ou <kbd>Espace</kbd> :</p>
       <Playground height="12rem" html={`<p>
   <button>Vrai bouton</button>
@@ -69,7 +70,7 @@ import Quiz from '../../components/Quiz.astro';
         <p>Recharge la page et appuie sur <kbd>Tab</kbd> : le premier élément est un lien « Aller au contenu », qui permet de sauter le menu. C'est un « lien d'évitement ».</p>
       </Callout>
 
-      <h2 id="regles">Quelques règles simples</h2>
+      <h2 id="regles">Quelques règles simples <Level level="core" /></h2>
       <ul class="checklist">
         <li>✔ Un texte alternatif (<code>alt</code>) pour chaque image porteuse d'information ; <code>alt=""</code> pour une image purement décorative.</li>
         <li>✔ Quand une image est le seul contenu d'un lien (un logo cliquable), son <code>alt</code> décrit la <strong>destination</strong> du lien (« Accueil »), pas l'image.</li>
@@ -87,7 +88,7 @@ import Quiz from '../../components/Quiz.astro';
 <input type="email" id="email" name="email">`} />
       <p>Le <code>for</code> du label correspond à l'<code>id</code> du champ. Bonus : cliquer sur le texte place le curseur dans le champ (zone de clic plus grande sur mobile). Un <code>placeholder</code> ne remplace pas un label : il disparaît dès qu'on tape.</p>
 
-      <h2 id="aria">WAI-ARIA</h2>
+      <h2 id="aria">WAI-ARIA <Level level="extra" /></h2>
       <p>ARIA (<em>Accessible Rich Internet Applications</em>) est une spécification du W3C qui ajoute de la sémantique quand HTML ne suffit pas, notamment pour les composants dynamiques :</p>
       <ul>
         <li>des <strong>rôles</strong> : la fonction d'un élément (<code>role="dialog"</code>, <code>role="tablist"</code>…) ;</li>
@@ -98,10 +99,10 @@ import Quiz from '../../components/Quiz.astro';
         <p>Ne pas utiliser ARIA si une balise HTML native fait déjà le travail. Un <code>&lt;button&gt;</code> vaut mieux qu'un <code>&lt;div role="button" tabindex="0"&gt;</code>. Pour en savoir plus : <a href="https://developer.mozilla.org/fr/docs/Learn/Accessibility/WAI-ARIA_basics">les bases de WAI-ARIA sur MDN</a>.</p>
       </Callout>
 
-      <h2 id="vrai-faux">Vrai ou faux : cette « slide » est-elle accessible ?</h2>
+      <h2 id="vrai-faux">Vrai ou faux : cette « slide » est-elle accessible ? <Level level="core" /></h2>
       <p>Clique sur chaque zone qui te semble poser problème. Il y en a quatre.</p>
       <Demo name="spot">
-        <div class="spot-slide">
+        <div class="spot-slide" data-a11y-demo>
           <div>
             <button type="button" data-spot="contraste" class="spot-contrast"><strong>Nos horaires d'ouverture</strong><br>Du lundi au vendredi, de 9 h à 18 h.</button>
             <button type="button" data-spot="justifie" class="spot-justify">Notre équipe vous accueille dans un cadre agréable et chaleureux. Pour toute demande particulière concernant nos services, nos tarifs ou une prise de rendez-vous, n'hésitez pas à nous contacter par téléphone ou à passer directement en boutique.</button>
@@ -167,11 +168,11 @@ import Quiz from '../../components/Quiz.astro';
         </Disclosure>
       </Exercise>
 
-      <h2 id="au-dela">Pas seulement les sites</h2>
+      <h2 id="au-dela">Pas seulement les sites <Level level="extra" /></h2>
       <p>L'accessibilité concerne tous les documents numériques : PDF, présentations, e-mails… PowerPoint et Word intègrent un <strong>vérificateur d'accessibilité</strong> (onglet <em>Révision</em>) qui signale les images sans texte alternatif, les contrastes faibles, l'ordre de lecture…</p>
       <p>Pour rire (jaune) : <a href="https://userinyerface.com">User Inyerface</a>, un site volontairement conçu avec toutes les pires pratiques d'ergonomie. Combien de temps pour remplir le formulaire ?</p>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="Tester avec un lecteur d'écran">
         <p>Windows : <a href="https://www.nvaccess.org/">NVDA</a> (gratuit) ou le Narrateur (<kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>Entrée</kbd>). macOS / iOS : VoiceOver (<kbd>Cmd</kbd> + <kbd>F5</kbd>). Android : TalkBack. Ferme les yeux et essaie de t'inscrire sur ton propre site…</p>
       </Disclosure>

@@ -4,6 +4,7 @@ import Callout from '../../components/Callout.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import Exercise from '../../components/Exercise.astro';
+import Level from '../../components/Level.astro';
 import Playground from '../../components/Playground.astro';
 import Quiz from '../../components/Quiz.astro';
 ---
@@ -11,7 +12,7 @@ import Quiz from '../../components/Quiz.astro';
   <Fragment slot="lead">Avant d'écrire une ligne de HTML, on se demande pour qui l'on construit et ce que ces personnes veulent faire. C'est le point de départ du maquettage du TD1 et de ton projet.</Fragment>
   <Fragment slot="sources">Complète le TD1 (observation de sites et maquettage).</Fragment>
 
-      <h2 id="besoin">Besoin utilisateur et solution technique</h2>
+      <h2 id="besoin">Besoin utilisateur et solution technique <Level level="core" /></h2>
       <p>Un <strong>besoin utilisateur</strong> décrit ce que la personne cherche à accomplir et pourquoi, sans dire comment. Une <strong>solution technique</strong> est une façon d'y répondre. Les confondre est l'erreur la plus fréquente : on code une réponse sans avoir vérifié la question.</p>
       <div class="table-wrap">
         <table>
@@ -26,7 +27,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>Un besoin se formule souvent ainsi : <em>« En tant que [qui], je veux [faire quoi] afin de [pourquoi]. »</em> Plusieurs solutions techniques peuvent y répondre : c'est ensuite que l'on choisit, avec les contraintes du projet.</p>
 
-      <h2 id="personas">Personas et scénarios</h2>
+      <h2 id="personas">Personas et scénarios <Level level="extra" /></h2>
       <p>Un <strong>persona</strong> est un utilisateur type, fictif mais réaliste, construit à partir d'observations (entretiens, statistiques). Il rend les besoins concrets et évite de concevoir « pour tout le monde ». Un <strong>scénario d'utilisation</strong> raconte comment ce persona utilise le site dans une situation précise.</p>
       <div class="two-col">
         <div class="card">
@@ -45,7 +46,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>Le scénario révèle des exigences que le persona seul ne donne pas : horaires immédiatement visibles, gros bouton de réservation, page rapide et lisible sur mobile.</p>
 
-      <h2 id="parcours">Le parcours utilisateur</h2>
+      <h2 id="parcours">Le parcours utilisateur <Level level="extra" /></h2>
       <p>Le <strong>parcours utilisateur</strong> décrit, étape par étape, ce que fait la personne pour atteindre son objectif, ce qu'elle pense et où elle est bloquée. Il montre où l'interface doit aider.</p>
       <div class="table-wrap">
         <table>
@@ -60,7 +61,7 @@ import Quiz from '../../components/Quiz.astro';
         </table>
       </div>
 
-      <h2 id="maquettage">Wireframe, maquette, prototype</h2>
+      <h2 id="maquettage">Wireframe, maquette, prototype <Level level="core" /></h2>
       <p>Trois étapes de plus en plus précises permettent de décider de l'interface <em>avant</em> de la coder :</p>
       <div class="table-wrap">
         <table>
@@ -76,7 +77,7 @@ import Quiz from '../../components/Quiz.astro';
       </div>
       <p>On commence par le wireframe : il est rapide à changer, et il évite de discuter de couleurs avant d'avoir décidé où placer l'information.</p>
 
-      <h2 id="principes">Quelques principes de mise en forme</h2>
+      <h2 id="principes">Quelques principes de mise en forme <Level level="core" /></h2>
       <div class="two-col">
         <div class="card"><h3>Hiérarchie visuelle</h3><p>Ce qui est important se voit en premier : taille, graisse, contraste, position. Un seul titre dominant par écran, des niveaux clairement distincts.</p></div>
         <div class="card"><h3>Espacement</h3><p>L'espace regroupe et sépare : des éléments liés sont proches, des groupes distincts sont séparés. Un espace généreux rend la page respirable.</p></div>
@@ -106,7 +107,7 @@ import Quiz from '../../components/Quiz.astro';
 .apres p { margin: 0 0 1rem; }
 .apres button { background: #1d4ed8; color: white; border: 0; border-radius: .375rem; padding: .75rem 1.25rem; font-size: 1rem; }`} />
 
-      <h2 id="test">Tester avec de vraies personnes</h2>
+      <h2 id="test">Tester avec de vraies personnes <Level level="extra" /></h2>
       <p>Un test utilisateur simple, que tu peux faire sur ton projet avec trois à cinq personnes :</p>
       <ol class="steps">
         <li><strong>Choisir 2 ou 3 tâches</strong> tirées des scénarios (« trouve le prix d'une crevaison », « réserve un créneau »).</li>
@@ -120,7 +121,7 @@ import Quiz from '../../components/Quiz.astro';
       </Callout>
 
       <h2 id="exercices">Exercices</h2>
-      <Exercise name="ux/besoin" id="exo-besoin" kind="autonomous" title="Du besoin à la maquette d'une interface"
+      <Exercise name="ux/besoin" requires="le CSS des modules 4 à 6 (texte, boîtes, responsive)" id="exo-besoin" kind="autonomous" title="Du besoin à la maquette d'une interface"
         hints={[
           `Commence par un wireframe sur papier : place les informations dans l'ordre où Lucas en a besoin. Prends-le en photo : ce sera ta preuve de démarche.`,
           `Pense « mobile d'abord » : un seul bloc de contenu par ligne, des boutons larges.`,
@@ -178,7 +179,7 @@ h2 { font-size: 1.4rem; margin: 1.5rem 0 .5rem; }
         </Fragment>
       </Exercise>
 
-      <Exercise name="ux/conformite" id="exo-conformite" title="Vérifier la conformité d'une interface à des spécifications"
+      <Exercise name="ux/conformite" requires="le CSS des modules 4 et 5 (texte, boîtes, alignement)" id="exo-conformite" title="Vérifier la conformité d'une interface à des spécifications"
         hints={[
           `Parcours les spécifications une par une : pour chacune, repère dans le code ce qui l'enfreint.`,
           `Le contraste se calcule : un texte blanc sur un fond trop clair échoue. Essaie un fond plus foncé.`,
@@ -243,7 +244,7 @@ input { width: 16rem; }
         </Fragment>
       </Exercise>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="Les heuristiques d'ergonomie">
         <p>Des règles générales, souvent citées, pour évaluer une interface sans test : <em>visibilité de l'état du système</em> (l'utilisateur sait ce qui se passe), <em>prévention des erreurs</em>, <em>cohérence et standards</em>, <em>reconnaissance plutôt que mémorisation</em>, <em>aide à reconnaître et corriger les erreurs</em>. Cherche « 10 heuristiques de Nielsen ».</p>
       </Disclosure>

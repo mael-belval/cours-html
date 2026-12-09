@@ -46,7 +46,7 @@ import Quiz from '../../components/Quiz.astro';
 
       <h2 id="enqueter">Enquêter</h2>
 
-      <Exercise name="bonus/devtools" id="exo-devtools"><Fragment slot="title">Quatre styles qui ne s'appliquent pas <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/devtools" requires="la cascade et la spécificité (module 4) et les DevTools (page Débogage)" id="exo-devtools"><Fragment slot="title">Quatre styles qui ne s'appliquent pas <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Chacune de ces règles CSS « ne fait rien ». Ouvre l'aperçu dans un nouvel onglet (« Ouvrir ↗ »), inspecte les éléments avec <kbd>F12</kbd> et trouve pourquoi. Ce qu'on attend : une carte à fond bleu clair, un titre rouge, un bouton vert à écriture blanche, des liens de pied de page en gras.</p>
         <Callout variant="tip" title="À chercher">
           <p>Dans l'inspecteur, les déclarations barrées ou grisées sont des indices. Une propriété inconnue ou mal écrite n'apparaît pas du tout.</p>
@@ -84,7 +84,7 @@ h1 { color: red; }
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/validateur" id="exo-validateur"><Fragment slot="title">Lire un rapport du validateur W3C <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/validateur" requires="le HTML (module 2) et le validateur W3C" id="exo-validateur"><Fragment slot="title">Lire un rapport du validateur W3C <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Le projet doit passer le <a href="https://validator.w3.org/">validateur W3C</a> sans erreur. Voici le rapport (simplifié) pour le code ci-dessous. Fais disparaître chaque message.</p>
         <CodeBlock code={`Ligne 3 : Error  L'élément head doit contenir un élément title.
 Ligne 2 : Warning  L'élément html n'a pas d'attribut lang.
@@ -137,7 +137,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
 
       <h2 id="html">HTML</h2>
 
-      <Exercise name="bonus/formulaire" id="exo-formulaire"><Fragment slot="title">Un formulaire de contact <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/formulaire" requires="les formulaires (module 3)" id="exo-formulaire"><Fragment slot="title">Un formulaire de contact <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Le projet demande une page contact. Construis le formulaire d'un artisan : le visiteur indique son nom, son adresse e-mail, son numéro de téléphone, le sujet de sa demande (à choisir parmi au moins trois propositions), un message sur plusieurs lignes, et coche une case pour accepter d'être recontacté. Un bouton envoie le tout. Nom, e-mail, message et la case sont obligatoires.</p>
         <Callout variant="tip" title="À chercher">
           <p>Le guide <a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Forms">Les formulaires web</a> de MDN répond à tout. Quel élément pour une liste déroulante ? Quel <code>type</code> pour un e-mail ? Comment associer un texte à un champ ?</p>
@@ -159,7 +159,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/chemins" id="exo-chemins"><Fragment slot="title">Les bons chemins <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/chemins" requires="les chemins relatifs (module 2 et page Bonnes pratiques)" id="exo-chemins"><Fragment slot="title">Les bons chemins <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Voici l'arborescence d'un site. Le code ci-dessous est celui de <code>pages/contact.html</code> : aucune de ses références ne fonctionne depuis ce dossier. Corrige-les. L'aperçu ne peut pas charger les fichiers : c'est le <em>chemin écrit</em> qui est vérifié.</p>
         <CodeBlock code={`mon-projet/
 ├── index.html
@@ -200,7 +200,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
 
       <h2 id="mise-en-page">Mise en page</h2>
 
-      <Exercise name="bonus/centrer" id="exo-centrer"><Fragment slot="title">Centrer, vraiment <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/centrer" requires="Flexbox ou Grid (module 5)" id="exo-centrer"><Fragment slot="title">Centrer, vraiment <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Centre la carte, horizontalement <strong>et</strong> verticalement, dans la scène. Tu n'as pas le droit de toucher au HTML ni à la taille de la carte.</p>
         <Playground id="bonus-centrer" height="16rem" tabs={["css", "html"]} html={`<div class="scene">
   <div class="carte">Je suis centrée</div>
@@ -212,7 +212,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/galerie" id="exo-galerie"><Fragment slot="title">Une galerie qui s'adapte <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/galerie" requires="Grid (module 5) et les media queries (module 6)" id="exo-galerie"><Fragment slot="title">Une galerie qui s'adapte <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Dispose les six photos en grille, espacées. Aucune photo ne doit jamais faire moins de 150 px de large : sur grand écran il y a plusieurs colonnes, sur téléphone une ou deux. La photo <code>.large</code> occupe deux colonnes. Idéalement, sans aucune media query.</p>
         <Callout variant="tip" title="À chercher">
           <p>Cherche « css grid colonnes automatiques » et « css grid span ». Deux mots-clés à rencontrer : <code>auto-fit</code> (ou <code>auto-fill</code>) et <code>minmax()</code>.</p>
@@ -236,7 +236,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/badge" id="exo-badge"><Fragment slot="title">Un badge sur l'image <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/badge" requires="la propriété position (module 5)" id="exo-badge"><Fragment slot="title">Un badge sur l'image <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Place le badge « -20 % » dans le coin supérieur droit de l'image, par-dessus elle. La légende doit rester juste sous l'image.</p>
         <Playground id="bonus-badge" tabs={["css", "html"]} html={`<div class="vignette">
   <div class="visuel">Photo</div>
@@ -256,7 +256,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
 
       <h2 id="bootstrap-responsive">Bootstrap et responsive</h2>
 
-      <Exercise name="bonus/navbar" kind="autonomous" id="exo-navbar" hints={[
+      <Exercise name="bonus/navbar" requires="Bootstrap (module 7)" kind="autonomous" id="exo-navbar" hints={[
           `Cherche dans la documentation Bootstrap 5.3 la page « Navbar » : repère la classe qui replie le menu sous un breakpoint.`,
           `Le bouton d'ouverture a besoin d'un nom accessible et d'une cible qui pointe vers l'identifiant du menu replié.`,
           `Le lien de la page courante se signale par une classe et par un attribut destiné aux technologies d'assistance.`
@@ -289,7 +289,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/grille-maison" kind="guided" id="exo-grille-maison"><Fragment slot="title">Réinventer la grille Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/grille-maison" requires="Flexbox (module 5) et les media queries (module 6)" kind="guided" id="exo-grille-maison"><Fragment slot="title">Réinventer la grille Bootstrap <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Bootstrap n'est que du CSS. Sans Bootstrap, fais se comporter ce HTML exactement comme avec ses classes : trois colonnes côte à côte, espacées, à partir de 768 px de large ; empilées en dessous. Il s'agit de définir toi-même <code>.row</code> et <code>.col-md-4</code>.</p>
         <Playground id="bonus-grille-maison" tabs={["css", "html"]} html={`<div class="container">
   <div class="row">
@@ -307,7 +307,7 @@ Ligne 12 : Error  L'élément font est obsolète. Utiliser CSS à la place.`} />
         </Disclosure>
       </Exercise>
 
-      <Exercise name="bonus/mobile-first" id="exo-mobile-first"><Fragment slot="title">Sauver une page sur mobile <span class="section-kind section-kind--exo">Exercice</span></Fragment>
+      <Exercise name="bonus/mobile-first" requires="le responsive (module 6)" id="exo-mobile-first"><Fragment slot="title">Sauver une page sur mobile <span class="section-kind section-kind--exo">Exercice</span></Fragment>
         <p>Cette page a été pensée pour un grand écran : sur un téléphone de 375 px, elle déborde, le texte est minuscule et le menu est impossible à toucher. Corrige-la en mobile-first : le CSS de base convient au téléphone, et une media query en <code>min-width</code> installe la disposition en trois colonnes pour les grands écrans. Teste avec « Ouvrir ↗ » puis le mode appareil de <kbd>F12</kbd>.</p>
         <Playground id="bonus-mobile-first" tabs={["css", "html"]} html={`<header>
   <nav>
@@ -375,7 +375,7 @@ nav a { display: block; padding: 0.75em 1em; }
         </svg>
         <figcaption>Maquette à reproduire : sur téléphone, les trois cartes s'empilent.</figcaption>
       </figure>
-      <Exercise name="bonus/synthese" kind="autonomous" id="exo-synthese" hints={[
+      <Exercise name="bonus/synthese" requires="les modules 2 à 6" kind="autonomous" id="exo-synthese" hints={[
           `Commence par le plan : quelles zones (en-tête, accroche, contenu, pied de page) et quelles balises sémantiques ?`,
           `Écris d'abord le HTML complet, puis le CSS : le HTML seul doit déjà être lisible.`,
           `Vérifie le contraste du texte du bandeau et du bouton avec l'outil de la démo du module Accessibilité.`

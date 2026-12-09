@@ -12,8 +12,10 @@ interface Props {
   kind?: 'guided' | 'autonomous';
   /** Indices progressifs, du plus discret au plus explicite (révélés un par un) */
   hints?: string[];
+  /** Notions mobilisées qui dépassent le périmètre du module courant (affichées sous le titre) */
+  requires?: string;
 }
-const { name, id, title, kind = 'guided', hints = [] } = Astro.props;
+const { name, id, title, kind = 'guided', hints = [], requires } = Astro.props;
 const KIND_LABEL = { guided: 'Guidé', autonomous: 'Autonome' } as const;
 ---
 <article class="exercise" data-exercise={name} data-kind={kind} id={id}>
@@ -22,6 +24,7 @@ const KIND_LABEL = { guided: 'Guidé', autonomous: 'Autonome' } as const;
     <span class={`exercise__kind exercise__kind--${kind}`}><span class="visually-hidden">Type d'exercice : </span>{KIND_LABEL[kind]}</span>
     <span class="badge-done">Réussi</span>
   </header>
+  {requires && <p class="exercise__scope"><strong>Hors du périmètre de ce module :</strong> cet exercice mobilise {requires}.</p>}
   <slot />
   {hints.length > 0 && (
     <div class="hints" data-hints>
@@ -39,5 +42,5 @@ const KIND_LABEL = { guided: 'Guidé', autonomous: 'Autonome' } as const;
 </article>
 
 <script>
-  import '../scripts/exercises.js';
+  import '../scripts/exercises/index.js';
 </script>

@@ -1,5 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
+import Level from '../../components/Level.astro';
 import Callout from '../../components/Callout.astro';
 import Demo from '../../components/Demo.astro';
 import Disclosure from '../../components/Disclosure.astro';
@@ -10,14 +11,15 @@ import CodeBlock from '../../components/CodeBlock.astro';
 <Page id="internet-web" description={"Module 1 : histoire d'Internet et du Web, protocoles, dialogue HTTP client-serveur et composants du web."}>
   <Fragment slot="lead">D'où vient le Web, comment une page arrive dans ton navigateur, et quelles technologies la composent.</Fragment>
   <Fragment slot="sources">D'après l'Amphi 1.</Fragment>
-      <h2 id="histoire">Une brève histoire</h2>
+      <h2 id="histoire">Une brève histoire <Level level="extra" /></h2>
       <p>Internet n'est pas né d'un coup : c'est l'aboutissement de décennies de recherche. <em class="tl-hint">Clique sur une date pour en savoir plus.</em></p>
       <ol class="timeline">
         <li><time datetime="1945">1945</time><button type="button" data-toggle aria-expanded="false">Les premiers ordinateurs<span class="tl-detail">Dans la continuité de la Pascaline et du métier à tisser programmable de Jacquard, les premiers calculateurs électroniques (ENIAC…) apparaissent.</span></button></li>
         <li><time datetime="1969">1969</time><button type="button" data-toggle aria-expanded="false">ARPANET<span class="tl-detail">Un réseau qui permet aux ordinateurs de différentes universités américaines d'échanger directement. Il passe à TCP/IP en 1983 et reste en service jusqu'à son arrêt définitif en 1990.</span></button></li>
         <li><time datetime="1971">1971</time><button type="button" data-toggle aria-expanded="false">Le premier e-mail<span class="tl-detail">Ray Tomlinson met au point la messagerie en réseau sur ARPANET et adopte le symbole @ pour séparer l'utilisateur de la machine.</span></button></li>
         <li><time datetime="1983">1983</time><button type="button" data-toggle aria-expanded="false">Internet<span class="tl-detail">Adoption du protocole TCP/IP par ARPANET : les réseaux sont reliés en un réseau mondial. Internet = <em>Interconnection of Networks</em>. ARPANET lui-même ne sera arrêté qu'en 1990.</span></button></li>
-        <li><time datetime="1990">1990</time><button type="button" data-toggle aria-expanded="false">World Wide Web &amp; HTML<span class="tl-detail">Au CERN, Tim Berners-Lee invente un système pour partager des documents liés entre eux sur Internet : le Web, avec le langage HTML (<em>HyperText Markup Language</em>), le protocole HTTP (<em>HyperText Transfer Protocol</em>) et les URL (<em>Uniform Resource Locator</em>, l'adresse d'une ressource).</span></button></li>
+        <li><time datetime="1989">1989</time><button type="button" data-toggle aria-expanded="false">La proposition du World Wide Web<span class="tl-detail">Au CERN, Tim Berners-Lee rédige une proposition de système d'information fondé sur l'hypertexte, pour partager des documents liés entre eux sur Internet. Ce n'est encore qu'un projet écrit.</span></button></li>
+        <li><time datetime="1990">1990</time><button type="button" data-toggle aria-expanded="false">Première réalisation du Web<span class="tl-detail">Tim Berners-Lee (avec Robert Cailliau) met la proposition en œuvre : premier serveur et premier navigateur, avec le langage HTML (<em>HyperText Markup Language</em>), le protocole HTTP (<em>HyperText Transfer Protocol</em>) et les URL (<em>Uniform Resource Locator</em>, l'adresse d'une ressource).</span></button></li>
         <li><time datetime="1991">1991</time><button type="button" data-toggle aria-expanded="false">Le premier site<span class="tl-detail">Un site consacré… au projet WWW lui-même. Le CERN l'a remis en ligne en 2013 (lien sous la frise).</span></button></li>
         <li><time datetime="1994">1994</time><button type="button" data-toggle aria-expanded="false">Le W3C<span class="tl-detail">Tim Berners-Lee fonde le World Wide Web Consortium pour définir des standards communs à tous.</span></button></li>
         <li><time datetime="2004">2004+</time><button type="button" data-toggle aria-expanded="false">Le Web social<span class="tl-detail">Skyblog (2002), Facebook (2004), YouTube (2005), Instagram (2010), Snapchat (2011), TikTok (2016)… le Web devient participatif, puis mobile.</span></button></li>
@@ -25,7 +27,7 @@ import CodeBlock from '../../components/CodeBlock.astro';
       </ol>
       <p>Le premier site web, toujours en ligne : <a href="http://info.cern.ch/hypertext/WWW/TheProject.html">info.cern.ch/hypertext/WWW/TheProject.html</a>.</p>
 
-      <h2 id="internet-web">Internet ≠ Web</h2>
+      <h2 id="internet-web">Internet ≠ Web <Level level="core" /></h2>
       <p>On confond souvent les deux. <strong>Internet</strong> est l'infrastructure : un réseau mondial de réseaux. <strong>Le Web</strong> n'est qu'un des services qui l'utilisent, au même titre que l'e-mail ou le transfert de fichiers. Chaque service parle son propre <strong>protocole</strong> (un ensemble de règles de communication).</p>
       <div class="table-wrap">
         <table>
@@ -44,7 +46,7 @@ import CodeBlock from '../../components/CodeBlock.astro';
         </table>
       </div>
 
-      <h2 id="navigateurs">Navigateurs et standards</h2>
+      <h2 id="navigateurs">Navigateurs et standards <Level level="extra" /></h2>
       <p>Le navigateur télécharge les fichiers d'une page et les transforme en pixels grâce à son <strong>moteur de rendu</strong>. Il en reste trois principaux :</p>
       <ul>
         <li><strong>Blink</strong> — Chrome, Edge, Opera, Brave (c'est un fork de WebKit) ;</li>
@@ -53,7 +55,7 @@ import CodeBlock from '../../components/CodeBlock.astro';
       </ul>
       <p>Pour qu'une page s'affiche de la même façon partout, le <strong>W3C</strong> (créé en 1994) définit des standards communs : « un seul Web partout et pour tous ». Il fournit aussi un outil pour vérifier qu'un site respecte les normes : le <a href="https://validator.w3.org/">validateur W3C</a>. Le projet devra passer ce validateur sans erreur.</p>
 
-      <h2 id="http">HTTP : le dialogue client / serveur <span class="section-kind section-kind--demo">Démo</span></h2>
+      <h2 id="http">HTTP : le dialogue client / serveur <span class="section-kind section-kind--demo">Démo</span> <Level level="core" /></h2>
       <p>Quand tu tapes une adresse, ton navigateur (le <strong>client</strong>) envoie une <strong>requête</strong> HTTP à un <strong>serveur</strong> (Apache, nginx…). Le serveur renvoie une <strong>réponse</strong> : un code de statut, des en-têtes et le contenu demandé. Une page est faite de plusieurs ressources (HTML, CSS, images…) : le navigateur envoie en général une requête par ressource distante, sauf si elle est déjà dans son cache ou intégrée à une autre (voir plus bas).</p>
       <figure class="flow-figure"><HttpFlow /></figure>
       <Demo name="http" />
@@ -66,11 +68,12 @@ import CodeBlock from '../../components/CodeBlock.astro';
       <h3 id="cache">Moins de requêtes : cache et ressources intégrées</h3>
       <p>Le nombre de requêtes d'une page n'est donc pas toujours égal au nombre de fichiers qui la composent.</p>
       <ul>
-        <li><strong>Le cache du navigateur</strong> garde une copie locale des ressources déjà téléchargées. Tant que cette copie est jugée <em>fraîche</em> (durée donnée par l'en-tête <code>Cache-Control</code> du serveur), le navigateur la réutilise sans rien demander.</li>
+        <li><strong>Le cache du navigateur</strong> garde une copie locale des ressources déjà téléchargées. Tant que cette copie est jugée <em>fraîche</em> (durée donnée par l'en-tête <code>Cache-Control</code> du serveur), le navigateur la réutilise <strong>sans envoyer de requête HTTP</strong> : c'est l'utilisation directe du cache.</li>
         <li><strong>Les ressources intégrées</strong> voyagent avec le HTML : un <code>&lt;style&gt;</code> ou un <code>&lt;script&gt;</code> écrit dans la page, une image encodée dans l'URL (<code>data:</code>) ou un SVG écrit directement dans le HTML ne coûtent aucune requête supplémentaire. En contrepartie, elles ne sont pas mises en cache séparément.</li>
       </ul>
       <h4 id="revalidation">Revalider une copie : le code 304</h4>
-      <p>Quand la copie du cache est périmée, le navigateur ne la jette pas : il demande au serveur si elle est encore valable, en renvoyant l'identifiant de version (<code>ETag</code>) reçu la fois précédente. Si rien n'a changé, le serveur répond <code>304 Not Modified</code> <strong>sans renvoyer le fichier</strong> : le navigateur réutilise sa copie. La requête a bien lieu, mais la réponse est minuscule.</p>
+      <p>Deux situations à ne pas confondre : une copie <em>fraîche</em> est utilisée directement, sans aucune requête ; une copie <em>périmée</em> doit d'abord être <em>revalidée</em> auprès du serveur, ce qui coûte une requête (courte).</p>
+      <p>Quand la copie du cache est périmée, le navigateur ne la jette pas : il demande au serveur si elle est encore valable. Un mécanisme courant repose sur l'identifiant de version (<code>ETag</code>) reçu la fois précédente, renvoyé dans <code>If-None-Match</code>. Si rien n'a changé, le serveur répond <code>304 Not Modified</code> <strong>sans renvoyer le fichier</strong> : le navigateur réutilise sa copie. La requête a bien lieu, mais la réponse est minuscule.</p>
       <CodeBlock code={`GET /logo.png HTTP/1.1
 Host: www.exemple.fr
 If-None-Match: "v42"
@@ -78,6 +81,12 @@ If-None-Match: "v42"
 HTTP/1.1 304 Not Modified
 ETag: "v42"`} />
       <p>Si le fichier a changé, le serveur répond <code>200 OK</code> avec la nouvelle version et un nouvel <code>ETag</code>.</p>
+      <p><code>ETag</code> n'est pas le seul mécanisme : le serveur peut aussi indiquer la date de dernière modification avec <code>Last-Modified</code>, que le navigateur renvoie ensuite dans <code>If-Modified-Since</code>. Le principe est le même : si la ressource n'a pas changé, la réponse est un <code>304</code> sans corps.</p>
+      <CodeBlock code={`GET /logo.png HTTP/1.1
+Host: www.exemple.fr
+If-Modified-Since: Tue, 03 Mar 2026 09:00:00 GMT
+
+HTTP/1.1 304 Not Modified`} />
 
       <h3 id="get-post">GET et POST : deux façons d'envoyer une requête</h3>
       <p>La <strong>méthode</strong> indique l'intention de la requête. Deux méthodes suffisent pour ce cours :</p>
@@ -103,7 +112,7 @@ Content-Type: application/x-www-form-urlencoded
 
 nom=Ana&email=ana%40exemple.fr`} />
       <Callout variant="warn" title="POST ne chiffre rien">
-        <p>Avec POST, les données ne s'affichent pas dans l'URL, mais elles ne sont pas pour autant protégées : seul HTTPS chiffre l'échange. Le module <a href="formulaires.html#envoi">Formulaires</a> montre comment un formulaire HTML choisit la méthode.</p>
+        <p>Avec POST, les données ne s'affichent pas dans l'URL, mais POST ne les chiffre pas : sans HTTPS, elles circulent en clair dans le corps de la requête. C'est la protection du transport (HTTPS) qui empêche de les lire en route. Le module <a href="formulaires.html#envoi">Formulaires</a> montre comment un formulaire HTML choisit la méthode.</p>
       </Callout>
 
       <Callout variant="tip" title="À essayer tout de suite">
@@ -111,7 +120,7 @@ nom=Ana&email=ana%40exemple.fr`} />
       </Callout>
       <p>Dans ce cours, pas besoin de serveur : on ouvre directement les fichiers <code>.html</code> dans le navigateur.</p>
 
-      <h2 id="metiers">Front, back, fullstack</h2>
+      <h2 id="metiers">Front, back, fullstack <Level level="extra" /></h2>
       <div class="two-col">
         <div class="card">
           <h3>Front-end (côté client)</h3>
@@ -124,7 +133,7 @@ nom=Ana&email=ana%40exemple.fr`} />
       </div>
       <p>Un·e développeur·se <strong>fullstack</strong> intervient des deux côtés.</p>
 
-      <h2 id="composants">Les composants du Web</h2>
+      <h2 id="composants">Les composants du Web <Level level="core" /></h2>
       <div class="table-wrap">
         <table>
           <caption class="visually-hidden">Rôle de chaque langage du Web</caption>
@@ -144,7 +153,7 @@ nom=Ana&email=ana%40exemple.fr`} />
       <p>Une image utile : HTML est le <strong>squelette</strong>, CSS la <strong>peau et les vêtements</strong>, JavaScript les <strong>muscles</strong>.</p>
       <p>Pour développer, il suffit d'un navigateur (Firefox, Chrome…) et d'un éditeur de code (Visual Studio Code…).</p>
 
-      <h2 id="plus-loin">Pour aller plus loin <span class="section-kind section-kind--plus">Bonus</span></h2>
+      <h2 id="plus-loin">Pour aller plus loin <Level level="plus" /></h2>
       <Disclosure summary="Anatomie d'une URL">
         <p><code>https://www.iut-amiens.fr:443/formations/but.html?annee=1#programme</code></p>
         <div class="table-wrap">
@@ -163,7 +172,13 @@ nom=Ana&email=ana%40exemple.fr`} />
         <p>Le port est souvent implicite (443 pour HTTPS, 80 pour HTTP). L'ancre (<code>#…</code>) n'est jamais envoyée au serveur : elle sert au navigateur à faire défiler la page.</p>
       </Disclosure>
       <Disclosure summary="HTTP vs HTTPS">
-        <p>HTTPS, c'est HTTP dans un tunnel chiffré (TLS). Personne entre toi et le serveur ne peut lire ni modifier les échanges : indispensable dès qu'il y a des mots de passe ou des données personnelles. Aujourd'hui, les navigateurs signalent les sites en HTTP comme « non sécurisés ».</p>
+        <p>HTTPS, ce sont des échanges HTTP protégés <strong>pendant leur transport</strong> par le protocole TLS. TLS apporte trois choses distinctes :</p>
+        <ul>
+          <li>la <strong>confidentialité</strong> (chiffrement) : personne ne peut lire l'échange entre le navigateur et le serveur ;</li>
+          <li>l'<strong>intégrité</strong> : une modification des données en route est détectée ;</li>
+          <li>l'<strong>authentification du serveur</strong> : un certificat atteste que le serveur contacté est bien celui du nom de domaine affiché.</li>
+        </ul>
+        <p>HTTPS reste indispensable dès qu'il y a des mots de passe ou des données personnelles, et les navigateurs signalent les sites en HTTP simple comme « non sécurisés ». Ses limites : il ne garantit ni la fiabilité du contenu ni la légitimité du site (un site frauduleux peut aussi avoir un certificat), et il ne protège pas les données une fois arrivées sur le serveur.</p>
       </Disclosure>
 
       <Callout variant="tip" title="Pour s'entraîner davantage">
@@ -173,7 +188,7 @@ nom=Ana&email=ana%40exemple.fr`} />
       <Quiz questions={[
   { question: `Le Web et Internet, c'est…`, options: [{ text: `La même chose`, why: `Ce sont deux notions distinctes : le réseau d'un côté, un service de l'autre.` }, { text: `Le Web est un service qui utilise Internet`, why: `Correct : le Web (HTTP) est un service parmi d'autres qui utilise le réseau Internet.` }, { text: `Internet est une partie du Web`, why: `C'est l'inverse : Internet est le réseau, le Web est l'une de ses utilisations.` }], answer: "b", explain: `Internet est le réseau ; le Web (HTTP) n'est qu'un de ses services, comme l'e-mail (SMTP) ou le transfert de fichiers (FTP).` },
   { question: `Le serveur répond <code>404</code>. Cela signifie :`, options: [{ text: `Tout s'est bien passé`, why: `Un succès est signalé par un code <code>2xx</code> (<code>200</code> par exemple).` }, { text: `Le serveur est en panne`, why: `Une panne du serveur donne un code <code>5xx</code>, pas <code>404</code>.` }, { text: `La ressource demandée n'existe pas`, why: `Correct : le serveur fonctionne, mais l'URL demandée ne correspond à aucune ressource.` }], answer: "c", explain: `Les codes 4xx sont des erreurs « côté client » : ici l'URL demandée ne correspond à rien. Une panne serveur serait un 5xx.` },
-  { question: `Qui a inventé le Web ?`, options: [{ text: `Tim Berners-Lee, au CERN`, why: `Correct : Tim Berners-Lee, au CERN, en 1990.` }, { text: `Ray Tomlinson, sur ARPANET`, why: `Ray Tomlinson a inventé l'e-mail en réseau, pas le Web.` }, { text: `Apple, avec WebKit`, why: `WebKit est un moteur de rendu de navigateur, apparu bien après le Web.` }], answer: "a", explain: `Tim Berners-Lee, en 1990. Ray Tomlinson est l'inventeur de l'e-mail en réseau (1971).` },
+  { question: `Qui a inventé le Web ?`, options: [{ text: `Tim Berners-Lee, au CERN`, why: `Correct : Tim Berners-Lee, au CERN (proposition en 1989, première réalisation en 1990).` }, { text: `Ray Tomlinson, sur ARPANET`, why: `Ray Tomlinson a inventé l'e-mail en réseau, pas le Web.` }, { text: `Apple, avec WebKit`, why: `WebKit est un moteur de rendu de navigateur, apparu bien après le Web.` }], answer: "a", explain: `Tim Berners-Lee, au CERN : il propose le Web en 1989 et en réalise la première version en 1990. Ray Tomlinson est l'inventeur de l'e-mail en réseau (1971).` },
   { question: `Lequel de ces langages est exécuté par le serveur ?`, options: [{ text: `CSS`, why: `CSS décrit l'apparence ; le navigateur l'interprète.` }, { text: `PHP`, why: `Correct : PHP s'exécute sur le serveur et renvoie du HTML.` }, { text: `HTML`, why: `HTML décrit la structure ; le navigateur l'interprète.` }], answer: "b", explain: `PHP s'exécute sur le serveur et produit du HTML envoyé au navigateur. HTML et CSS sont interprétés par le navigateur.` },
   { question: `ARPANET a été arrêté définitivement en…`, options: [{ text: `1969`, why: `1969 est l'année de sa création.` }, { text: `1983`, why: `1983 est le passage à TCP/IP, pas la fin du réseau.` }, { text: `1990`, why: `Correct : ARPANET a été arrêté définitivement en 1990.` }, { text: `1994`, why: `1994 est l'année de création du W3C, sans lien avec l'arrêt d'ARPANET.` }], answer: "c", explain: `ARPANET est resté en service jusqu'en 1990. 1969 est sa création, 1983 son passage à TCP/IP et 1994 la création du W3C.` },
   { kind: "predict", question: `Le serveur possède toujours la version <code>"v42"</code> de <code>logo.png</code>. Que répond-il à cette requête ?`, code: `GET /logo.png HTTP/1.1
@@ -184,7 +199,7 @@ If-None-Match: "v42"`,
       { text: `<code>304 Not Modified</code>, sans le fichier`, why: `Correct : la version du navigateur est à jour, il réutilise sa copie.` },
       { text: `<code>404 Not Found</code>`, why: `Le fichier existe : un 404 signale une ressource introuvable.` },
       { text: `<code>301 Moved Permanently</code>`, why: `C'est une redirection vers une autre URL, sans rapport avec la validité du cache.` }
-    ], answer: "b", explain: `<code>If-None-Match</code> présente la version détenue par le navigateur. Si elle correspond à celle du serveur, le <code>304</code> confirme que la copie est valable.` },
+    ], answer: "b", explain: `<code>If-None-Match</code> présente la version (<code>ETag</code>) détenue par le navigateur. Si elle correspond à celle du serveur, le <code>304</code> confirme que la copie est valable. Un serveur peut aussi procéder avec <code>Last-Modified</code> et <code>If-Modified-Since</code>.` },
   { kind: "predict", question: `Première visite, cache vide. La page contient un fichier HTML, une feuille <code>style.css</code> liée par <code>&lt;link&gt;</code>, un bloc <code>&lt;style&gt;</code> écrit dans le HTML et deux images distantes. Combien de requêtes minimum le navigateur envoie-t-il (hors favicon) ?`,
     options: [
       { text: `3`, why: `Il manque une ressource distante : le HTML, la feuille <em>et</em> les deux images sont à télécharger.` },
@@ -195,8 +210,8 @@ If-None-Match: "v42"`,
   { kind: "choose", question: `Tu construis le formulaire de connexion d'un site (identifiant et mot de passe). Quelle méthode choisis-tu ?`,
     options: [
       { text: `<code>GET</code> : les paramètres dans l'URL sont plus simples à déboguer`, why: `L'identifiant et le mot de passe se retrouveraient dans l'URL, donc dans l'historique, les favoris et les journaux du serveur.` },
-      { text: `<code>POST</code>, en HTTPS`, why: `Correct : les données voyagent dans le corps de la requête, et HTTPS les chiffre.` },
-      { text: `<code>GET</code>, car HTTPS rend la méthode sans importance`, why: `HTTPS chiffre le transport, mais l'URL reste enregistrée dans l'historique et les journaux : la méthode reste importante.` }
+      { text: `<code>POST</code>, en HTTPS`, why: `Correct : les données voyagent dans le corps de la requête, et HTTPS protège cet échange pendant le transport.` },
+      { text: `<code>GET</code>, car HTTPS rend la méthode sans importance`, why: `HTTPS protège le transport, mais l'URL reste enregistrée dans l'historique et les journaux : la méthode reste importante.` }
     ], answer: "b", explain: `Une action qui envoie des données sensibles ou modifie un état relève de <code>POST</code> ; <code>GET</code> sert à lire. HTTPS reste indispensable dans les deux cas.` },
   { kind: "debug", question: `Dans son rapport, un camarade écrit : « La base de données utilise le SGBD SQL, avec le langage MySQL. » Quelle est l'erreur ?`,
     options: [

@@ -9,6 +9,7 @@
      data-id       → sauvegarde le brouillon dans le navigateur
      data-head     → HTML injecté dans le <head> de l'aperçu (ex : lien Bootstrap)
      data-stacked  → éditeur au-dessus de l'aperçu
+     data-tab-scripts → autorise les scripts dans l'onglet « Ouvrir » seulement (origine opaque)
      data-height   → hauteur minimale, au moins 24rem (ex : "30rem")
    ========================================================================== */
 (function () {
@@ -19,6 +20,43 @@
 
   let counter = 0;
 
+  // Politique d'isolation commune à tous les aperçus (intégré, hors écran, nouvel onglet) :
+  // le code saisi ne s'exécute jamais avec les droits du site.
+  //  - SANDBOX_EMBED : aperçu intégré. `allow-same-origin` est nécessaire pour que les exercices
+  //    lisent le DOM de l'aperçu ; il est sûr ici car `allow-scripts` est absent (aucun script
+  //    ne peut tourner, donc aucun accès à localStorage ni à window.parent).
+  //  - SANDBOX_TAB : aperçu ouvert dans un nouvel onglet. L'iframe est SANS `allow-same-origin` :
+  //    origine opaque, aucun accès au stockage du site, et SANS `allow-scripts`.
+  //  - CSP_META : défense en profondeur, interdit scripts, objets et envois de formulaire.
+  const SANDBOX_EMBED = "allow-same-origin allow-popups allow-popups-to-escape-sandbox";
+  const SANDBOX_TAB = "allow-popups allow-popups-to-escape-sandbox";
+  //  - Exception documentée : `data-tab-scripts` (une seule démo, « source ou DOM ») autorise
+  //    les scripts UNIQUEMENT dans l'onglet, en origine opaque (SANDBOX_TAB_SCRIPTS) : ils ne
+  //    voient ni le stockage ni la page du site. L'aperçu intégré reste sans script.
+  const SANDBOX_TAB_SCRIPTS = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
+  const CSP_META = `<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">`;
+
+  function escapeAttr(text) {
+    return text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Adresses Blob ouvertes dans un onglet : libérées après usage ou au départ de la page
+  const blobUrls = new Set();
+  function releaseBlob(url) {
+    if (blobUrls.delete(url)) URL.revokeObjectURL(url);
+  }
+  window.addEventListener("pagehide", () => [...blobUrls].forEach(releaseBlob));
+
+  // Page-enveloppe d'un nouvel onglet : elle ne contient que du code du site (aucun script) et
+  // affiche l'aperçu dans une iframe à origine opaque. L'adresse blob: de l'onglet hérite de
+  // l'origine du site ; c'est pourquoi le code saisi ne doit jamais y être écrit directement.
+  // Le CSP de l'enveloppe est hérité par l'iframe srcdoc : deuxième barrière contre les scripts.
+  function tabWrapper(doc, title, scripts) {
+    return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">${scripts ? "" : CSP_META}<title>${escapeAttr(title)}</title>` +
+      `<style>html,body{height:100%;margin:0}iframe{display:block;width:100%;height:100%;border:0}</style></head>` +
+      `<body><iframe title="${escapeAttr(title)}" sandbox="${scripts ? SANDBOX_TAB_SCRIPTS : SANDBOX_TAB}" srcdoc="${escapeAttr(doc)}"></iframe></body></html>`;
+  }
+
   // Retire l'indentation commune (le code est indenté dans le fichier HTML de la page)
   function dedent(text) {
     const lines = text.replace(/^\n+|\s+$/g, "").split("\n");
@@ -27,10 +65,10 @@
     return lines.map((l) => l.slice(min)).join("\n");
   }
 
-  function buildDoc(html, css, head) {
+  function buildDoc(html, css, head, scripts) {
     // Ressources du site (ex : /vendor/…) : adresse absolue, pour qu'elles se chargent aussi depuis un blob
     const absHead = (head || "").replace(/(href|src)="\//g, `$1="${location.origin}/`);
-    const style = `<style>${BASE_CSS}</style>${absHead}<style>${css}</style>`;
+    const style = `${scripts ? "" : CSP_META}<style>${BASE_CSS}</style>${absHead}<style>${css}</style>`;
     if (/<html[\s>]/i.test(html)) {
       // Document complet écrit par l'étudiant : on injecte les styles dans son <head>
       if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, style + "</head>");
@@ -171,9 +209,8 @@
     const owner = root.closest("[data-exercise]")?.querySelector("h3");
     iframe.title = owner ? `Aperçu : ${owner.textContent.replace(/\s+/g, " ").trim()}` : `Aperçu du code ${counter}`;
     iframe.loading = "lazy";
-    // allow-same-origin : nécessaire pour que les exercices puissent inspecter l'aperçu.
-    // Pas de allow-scripts : le code de l'aperçu n'exécute pas de JavaScript.
-    iframe.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    // Voir SANDBOX_EMBED : pas de allow-scripts, donc le code de l'aperçu n'exécute pas de JavaScript.
+    iframe.setAttribute("sandbox", SANDBOX_EMBED);
     if (root.dataset.height) iframe.style.minHeight = `max(24rem, ${root.dataset.height})`;
     preview.append(label, iframe);
 
@@ -198,14 +235,28 @@
 
     // --- Rendu ---
     const listeners = [];
+    const changeListeners = [];
+    const resetListeners = [];
     function code() {
       const out = {};
       Object.keys(textareas).forEach((l) => (out[l] = textareas[l].value));
       return out;
     }
+    // Rendu paresseux : un aperçu n'est construit que lorsqu'il approche de l'écran (ou dès qu'on en a besoin :
+    // modification du code, « Vérifier », « Ouvrir »). Une page à douze éditeurs ne charge donc pas douze documents
+    // (et les feuilles qu'ils référencent, comme Bootstrap) à l'ouverture.
+    let rendered = false;
+    let markReady;
+    const ready = new Promise((resolve) => { markReady = resolve; });
     function render() {
+      rendered = true;
       const c = code();
       iframe.srcdoc = buildDoc(c.html || "", c.css || "", root.dataset.head);
+    }
+    /** Rend l'aperçu s'il ne l'est pas encore ; la promesse se résout quand il est chargé. */
+    function ensureRendered() {
+      if (!rendered) render();
+      return ready;
     }
     iframe.addEventListener("load", () => {
       // Les liens de l'aperçu ne doivent pas faire naviguer l'iframe hors de l'exercice
@@ -214,10 +265,12 @@
         doc.addEventListener("click", (e) => {
           const a = e.target.closest && e.target.closest("a[href]");
           if (a && a.target !== "_blank") e.preventDefault();
+          if (a && a.target === "_blank") a.rel = "noopener noreferrer";
           if (e.target.closest && e.target.closest("form button, input[type=submit]")) e.preventDefault();
         });
         doc.addEventListener("submit", (e) => e.preventDefault());
       }
+      markReady();
       listeners.forEach((fn) => fn(api));
     });
 
@@ -226,6 +279,7 @@
     Object.values(textareas).forEach((ta) => {
       ta.addEventListener("input", () => {
         userEdited = true;
+        changeListeners.forEach((fn) => fn(api));
         clearTimeout(timer);
         timer = setTimeout(() => {
           render();
@@ -252,16 +306,22 @@
       Object.keys(textareas).forEach((l) => (textareas[l].value = initial[l] || ""));
       if (id && window.R102) window.R102.store.remove("pg:" + id);
       userEdited = false;
+      clearTimeout(timer);
+      resetListeners.forEach((fn) => fn(api));
       render();
     });
 
     openBtn.addEventListener("click", () => {
       const c = code();
-      const blob = new Blob([buildDoc(c.html || "", c.css || "", root.dataset.head)], { type: "text/html" });
+      const title = iframe.title || "Aperçu";
+      const tabScripts = root.hasAttribute("data-tab-scripts");
+      const blob = new Blob([tabWrapper(buildDoc(c.html || "", c.css || "", root.dataset.head, tabScripts), title, tabScripts)], { type: "text/html" });
       const url = URL.createObjectURL(blob);
+      blobUrls.add(url);
+      // `noopener` : window.open renvoie alors toujours null, on ne peut pas détecter un pop-up bloqué.
       window.open(url, "_blank", "noopener");
-      // L'onglet a eu le temps de charger : on libère la mémoire
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      // L'onglet a eu le temps de charger : on libère la mémoire (et à la fermeture de la page, voir pagehide)
+      setTimeout(() => releaseBlob(url), 60000);
     });
 
     const api = {
@@ -273,16 +333,29 @@
       get win() { return iframe.contentWindow; },
       get edited() { return userEdited; },
       onRender(fn) { listeners.push(fn); },
+      onChange(fn) { changeListeners.push(fn); },
+      onReset(fn) { resetListeners.push(fn); },
       render,
+      ensureRendered,
+      get rendered() { return rendered; },
       setCode(lang, value) {
         if (textareas[lang]) {
           textareas[lang].value = value;
+          userEdited = true;
+          changeListeners.forEach((fn) => fn(api));
           render();
         }
       }
     };
     root._pg = api;
-    render();
+    // Sans IntersectionObserver, ou si une valeur est déjà enregistrée à reprendre, on rend tout de suite
+    if (!("IntersectionObserver" in window)) render();
+    else {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!rendered) render(); }
+      }, { rootMargin: "400px 0px" });
+      io.observe(root);
+    }
     return api;
   }
 

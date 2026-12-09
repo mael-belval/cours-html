@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import { pageById, titleOf, urlOf, exerciseCount } from '../data/site';
 import { moduleInfo } from '../data/modules';
+import Level from '../components/Level.astro';
 
 interface Props {
   /** Identifiant dans le registre (src/data/site.ts) */
@@ -46,6 +47,15 @@ const info = moduleInfo[id];
           <details class="disclosure">
             <summary>Prérequis</summary>
             <ul>{info.prereqs.map((t) => <li set:html={t} />)}</ul>
+          </details>
+          <details class="disclosure">
+            <summary>Niveaux de connaissance</summary>
+            <ul class="level-legend">
+              <li><Level level="core" /> notion à connaître et à savoir appliquer.</li>
+              <li><Level level="extra" /> notion à comprendre, sans maîtrise approfondie exigée.</li>
+              <li><Level level="plus" /> contenu facultatif pour aller plus loin.</li>
+            </ul>
+            <p class="level-legend__note">Cette classification est une proposition : les connaissances exigibles lors des évaluations sont celles que l'enseignant confirme. Les sections sans étiquette (exercices, quiz) suivent le niveau de la section qu'elles prolongent.</p>
           </details>
           <details class="disclosure">
             <summary>Objectifs du module</summary>

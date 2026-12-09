@@ -9,6 +9,8 @@ interface Props {
   stacked?: boolean;
   /** Aperçu masqué au départ */
   hidePreview?: boolean;
+  /** Autorise les scripts dans l'onglet « Ouvrir » seulement (origine opaque, sans accès au site) */
+  tabScripts?: boolean;
   /** Charge Bootstrap dans l'aperçu */
   bootstrap?: boolean;
   /** HTML injecté dans le <head> de l'aperçu */
@@ -20,7 +22,7 @@ interface Props {
 }
 // Bootstrap 5.3.3 est servi par le site (public/vendor/) : l'aperçu fonctionne hors ligne
 const BOOTSTRAP = '<link rel="stylesheet" href="/vendor/bootstrap.min.css">';
-const { id, height, stacked, hidePreview, bootstrap, head, html, css, tabs = ['html', 'css'] } = Astro.props;
+const { id, height, stacked, hidePreview, tabScripts, bootstrap, head, html, css, tabs = ['html', 'css'] } = Astro.props;
 const code = { html, css };
 ---
 <div
@@ -30,6 +32,7 @@ const code = { html, css };
   data-height={height}
   data-stacked={stacked ? '' : undefined}
   data-hide-preview={hidePreview ? '' : undefined}
+  data-tab-scripts={tabScripts ? '' : undefined}
   data-head={bootstrap ? BOOTSTRAP : head}
 >
   {tabs.map((lang) => code[lang] !== undefined && <script is:inline type="text/plain" data-lang={lang} set:html={code[lang].replace(/<\/script/gi, '<\\/script')}></script>)}
